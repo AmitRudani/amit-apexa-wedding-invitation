@@ -135,42 +135,50 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
           key="envelope-overlay"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 1.0, ease: 'easeInOut' } }}
-          className="fixed inset-0 w-screen h-screen z-50 overflow-hidden select-none bg-[#070D17]"
-          style={{ perspective: 2000 }}
+          className="fixed inset-0 w-screen h-screen z-50 overflow-hidden select-none bg-[#070D17] flex items-center justify-center p-0 sm:p-6 md:p-8"
+          style={{ perspective: 2200 }}
         >
-          {/* Subtle Ambient Background Glow Behind Doors */}
-          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(199,167,106,0.18)_0%,rgba(7,13,23,0.95)_75%)]" />
+          {/* Subtle Ambient Background Glow Behind Folio */}
+          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(199,167,106,0.18)_0%,rgba(7,13,23,0.98)_75%)]" />
 
-
-          {/* INNER CARD PREVIEW (Revealed inside as full-screen doors swing open) */}
-          <div className="absolute inset-0 flex items-center justify-center p-4 sm:p-8 pointer-events-none">
-            <div className="w-full max-w-[480px] rounded-2xl paper-ivory border-2 border-[#B08A45]/70 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.8)] flex flex-col items-center justify-center">
-              <div className="w-16 h-16 mb-3 opacity-90">
-                <RoyalMedallionButton size={64} initials="AA" interactive={false} />
-              </div>
-              <p className="text-[#B08A45] text-xs uppercase tracking-[0.25em] font-serif-luxury font-bold">
-                || SHREE GANESHAY NAMAH ||
-              </p>
-              <h2 className="text-3xl sm:text-4xl text-[#101B2D] font-royal my-3 tracking-widest font-semibold">
-                {content.couple.bride} & {content.couple.groom}
-              </h2>
-              <p className="text-xs sm:text-sm text-[#40372D]/80 font-serif-luxury italic max-w-sm leading-relaxed">
-                {content.invitation.invitationText}
-              </p>
-              <div className="mt-5 px-4 py-1.5 rounded-full border border-[#B08A45]/50 text-[10.5px] uppercase tracking-widest font-sans-refined text-[#B08A45] font-semibold">
-                {content.eventDetails.day} • {content.eventDetails.date} {content.eventDetails.monthYear}
-              </div>
-            </div>
-          </div>
-
-          {/* FULL-SCREEN DOUBLE DOORS CONTAINER (Edge-to-Edge) */}
+          {/* LUXURY INVITATION FOLIO STAGE
+              - Mobile (<sm): Full-screen immersive edge-to-edge experience
+              - PC (sm+): Elegant, portrait-proportioned luxury wedding folio card (max-w-[540px])
+          */}
           <div
-            className="absolute inset-0 w-full h-full preserve-3d cursor-pointer"
+            className="relative w-full h-full sm:max-w-[500px] md:max-w-[540px] sm:h-[88vh] sm:max-h-[780px] sm:min-h-[580px] preserve-3d cursor-pointer"
             onClick={handleOpenClick}
           >
-            {/* 1. LEFT FULL-SCREEN DOOR PANEL */}
+            {/* Ambient Drop Shadow behind folio on PC */}
+            <div className="absolute inset-0 sm:rounded-2xl shadow-[0_25px_90px_rgba(0,0,0,0.95),0_0_60px_rgba(176,138,69,0.15)] pointer-events-none" />
+
+            {/* INNER CARD PREVIEW (Framed inside the folio, revealed as doors swing open) */}
+            <div className="absolute inset-0 p-3 sm:p-5 pointer-events-none flex items-center justify-center">
+              <div className="w-full h-full sm:rounded-xl paper-ivory border-2 border-[#B08A45]/70 p-6 sm:p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.8)] flex flex-col items-center justify-center relative overflow-hidden">
+                {/* Inner Card Border Echo */}
+                <div className="absolute inset-2 border border-[#B08A45]/35 rounded-lg pointer-events-none" />
+
+                <div className="w-14 h-14 sm:w-16 sm:h-16 mb-2 opacity-90">
+                  <RoyalMedallionButton size={56} initials="AA" interactive={false} />
+                </div>
+                <p className="text-[#B08A45] text-[11px] sm:text-xs uppercase tracking-[0.25em] font-serif-luxury font-bold">
+                  || SHREE GANESHAY NAMAH ||
+                </p>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl text-[#101B2D] font-royal my-2 sm:my-3 tracking-widest font-semibold">
+                  {content.couple.bride} & {content.couple.groom}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#40372D]/85 font-serif-luxury italic max-w-xs sm:max-w-sm leading-relaxed line-clamp-3">
+                  {content.invitation.invitationText}
+                </p>
+                <div className="mt-4 px-4 py-1.5 rounded-full border border-[#B08A45]/60 text-[10.5px] uppercase tracking-widest font-sans-refined text-[#B08A45] font-semibold">
+                  {content.eventDetails.day} • {content.eventDetails.date} {content.eventDetails.monthYear}
+                </div>
+              </div>
+            </div>
+
+            {/* 1. LEFT DOOR PANEL */}
             <motion.div
-              className="absolute top-0 left-0 w-[calc(50%-3px)] sm:w-[calc(50%-4px)] h-full z-20 origin-left preserve-3d overflow-hidden bg-[#101B2D] shadow-[6px_0_25px_rgba(0,0,0,0.85)] border-r border-[#6B4E1B]/60"
+              className="absolute top-0 left-0 w-[calc(50%-3px)] sm:w-[calc(50%-4px)] h-full z-20 origin-left preserve-3d overflow-hidden bg-[#101B2D] shadow-[6px_0_25px_rgba(0,0,0,0.85)] border-r border-[#6B4E1B]/60 sm:rounded-l-2xl"
               animate={
                 animating
                   ? {
@@ -205,25 +213,24 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                 />
 
                 {/* Full-width Horizontal Navy Belly Band with Gold Trim (Left Half) */}
-                <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-20 sm:h-24 bg-[#0E1726]/95 border-t-2 border-b-2 border-r-2 border-[#B08A45] shadow-2xl flex items-center justify-end pr-3 overflow-hidden">
+                <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-18 sm:h-22 bg-[#0E1726]/95 border-t-2 border-b-2 border-r-2 border-[#B08A45] shadow-2xl flex items-center justify-end pr-3 overflow-hidden">
                   <div className="w-full h-full opacity-40 bg-[linear-gradient(90deg,transparent,rgba(199,167,106,0.35))]" />
                   {/* Subtle Gold Pinstripe Echo inside belly band */}
                   <div className="absolute top-1.5 bottom-1.5 left-0 right-0 border-t border-b border-[#C7A76A]/30 pointer-events-none" />
                 </div>
-
               </div>
 
               {/* GLOSSY SLIT BEADING & SPECULAR HIGHLIGHT (Right edge of left door) */}
-              <div className="absolute top-0 right-0 bottom-0 w-[6px] sm:w-[7px] bg-gradient-to-r from-[#8C6928] via-[#FAF5EE] to-[#FFEEC7] border-l border-[#B08A45] shadow-[2px_0_6px_rgba(0,0,0,0.6)] z-10" />
+              <div className="absolute top-0 right-0 bottom-0 w-[6px] sm:w-[7px] bg-gradient-to-r from-[#8C6928] via-[#FAF5EE] to-[#C7A76A] border-l border-[#B08A45] shadow-[2px_0_6px_rgba(0,0,0,0.6)] z-10" />
               <div className="absolute top-0 right-[7px] bottom-0 w-[1.5px] bg-gradient-to-b from-[#FFFFFF]/30 via-[#FFFFFF]/90 to-[#FFFFFF]/30 z-10" />
 
               {/* Glossy Slit Edge Gleam */}
               <div className="absolute top-0 right-0 bottom-0 w-3 bg-gradient-to-l from-white/20 to-transparent pointer-events-none z-10" />
             </motion.div>
 
-            {/* 2. RIGHT FULL-SCREEN DOOR PANEL */}
+            {/* 2. RIGHT DOOR PANEL */}
             <motion.div
-              className="absolute top-0 right-0 w-[calc(50%-3px)] sm:w-[calc(50%-4px)] h-full z-20 origin-right preserve-3d overflow-hidden bg-[#101B2D] shadow-[-6px_0_25px_rgba(0,0,0,0.85)] border-l border-[#6B4E1B]/60"
+              className="absolute top-0 right-0 w-[calc(50%-3px)] sm:w-[calc(50%-4px)] h-full z-20 origin-right preserve-3d overflow-hidden bg-[#101B2D] shadow-[-6px_0_25px_rgba(0,0,0,0.85)] border-l border-[#6B4E1B]/60 sm:rounded-r-2xl"
               animate={
                 animating
                   ? {
@@ -258,12 +265,11 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                 />
 
                 {/* Full-width Horizontal Navy Belly Band with Gold Trim (Right Half) */}
-                <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-20 sm:h-24 bg-[#0E1726]/95 border-t-2 border-b-2 border-l-2 border-[#B08A45] shadow-2xl flex items-center justify-start pl-3 overflow-hidden">
+                <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-18 sm:h-22 bg-[#0E1726]/95 border-t-2 border-b-2 border-l-2 border-[#B08A45] shadow-2xl flex items-center justify-start pl-3 overflow-hidden">
                   <div className="w-full h-full opacity-40 bg-[linear-gradient(270deg,transparent,rgba(199,167,106,0.35))]" />
                   {/* Subtle Gold Pinstripe Echo inside belly band */}
                   <div className="absolute top-1.5 bottom-1.5 left-0 right-0 border-t border-b border-[#C7A76A]/30 pointer-events-none" />
                 </div>
-
               </div>
 
               {/* GLOSSY SLIT BEADING & SPECULAR HIGHLIGHT (Left edge of right door) */}
@@ -274,63 +280,71 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
               <div className="absolute top-0 left-0 bottom-0 w-3 bg-gradient-to-r from-white/20 to-transparent pointer-events-none z-10" />
             </motion.div>
 
-            {/* 3. SLIGHT GAP REVEAL & LUMINOUS BACKLIGHT SEAM (Between both doors) */}
-            <motion.div
-              className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-4 sm:w-5 z-15 pointer-events-none flex items-center justify-center overflow-hidden"
-              initial={{ opacity: 1 }}
-              animate={animating ? { opacity: 0, transition: { duration: 0.8, ease: 'easeOut' } } : { opacity: 1 }}
-            >
-              {/* Deep dark architectural shadow backing inside the door gap */}
-              <div className="w-full h-full bg-[#060B14] shadow-[inset_0_0_8px_rgba(0,0,0,0.95)]" />
-              {/* Golden Ambient Light Ray shining through the vertical door gap */}
-              <div className="absolute inset-y-0 w-1 sm:w-1.5 bg-gradient-to-b from-transparent via-[#FFF0CD] to-transparent shadow-[0_0_12px_rgba(255,235,185,0.95),0_0_24px_rgba(199,167,106,0.6)] opacity-90 animate-pulse" />
-            </motion.div>
-
-            {/* 4. CENTRAL ROYAL MEDALLION SEAL BUTTON (Centered over the slit) */}
-            <motion.div
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none"
-              animate={
-                animating
-                  ? {
-                      scale: 1.15,
-                      opacity: 0,
-                      y: '-70%',
-                      transition: { duration: 1.3, ease: 'easeOut' }
-                    }
-                  : { scale: [1, 1.025, 1] }
-              }
-              transition={
-                !animating
-                  ? { repeat: Infinity, duration: 3.2, ease: 'easeInOut' }
-                  : undefined
-              }
-            >
-              <RoyalMedallionButton size={128} initials="AA" interactive />
-
-              {/* Luminous Pulsing Halo Glow around Medallion */}
-              {!animating && (
-                <div className="absolute inset-0 rounded-full border-2 border-[#C7A76A]/50 animate-ping opacity-60 pointer-events-none" />
-              )}
-            </motion.div>
-
-            {/* 5. TAP TO OPEN INSTRUCTION BADGE */}
-            {!animating && (
+            {/* 3. SLIGHT GAP REVEAL & LUMINOUS BACKLIGHT SEAM (Rigidly Centered) */}
+            <div className="absolute inset-0 flex justify-center z-15 pointer-events-none">
               <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.8 }}
-                className="absolute bottom-8 left-1/2 -translate-x-1/2 w-max text-center z-30 pointer-events-none"
+                className="h-full w-3 sm:w-4 flex items-center justify-center overflow-hidden"
+                initial={{ opacity: 1 }}
+                animate={animating ? { opacity: 0, transition: { duration: 0.8, ease: 'easeOut' } } : { opacity: 1 }}
               >
-                <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0B1320]/95 border-2 border-[#B08A45] shadow-[0_6px_30px_rgba(0,0,0,0.9)] backdrop-blur-md">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#C7A76A] animate-pulse" />
-                  <span className="text-[#F3EBDD] text-xs sm:text-sm font-sans-refined uppercase tracking-[0.22em] font-semibold">
-                    {content.opening.tapToOpen}
-                  </span>
-                </div>
-                <p className="text-xs text-[#D9C9AA] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] font-serif-luxury mt-2 italic">
-                  {content.opening.tapInstruction}
-                </p>
+                {/* Deep dark architectural shadow backing inside the door gap */}
+                <div className="w-full h-full bg-[#060B14] shadow-[inset_0_0_8px_rgba(0,0,0,0.95)]" />
+                {/* Golden Ambient Light Ray shining through the vertical door gap */}
+                <div className="absolute inset-y-0 w-1 sm:w-1.5 bg-gradient-to-b from-transparent via-[#FFF0CD] to-transparent shadow-[0_0_12px_rgba(255,235,185,0.95),0_0_24px_rgba(199,167,106,0.6)] opacity-90 animate-pulse" />
               </motion.div>
+            </div>
+
+            {/* 4. CENTRAL ROYAL MEDALLION SEAL BUTTON (100% Guaranteed Mathematical Dead Center) */}
+            <div className="absolute inset-0 flex items-center justify-center z-30 pointer-events-none">
+              <motion.div
+                animate={
+                  animating
+                    ? {
+                        scale: 1.15,
+                        opacity: 0,
+                        y: -70,
+                        transition: { duration: 1.2, ease: 'easeOut' }
+                      }
+                    : { scale: [1, 1.025, 1] }
+                }
+                transition={
+                  !animating
+                    ? { repeat: Infinity, duration: 3.2, ease: 'easeInOut' }
+                    : undefined
+                }
+                className="relative flex items-center justify-center"
+              >
+                <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 flex items-center justify-center">
+                  <RoyalMedallionButton size="100%" initials="AA" interactive />
+                </div>
+
+                {/* Luminous Pulsing Halo Glow around Medallion */}
+                {!animating && (
+                  <div className="absolute -inset-1 rounded-full border-2 border-[#C7A76A]/50 animate-ping opacity-60 pointer-events-none" />
+                )}
+              </motion.div>
+            </div>
+
+            {/* 5. TAP TO OPEN INSTRUCTION BADGE (Rigid Centering via inset-x-0 flex justify-center) */}
+            {!animating && (
+              <div className="absolute bottom-5 sm:bottom-7 inset-x-0 flex justify-center z-30 pointer-events-none">
+                <motion.div
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4, duration: 0.8 }}
+                  className="text-center px-4"
+                >
+                  <div className="inline-flex items-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#0B1320]/95 border-2 border-[#B08A45] shadow-[0_6px_30px_rgba(0,0,0,0.9)] backdrop-blur-md">
+                    <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#C7A76A] animate-pulse" />
+                    <span className="text-[#F3EBDD] text-xs sm:text-sm font-sans-refined uppercase tracking-[0.22em] font-semibold">
+                      {content.opening.tapToOpen}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#D9C9AA] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] font-serif-luxury mt-2 italic">
+                    {content.opening.tapInstruction}
+                  </p>
+                </motion.div>
+              </div>
             )}
           </div>
         </motion.div>

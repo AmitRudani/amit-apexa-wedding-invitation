@@ -10,19 +10,22 @@ import React from 'react'
  * - Metallic 3D embossed serif monogram ("AA") with botanical leaf sprig
  */
 export const RoyalMedallionButton = ({
-  size = 112,
+  size,
   initials = 'AA',
   className = '',
   onClick,
   interactive = true
 }) => {
+  const computedStyle = size ? { width: size, height: size } : {}
+  const defaultSizeClass = !size ? 'w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32' : ''
+
   return (
     <div
       onClick={onClick}
-      style={{ width: size, height: size }}
+      style={computedStyle}
       className={`relative inline-flex items-center justify-center cursor-${
         interactive ? 'pointer hover:scale-105 active:scale-95 transition-transform duration-300' : 'default'
-      } select-none ${className}`}
+      } select-none ${defaultSizeClass} ${className}`}
     >
       {/* Outer Luminous Glow & Drop Shadow */}
       <div className="absolute inset-0 rounded-full shadow-[0_15px_40px_rgba(0,0,0,0.85),0_0_25px_rgba(199,167,106,0.35)]" />
