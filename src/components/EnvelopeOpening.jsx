@@ -10,6 +10,15 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
   const [fullyOpened, setFullyOpened] = useState(isOpen)
   const soundPlayedRef = useRef(false)
 
+  // Ensure fullyOpened syncs whenever isOpen prop changes
+  React.useEffect(() => {
+    setFullyOpened(isOpen)
+    if (!isOpen) {
+      setAnimating(false)
+      soundPlayedRef.current = false
+    }
+  }, [isOpen])
+
   // Paper rustle audio synthesis via Web Audio
   const playPaperSound = () => {
     if (soundPlayedRef.current) return
@@ -123,7 +132,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
 
           {/* THE PHYSICAL DOUBLE DOOR CONTAINER */}
           <motion.div
-            className="relative w-full max-w-[430px] aspect-[1/1.65] sm:aspect-[1/1.6] rounded-2xl shadow-[0_30px_90px_-15px_rgba(0,0,0,0.9),0_0_35px_rgba(176,138,69,0.22)] preserve-3d cursor-pointer overflow-hidden border border-[#B08A45]/50 bg-[#101B2D]"
+            className="relative w-full max-w-[420px] h-[82vh] max-h-[720px] min-h-[500px] rounded-2xl shadow-[0_30px_90px_-15px_rgba(0,0,0,0.9),0_0_35px_rgba(176,138,69,0.22)] preserve-3d cursor-pointer overflow-hidden border border-[#B08A45]/50 bg-[#101B2D]"
             onClick={handleOpenClick}
             whileHover={!animating ? { scale: 1.012 } : {}}
             transition={{ type: 'spring', stiffness: 300, damping: 25 }}
@@ -268,15 +277,15 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.8 }}
-                className="absolute -bottom-16 left-1/2 -translate-x-1/2 w-max text-center z-30"
+                className="absolute bottom-5 left-1/2 -translate-x-1/2 w-max text-center z-30 pointer-events-none"
               >
-                <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#101B2D]/90 border border-[#B08A45] shadow-[0_4px_25px_rgba(0,0,0,0.6)]">
+                <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#101B2D]/90 border border-[#B08A45] shadow-[0_4px_25px_rgba(0,0,0,0.6)] backdrop-blur-md">
                   <span className="w-2 h-2 rounded-full bg-[#C7A76A] animate-pulse" />
                   <span className="text-[#F3EBDD] text-xs font-sans-refined uppercase tracking-[0.22em] font-semibold">
                     {content.opening.tapToOpen}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#D9C9AA]/75 font-serif-luxury mt-1.5 italic">
+                <p className="text-[11px] text-[#FAF5EE] drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] font-serif-luxury mt-1 italic">
                   {content.opening.tapInstruction}
                 </p>
               </motion.div>

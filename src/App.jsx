@@ -13,14 +13,8 @@ import { BlessingsGift } from './components/BlessingsGift'
 import { Footer } from './components/Footer'
 
 export function AppContent() {
-  const [isOpened, setIsOpened] = useState(() => {
-    try {
-      return localStorage.getItem('weddingInvitationOpened') === 'true'
-    } catch {
-      return false
-    }
-  })
-
+  // Always start with the doors closed so visitors see the grand opening experience
+  const [isOpened, setIsOpened] = useState(false)
   const [audioTrigger, setAudioTrigger] = useState(false)
 
   const handleOpenInvitation = () => {
