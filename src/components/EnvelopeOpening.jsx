@@ -170,7 +170,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
           >
             {/* 1. LEFT FULL-SCREEN DOOR PANEL */}
             <motion.div
-              className="absolute top-0 left-0 w-1/2 h-full z-20 origin-left preserve-3d overflow-hidden bg-[#101B2D] shadow-[10px_0_35px_rgba(0,0,0,0.7)]"
+              className="absolute top-0 left-0 w-[calc(50%-3px)] sm:w-[calc(50%-4px)] h-full z-20 origin-left preserve-3d overflow-hidden bg-[#101B2D] shadow-[6px_0_25px_rgba(0,0,0,0.85)] border-r border-[#6B4E1B]/60"
               animate={
                 animating
                   ? {
@@ -205,7 +205,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                 />
 
                 {/* Full-width Horizontal Navy Belly Band with Gold Trim (Left Half) */}
-                <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-20 sm:h-24 bg-[#0E1726]/95 border-t-2 border-b-2 border-[#B08A45] shadow-2xl flex items-center justify-end pr-3 overflow-hidden">
+                <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-20 sm:h-24 bg-[#0E1726]/95 border-t-2 border-b-2 border-r-2 border-[#B08A45] shadow-2xl flex items-center justify-end pr-3 overflow-hidden">
                   <div className="w-full h-full opacity-40 bg-[linear-gradient(90deg,transparent,rgba(199,167,106,0.35))]" />
                   {/* Subtle Gold Pinstripe Echo inside belly band */}
                   <div className="absolute top-1.5 bottom-1.5 left-0 right-0 border-t border-b border-[#C7A76A]/30 pointer-events-none" />
@@ -214,16 +214,16 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
               </div>
 
               {/* GLOSSY SLIT BEADING & SPECULAR HIGHLIGHT (Right edge of left door) */}
-              <div className="absolute top-0 right-0 bottom-0 w-[7px] bg-gradient-to-r from-[#8C6928] via-[#FAF5EE] to-[#FFEEC7] border-l border-[#B08A45] shadow-[3px_0_8px_rgba(0,0,0,0.6)] z-10" />
-              <div className="absolute top-0 right-[8px] bottom-0 w-[1.5px] bg-gradient-to-b from-[#FFFFFF]/30 via-[#FFFFFF]/90 to-[#FFFFFF]/30 z-10" />
+              <div className="absolute top-0 right-0 bottom-0 w-[6px] sm:w-[7px] bg-gradient-to-r from-[#8C6928] via-[#FAF5EE] to-[#FFEEC7] border-l border-[#B08A45] shadow-[2px_0_6px_rgba(0,0,0,0.6)] z-10" />
+              <div className="absolute top-0 right-[7px] bottom-0 w-[1.5px] bg-gradient-to-b from-[#FFFFFF]/30 via-[#FFFFFF]/90 to-[#FFFFFF]/30 z-10" />
 
               {/* Glossy Slit Edge Gleam */}
-              <div className="absolute top-0 right-0 bottom-0 w-4 bg-gradient-to-l from-white/20 to-transparent pointer-events-none z-10" />
+              <div className="absolute top-0 right-0 bottom-0 w-3 bg-gradient-to-l from-white/20 to-transparent pointer-events-none z-10" />
             </motion.div>
 
             {/* 2. RIGHT FULL-SCREEN DOOR PANEL */}
             <motion.div
-              className="absolute top-0 right-0 w-1/2 h-full z-20 origin-right preserve-3d overflow-hidden bg-[#101B2D] shadow-[-10px_0_35px_rgba(0,0,0,0.7)]"
+              className="absolute top-0 right-0 w-[calc(50%-3px)] sm:w-[calc(50%-4px)] h-full z-20 origin-right preserve-3d overflow-hidden bg-[#101B2D] shadow-[-6px_0_25px_rgba(0,0,0,0.85)] border-l border-[#6B4E1B]/60"
               animate={
                 animating
                   ? {
@@ -258,7 +258,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                 />
 
                 {/* Full-width Horizontal Navy Belly Band with Gold Trim (Right Half) */}
-                <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-20 sm:h-24 bg-[#0E1726]/95 border-t-2 border-b-2 border-[#B08A45] shadow-2xl flex items-center justify-start pl-3 overflow-hidden">
+                <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-20 sm:h-24 bg-[#0E1726]/95 border-t-2 border-b-2 border-l-2 border-[#B08A45] shadow-2xl flex items-center justify-start pl-3 overflow-hidden">
                   <div className="w-full h-full opacity-40 bg-[linear-gradient(270deg,transparent,rgba(199,167,106,0.35))]" />
                   {/* Subtle Gold Pinstripe Echo inside belly band */}
                   <div className="absolute top-1.5 bottom-1.5 left-0 right-0 border-t border-b border-[#C7A76A]/30 pointer-events-none" />
@@ -267,20 +267,24 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
               </div>
 
               {/* GLOSSY SLIT BEADING & SPECULAR HIGHLIGHT (Left edge of right door) */}
-              <div className="absolute top-0 left-0 bottom-0 w-[7px] bg-gradient-to-l from-[#8C6928] via-[#FAF5EE] to-[#FFEEC7] border-r border-[#B08A45] shadow-[-3px_0_8px_rgba(0,0,0,0.6)] z-10" />
-              <div className="absolute top-0 left-[8px] bottom-0 w-[1.5px] bg-gradient-to-b from-[#FFFFFF]/30 via-[#FFFFFF]/90 to-[#FFFFFF]/30 z-10" />
+              <div className="absolute top-0 left-0 bottom-0 w-[6px] sm:w-[7px] bg-gradient-to-l from-[#8C6928] via-[#FAF5EE] to-[#C7A76A] border-r border-[#B08A45] shadow-[-2px_0_6px_rgba(0,0,0,0.6)] z-10" />
+              <div className="absolute top-0 left-[7px] bottom-0 w-[1.5px] bg-gradient-to-b from-[#FFFFFF]/30 via-[#FFFFFF]/90 to-[#FFFFFF]/30 z-10" />
 
               {/* Glossy Slit Edge Gleam */}
-              <div className="absolute top-0 left-0 bottom-0 w-4 bg-gradient-to-r from-white/20 to-transparent pointer-events-none z-10" />
+              <div className="absolute top-0 left-0 bottom-0 w-3 bg-gradient-to-r from-white/20 to-transparent pointer-events-none z-10" />
             </motion.div>
 
-            {/* 3. CENTER SLIT GLOSS & LUMINOUS LIGHT BEAM (Shimmering vertical light seam) */}
-            {!animating && (
-              <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[3px] z-25 pointer-events-none">
-                {/* Glowing Slit Light Ray from Behind Doors */}
-                <div className="w-full h-full bg-gradient-to-b from-transparent via-[#FFF2D6] to-transparent shadow-[0_0_18px_rgba(255,235,185,0.9),0_0_8px_rgba(199,167,106,0.9)] opacity-90 animate-pulse" />
-              </div>
-            )}
+            {/* 3. SLIGHT GAP REVEAL & LUMINOUS BACKLIGHT SEAM (Between both doors) */}
+            <motion.div
+              className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-4 sm:w-5 z-15 pointer-events-none flex items-center justify-center overflow-hidden"
+              initial={{ opacity: 1 }}
+              animate={animating ? { opacity: 0, transition: { duration: 0.8, ease: 'easeOut' } } : { opacity: 1 }}
+            >
+              {/* Deep dark architectural shadow backing inside the door gap */}
+              <div className="w-full h-full bg-[#060B14] shadow-[inset_0_0_8px_rgba(0,0,0,0.95)]" />
+              {/* Golden Ambient Light Ray shining through the vertical door gap */}
+              <div className="absolute inset-y-0 w-1 sm:w-1.5 bg-gradient-to-b from-transparent via-[#FFF0CD] to-transparent shadow-[0_0_12px_rgba(255,235,185,0.95),0_0_24px_rgba(199,167,106,0.6)] opacity-90 animate-pulse" />
+            </motion.div>
 
             {/* 4. CENTRAL ROYAL MEDALLION SEAL BUTTON (Centered over the slit) */}
             <motion.div
