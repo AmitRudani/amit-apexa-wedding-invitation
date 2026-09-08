@@ -1,0 +1,556 @@
+{
+  "meta": {
+    "weddingDateISO": "2025-05-25T18:16:00+05:30",
+    "coupleInitials": "K N",
+    "venueCoordinates": {
+      "lat": 26.9855,
+      "lng": 75.8513
+    },
+    "audioTrack": {
+      "title": "Royal Shehnai & Sitar Harmony",
+      "raga": "Raag Yaman - Kalyani"
+    }
+  },
+
+  "en": {
+    "navigation": {
+      "home": "Home",
+      "story": "Our Story",
+      "events": "Events",
+      "venue": "Venue",
+      "countdown": "Countdown",
+      "gallery": "Gallery",
+      "rsvp": "RSVP",
+      "replay": "View Envelope"
+    },
+
+    "invitation": {
+      "ganeshMantra": "|| SHREE GANESHAY NAMAH ||",
+      "blessing": "WITH THE BLESSINGS OF OUR PARENTS",
+      "invitationText": "WE CORDIALLY INVITE YOU TO CELEBRATE THE WEDDING OF",
+      "and": "and",
+      "daughterOf": "Daughter of",
+      "sonOf": "Son of",
+      "reception": "RECEPTION TO FOLLOW"
+    },
+
+    "couple": {
+      "bride": "KAJAL",
+      "groom": "NITESH",
+      "monogram": "K N",
+      "brideTitle": "Kajal Sharma",
+      "groomTitle": "Nitesh Agarwal",
+      "brideBio": "Radiant, poised, and carrying a heart filled with warmth and graceful traditions.",
+      "groomBio": "Charming, driven, and devoted to building a lifetime of laughter and shared dreams."
+    },
+
+    "parents": {
+      "brideFather": "MR. RAJESH SHARMA",
+      "brideMother": "MRS. SUNITA SHARMA",
+      "groomFather": "MR. SURESH AGARWAL",
+      "groomMother": "MRS. POONAM AGARWAL"
+    },
+
+    "eventDetails": {
+      "day": "SUNDAY",
+      "date": "25",
+      "monthYear": "MAY, 2025",
+      "muhurat": "MUHURAT",
+      "time": "06:16 PM",
+      "timeSuffix": "ONWARDS",
+      "venue": "THE GRAND TAJ",
+      "location": "JAIPUR, RAJASTHAN"
+    },
+
+    "opening": {
+      "tapToOpen": "Tap to Open Invitation",
+      "tapInstruction": "Touch the golden seal to reveal the royal card",
+      "skipIntro": "Skip Intro",
+      "openedHint": "Scroll down to explore celebrations"
+    },
+
+    "countdown": {
+      "title": "Counting Down to Forever",
+      "subtitle": "Until two souls unite in the sacred bond of matrimony",
+      "days": "DAYS",
+      "hours": "HOURS",
+      "minutes": "MINUTES",
+      "seconds": "SECONDS"
+    },
+
+    "story": {
+      "sectionTitle": "Our Story",
+      "sectionSubtitle": "A journey scripted in the stars and sealed with forever",
+      "milestones": [
+        {
+          "year": "2021",
+          "title": "The Serendipitous Meeting",
+          "tag": "First Glimpse",
+          "description": "An unexpected introduction on a quiet evening in Mumbai where a casual greeting turned into an unforgettable conversation."
+        },
+        {
+          "year": "2022",
+          "title": "Endless Conversations",
+          "tag": "Falling in Love",
+          "description": "Shared coffees, favorite books, and long talks under the monsoon rain that made hours feel like fleeting minutes."
+        },
+        {
+          "year": "2024",
+          "title": "The Golden Proposal",
+          "tag": "She Said Yes",
+          "description": "Under the starlit sky of Udaipur with a golden sunset reflecting over the lake, Nitesh asked the question of a lifetime."
+        },
+        {
+          "year": "2025",
+          "title": "The Sacred Vows",
+          "tag": "Forever Begins",
+          "description": "Surrounded by our beloved families, taking seven sacred pheras to embark on an eternity of love, honor, and togetherness."
+        }
+      ]
+    },
+
+    "events": {
+      "sectionTitle": "Wedding Festivities",
+      "sectionSubtitle": "We request the honor of your presence across our auspicious ceremonies",
+      "list": [
+        {
+          "id": "haldi",
+          "name": "Haldi Ceremony",
+          "subname": "Mangal Snan & Turmeric Blessings",
+          "day": "Saturday",
+          "date": "24 May 2025",
+          "time": "10:00 AM",
+          "venue": "Sunlit Courtyard, The Grand Taj",
+          "attire": "Auspicious Shades of Yellow & Marigold",
+          "description": "An auspicious morning filled with joyous laughter, sacred turmeric paste, fragrant marigold flowers, and lively folk songs.",
+          "icon": "sparkles"
+        },
+        {
+          "id": "mehendi",
+          "name": "Mehendi Ceremony",
+          "subname": "Intricate Henna & Folk Melodies",
+          "day": "Saturday",
+          "date": "24 May 2025",
+          "time": "03:30 PM",
+          "venue": "Mughal Fountain Lawns, The Grand Taj",
+          "attire": "Festive Greens, Florals & Ethnic Pastels",
+          "description": "Adorning hands with delicate henna artwork, soothing flute melodies, sweet Rajasthani delicacies, and afternoon celebrations.",
+          "icon": "palette"
+        },
+        {
+          "id": "sangeet",
+          "name": "Sangeet Night",
+          "subname": "A Royal Evening of Dance & Music",
+          "day": "Saturday",
+          "date": "24 May 2025",
+          "time": "07:30 PM",
+          "venue": "The Royal Amber Ballroom, The Grand Taj",
+          "attire": "Regal Royal Blue, Antique Gold & Festive Glam",
+          "description": "Spectacular performances by both families, unforgettable musical duets, and dancing the night away under crystal chandeliers.",
+          "icon": "music"
+        },
+        {
+          "id": "wedding",
+          "name": "The Wedding / Muhurat",
+          "subname": "Hast Melap & Seven Sacred Pheras",
+          "day": "Sunday",
+          "date": "25 May 2025",
+          "time": "06:16 PM",
+          "venue": "The Heritage Mandapam, The Grand Taj",
+          "attire": "Traditional Indian Royal Attire",
+          "description": "The sacred union solemnized with ancient Vedic chants, vermilion blessings, and timeless rituals around the sacred fire.",
+          "icon": "flame"
+        },
+        {
+          "id": "reception",
+          "name": "Royal Reception",
+          "subname": "Dinner, Cocktails & Welcoming the Newlyweds",
+          "day": "Sunday",
+          "date": "25 May 2025",
+          "time": "08:30 PM",
+          "venue": "The Grand Taj Palace Terraces",
+          "attire": "Formal Evening / Black Tie or Royal Ethnic",
+          "description": "A magnificent banquet celebrating the newly wedded couple with live acoustic Indian classical fusion, toasts, and royal dinner.",
+          "icon": "glass-water"
+        }
+      ],
+      "addToCalendar": "Add to Calendar",
+      "dressCode": "Dress Code"
+    },
+
+    "venue": {
+      "sectionTitle": "The Venue",
+      "sectionSubtitle": "A majestic palace backdrop for an unforgettable royal celebration",
+      "name": "The Grand Taj",
+      "city": "Jaipur, Rajasthan",
+      "address": "Amer Palace Road, Royal Heritage Enclave, Jaipur, Rajasthan 302001",
+      "airportNote": "28 km from Jaipur International Airport (JAI) • 14 km from Jaipur Railway Station",
+      "conciergeTitle": "Hospitality & Stay",
+      "conciergeDesc": "Luxury suites and guest transport have been arranged for all wedding attendees. Valet parking is available at the palace porch.",
+      "getDirections": "Get Directions on Google Maps"
+    },
+
+    "gallery": {
+      "sectionTitle": "Cherished Moments",
+      "sectionSubtitle": "A visual glimpse into our pre-wedding celebrations and shared adventures",
+      "categories": {
+        "all": "All Photos",
+        "prewedding": "Pre-Wedding",
+        "portraits": "Portraits",
+        "moments": "Candid"
+      },
+      "items": [
+        {
+          "title": "Royal Palace Portrait",
+          "caption": "Serenade under Jaipur's golden sandstone arches",
+          "category": "portraits",
+          "alt": "Couple in traditional royal attire"
+        },
+        {
+          "title": "Twilight by the Lake",
+          "caption": "Golden hour reflections in Udaipur",
+          "category": "prewedding",
+          "alt": "Couple by the lake at sunset"
+        },
+        {
+          "title": "Intricate Henna Details",
+          "caption": "Fine bridal mehendi with hidden initials",
+          "category": "moments",
+          "alt": "Bridal henna art"
+        },
+        {
+          "title": "The Golden Glow",
+          "caption": "Laughter captured during the sunset stroll",
+          "category": "prewedding",
+          "alt": "Romantic evening shot"
+        },
+        {
+          "title": "Heritage Colonnades",
+          "caption": "Walking together through timeless Mughal pillars",
+          "category": "portraits",
+          "alt": "Couple walking down palace hallway"
+        },
+        {
+          "title": "Whispered Promises",
+          "caption": "Unscripted moments of pure happiness",
+          "category": "moments",
+          "alt": "Candid couple laughing"
+        }
+      ]
+    },
+
+    "rsvp": {
+      "sectionTitle": "RSVP & Blessings",
+      "sectionSubtitle": "Your gracious presence will fill our special day with immense joy and blessings",
+      "nameLabel": "Full Name",
+      "namePlaceholder": "e.g. Anand & Family",
+      "phoneLabel": "Phone Number / WhatsApp",
+      "phonePlaceholder": "+91 98765 43210",
+      "attendingLabel": "Will you be attending?",
+      "attendingYes": "Joyfully Accept",
+      "attendingNo": "Regretfully Decline",
+      "guestsLabel": "Total Number of Guests",
+      "guestsOptions": ["1 Person", "2 Guests", "3 Guests", "4 Guests", "5+ Family Members"],
+      "eventsLabel": "Ceremonies you will attend",
+      "dietLabel": "Dietary Preference",
+      "dietOptions": [
+        "Pure Vegetarian",
+        "Jain (No Root Veg)",
+        "Swaminarayan (No Onion / Garlic)",
+        "Vegan"
+      ],
+      "wishesLabel": "Message & Blessings for the Couple",
+      "wishesPlaceholder": "Share your prayers, love, or blessings for Kajal & Nitesh...",
+      "submitButton": "Send RSVP & Blessings",
+      "submittingButton": "Submitting...",
+      "successTitle": "Blessings Received with Immense Joy!",
+      "successDesc": "Thank you for confirming your presence. We eagerly look forward to celebrating with you in royal Jaipur.",
+      "sendAnother": "Submit Another Response"
+    },
+
+    "blessings": {
+      "title": "Sacred Blessings",
+      "quote": "Your presence, love, and sacred blessings are the only gifts we cherish.",
+      "note": "We humbly request no boxed gifts. Your gracious presence to bless the couple is our greatest honor."
+    },
+
+    "footer": {
+      "tagline": "With love, we invite you to celebrate with us.",
+      "couple": "Kajal & Nitesh",
+      "families": "Sharma & Agarwal Families",
+      "contactHelp": "For travel assistance or questions, please reach out to the wedding concierge.",
+      "credit": "Handcrafted with royal elegance for an unforgettable Indian wedding celebration."
+    }
+  },
+
+  "gu": {
+    "navigation": {
+      "home": "હોમ",
+      "story": "અમારી કહાની",
+      "events": "વિધિઓ",
+      "venue": "શુભ સ્થળ",
+      "countdown": "મંગલ ઘડી",
+      "gallery": "ગેલેરી",
+      "rsvp": "આર.એસ.વી.પી.",
+      "replay": "કવર જુઓ"
+    },
+
+    "invitation": {
+      "ganeshMantra": "|| શ્રી ગણેશાય નમઃ ||",
+      "blessing": "માતા-પિતાના આશીર્વાદ સાથે",
+      "invitationText": "અમને અત્યંત આનંદ થાય છે કે આપને અમારા લગ્ન પ્રસંગે હાર્દિક આમંત્રણ પાઠવીએ છીએ",
+      "and": "અને",
+      "daughterOf": "સુપુત્રી",
+      "sonOf": "સુપુત્ર",
+      "reception": "સ્વાગત સમારંભ ત્યારબાદ યોજાશે"
+    },
+
+    "couple": {
+      "bride": "કાજલ",
+      "groom": "નિતેશ",
+      "monogram": "કે એન",
+      "brideTitle": "કાજલ શર્મા",
+      "groomTitle": "નિતેશ અગ્રવાલ",
+      "brideBio": "સંસ્કારી, વિનમ્ર અને સંસ્કૃતિ તથા આધુનિક મૂલ્યોનો સુંદર સમન્વય ધરાવતી.",
+      "groomBio": "પરિશ્રમી, પ્રેરણાદાયી અને પરિવાર પ્રત્યે સમર્પિત જીવનસાથી."
+    },
+
+    "parents": {
+      "brideFather": "શ્રી રાજેશ શર્મા",
+      "brideMother": "શ્રીમતી સુનિતા શર્મા",
+      "groomFather": "શ્રી સુરેશ અગ્રવાલ",
+      "groomMother": "શ્રીમતી પૂનમ અગ્રવાલ"
+    },
+
+    "eventDetails": {
+      "day": "રવિવાર",
+      "date": "૨૫",
+      "monthYear": "મે, ૨૦૨૫",
+      "muhurat": "મુહૂર્ત",
+      "time": "સાંજે ૦૬:૧૬ વાગ્યે",
+      "timeSuffix": "થી આગળ",
+      "venue": "ધ ગ્રાન્ડ તાજ",
+      "location": "જયપુર, રાજસ્થાન"
+    },
+
+    "opening": {
+      "tapToOpen": "આમંત્રણ પત્રિકા ખોલવા ક્લિક કરો",
+      "tapInstruction": "શાહી કંકોતરી ખોલવા માટે સોનેરી સીલ પર સ્પર્શ કરો",
+      "skipIntro": "સીધા પ્રવેશ કરો",
+      "openedHint": "વિધિઓ અને વિશેષ વિગતો જોવા નીચે સ્ક્રોલ કરો"
+    },
+
+    "countdown": {
+      "title": "મંગલ ઘડીની પ્રતીક્ષા",
+      "subtitle": "જ્યાં સુધી બે પવિત્ર આત્માઓ લગ્નના પવિત્ર બંધનમાં ન બંધાય",
+      "days": "દિવસો",
+      "hours": "કલાકો",
+      "minutes": "મિનિટ",
+      "seconds": "સેકન્ડ"
+    },
+
+    "story": {
+      "sectionTitle": "અમારી પ્રેમ કહાની",
+      "sectionSubtitle": "નસીબના ચોપડે લખાયેલી અને આશીર્વાદથી મહેકતી સફર",
+      "milestones": [
+        {
+          "year": "૨૦૨૧",
+          "title": "પ્રથમ મુલાકાત",
+          "tag": "સ્નેહની શરૂઆત",
+          "description": "મુંબઈની એક શાંત સાંજે અણધારી મુલાકાત, જ્યાં એક સાદી વાતચીત અવિસ્મરણીય ક્ષણોમાં ફેરવાઈ ગઈ."
+        },
+        {
+          "year": "૨૦૨૨",
+          "title": "મનની વાતો અને મૈત્રી",
+          "tag": "હૃદયનું જોડાણ",
+          "description": "વરસાદના વાતાવરણમાં લાંબી વાતો, પુસ્તકો અને ચાના સંગાથે કલાકો ક્ષણિક પળો જેવા લાગવા માંડ્યા."
+        },
+        {
+          "year": "૨૦૨૪",
+          "title": "જીવનભરનો સાથ",
+          "tag": "સગાઈનો સંકલ્પ",
+          "description": "ઉદયપુરના સરોવર કિનારે તારાઓની સાક્ષીએ નિતેશે હંમેશ માટે જીવનસાથી બનવાનો પ્રસ્તાવ મૂક્યો."
+        },
+        {
+          "year": "૨૦૨૫",
+          "title": "પવિત્ર સાત ફેરા",
+          "tag": "સદાકાળનો સંગાથ",
+          "description": "પરિવારજનોના આશીર્વાદ સાથે અગ્નિની સાક્ષીએ સાત પવિત્ર ફેરા લઈને અવિરત સ્નેહની સફરનો પ્રારંભ."
+        }
+      ]
+    },
+
+    "events": {
+      "sectionTitle": "મંગલ વિધિઓ અને ઉત્સવ",
+      "sectionSubtitle": "અમારા જીવનના આ શુભ પ્રસંગોમાં આપ સકુટુંબ પધારી શોભા વધારશો",
+      "list": [
+        {
+          "id": "haldi",
+          "name": "પીઠી રસમ (હળદર વિધિ)",
+          "subname": "મંગલ સ્નાન અને હળદરના આશીર્વાદ",
+          "day": "શનિવાર",
+          "date": "૨૪ મે ૨૦૨૫",
+          "time": "સવારે ૧૦:૦૦ વાગ્યે",
+          "venue": "સનલિટ ચોક, ધ ગ્રાન્ડ તાજ",
+          "attire": "પીળા રંગના માંગલિક પરંપરાગત વસ્ત્રો",
+          "description": "માંગલિક ગીતો, ગલગોટાના પુષ્પો અને સુગંધિત હળદરના આશીર્વાદ સાથે આનંદમય સવાર.",
+          "icon": "sparkles"
+        },
+        {
+          "id": "mehendi",
+          "name": "મહેંદી ઉત્સવ",
+          "subname": "રંગબેરંગી કલા અને લોક સંગીત",
+          "day": "શનિવાર",
+          "date": "૨૪ મે ૨૦૨૫",
+          "time": "બપોરે ૦૩:૩૦ વાગ્યે",
+          "venue": "મુઘલ ફાઉન્ટેન લોન, ધ ગ્રાન્ડ તાજ",
+          "attire": "લીલા અને ઉત્સવીય પેસ્ટલ પરિધાન",
+          "description": "હાથમાં શોભતી બારીક મહેંદી, વાંસળીના મધુર સૂર અને રાજસ્થાની સ્વાદિષ્ટ વાનગીઓનો સંગમ.",
+          "icon": "palette"
+        },
+        {
+          "id": "sangeet",
+          "name": "સંગીત સંધ્યા",
+          "subname": "શાહી નૃત્ય અને સંગીતમય રાત",
+          "day": "શનિવાર",
+          "date": "૨૪ મે ૨૦૨૫",
+          "time": "સાંજે ૦૭:૩૦ વાગ્યે",
+          "venue": "ધ રોયલ આમેર બોલરૂમ, ધ ગ્રાન્ડ તાજ",
+          "attire": "રોયલ બ્લુ, સોનેરી અને આકર્ષક પોશાક",
+          "description": "પરિવારજનોના મનમોહક ડાન્સ પર્ફોર્મન્સ, ઢોલ-નગારા અને ઝુમ્મરની રોશની વચ્ચે સંગીતમય ઉજવણી.",
+          "icon": "music"
+        },
+        {
+          "id": "wedding",
+          "name": "શુભ લગ્ન / મુહૂર્ત",
+          "subname": "હસ્તમેળાપ અને સાત મંગલ ફેરા",
+          "day": "રવિવાર",
+          "date": "૨૫ મે ૨૦૨૫",
+          "time": "સાંજે ૦૬:૧૬ વાગ્યે",
+          "venue": "ધ હેરિટેજ મંડપમ, ધ ગ્રાન્ડ તાજ",
+          "attire": "પરંપરાગત રાજવી પરિધાન",
+          "description": "વેદોક્ત મંત્રોચ્ચાર, સિંદૂરદાન, કંઠહાર અને પવિત્ર અગ્નિદેવની સાક્ષીએ દિવ્ય લગ્ન વિધિ.",
+          "icon": "flame"
+        },
+        {
+          "id": "reception",
+          "name": "સ્વાગત સમારંભ (રિસેપ્શન)",
+          "subname": "નવદંપતીનું સ્વાગત અને શાહી ભોજન",
+          "day": "રવિવાર",
+          "date": "૨૫ મે ૨૦૨૫",
+          "time": "સાંજે ૦૮:૩૦ વાગ્યે",
+          "venue": "ધ ગ્રાન્ડ તાજ પેલેસ ટેરેસ",
+          "attire": "ઔપચારિક શાહી સાંજનો પોશાક",
+          "description": "નવદંપતીને અંતરના આશીર્વાદ, શાહી પ્રીતિભોજન અને શાસ્ત્રીય સંગીતની સુરાવલીઓ વચ્ચે ભવ્ય રાત્રિ.",
+          "icon": "glass-water"
+        }
+      ],
+      "addToCalendar": "કેલેન્ડરમાં નોંધો",
+      "dressCode": "પોશાક / ડ્રેસ કોડ"
+    },
+
+    "venue": {
+      "sectionTitle": "શુભ સ્થળ",
+      "sectionSubtitle": "શાહી લગ્નોત્સવ માટે એક ભવ્ય અને ઐતિહાસિક મહેલ",
+      "name": "ધ ગ્રાન્ડ તાજ",
+      "city": "જયપુર, રાજસ્થાન",
+      "address": "આમેર પેલેસ રોડ, રોયલ હેરિટેજ એન્ક્લેવ, જયપુર, રાજસ્થાન ૩૦૨૦૦૧",
+      "airportNote": "જયપુર એરપોર્ટ (JAI) થી ૨૮ કિ.મી. • જયપુર રેલવે સ્ટેશનથી ૧૪ કિ.મી.",
+      "conciergeTitle": "રહેઠાણ અને આતિથ્ય",
+      "conciergeDesc": "સર્વે પધારેલા વ્હાલા મહેમાનો માટે લક્ઝરી સુટ્સ અને વાહનની સુવિધા ઉપલબ્ધ છે. પેલેસ પોર્ચ ખાતે વેલે પાર્કિંગની ઉત્તમ સગવડ છે.",
+      "getDirections": "ગૂગલ મેપ્સ પર રસ્તો જુઓ"
+    },
+
+    "gallery": {
+      "sectionTitle": "મધુર સ્મૃતિઓ",
+      "sectionSubtitle": "પ્રી-વેડિંગ અને સ્નેહની સુંદર ક્ષણોની એક ઝલક",
+      "categories": {
+        "all": "બધી તસવીરો",
+        "prewedding": "પ્રી-વેડિંગ",
+        "portraits": "શાહી પોટ્રેટ",
+        "moments": "સ્નેહભરી ક્ષણો"
+      },
+      "items": [
+        {
+          "title": "શાહી મહેલનું પોટ્રેટ",
+          "caption": "જયપુરના સોનેરી પથ્થરોના ઝરૂખા વચ્ચે",
+          "category": "portraits",
+          "alt": "પરંપરાગત શાહી પોશાકમાં યુગલ"
+        },
+        {
+          "title": "સરોવર તટે સાંજ",
+          "caption": "ઉદયપુરના સરોવરમાં સૂર્યાસ્તનો સુંદર પ્રતિછાયા",
+          "category": "prewedding",
+          "alt": "સાંજના સમયે તળાવ કિનારે"
+        },
+        {
+          "title": "નાજુક મહેંદીની ભાત",
+          "caption": "હાથમાં છુપાયેલા વ્હાલભર્યા અક્ષરો",
+          "category": "moments",
+          "alt": "દુલ્હનની મહેંદી કલા"
+        },
+        {
+          "title": "સોનેરી સાંજનો પ્રકાશ",
+          "caption": "સૂર્યાસ્તની રોશનીમાં ખુશીઓની સુગંધ",
+          "category": "prewedding",
+          "alt": "રોમેન્ટિક સાંજની ક્ષણ"
+        },
+        {
+          "title": "ઐતિહાસિક સ્તંભો",
+          "caption": "ઐતિહાસિક મુઘલ સ્તંભો વચ્ચે એકસાથે કદમ",
+          "category": "portraits",
+          "alt": "મહેલના સ્તંભો વચ્ચે"
+        },
+        {
+          "title": "પ્રેમભર્યા સંવાદો",
+          "caption": "સાચા હૃદયના નિર્દોષ હાસ્યની ક્ષણો",
+          "category": "moments",
+          "alt": "હસતી ક્ષણો"
+        }
+      ]
+    },
+
+    "rsvp": {
+      "sectionTitle": "આર.એસ.વી.પી. અને આશીર્વાદ",
+      "sectionSubtitle": "આપની ઉપસ્થિતિ અમારા લગ્નોત્સવની શોભામાં વધારો કરશે",
+      "nameLabel": "આપનું પૂરું નામ",
+      "namePlaceholder": "દા.ત. આનંદભાઈ અને પરિવાર",
+      "phoneLabel": "સંપર્ક નંબર / વ્હોટ્સએપ",
+      "phonePlaceholder": "+91 98765 43210",
+      "attendingLabel": "શું આપ પધારી શકશો?",
+      "attendingYes": "અવશ્ય પધારીશ (હર્ષપૂર્વક સ્વીકાર)",
+      "attendingNo": "ક્ષમા કરશો, ઉપસ્થિત નહીં રહી શકું",
+      "guestsLabel": "કુલ મહેમાનોની સંખ્યા",
+      "guestsOptions": ["૧ વ્યક્તિ", "૨ વ્યક્તિઓ", "૩ વ્યક્તિઓ", "૪ વ્યક્તિઓ", "૫+ આખો પરિવાર"],
+      "eventsLabel": "આપ કઈ વિધિઓમાં હાજરી આપશો?",
+      "dietLabel": "ભોજન પસંદગી",
+      "dietOptions": [
+        "શુદ્ધ શાકાહારી",
+        "જૈન ભોજન (કંદમૂળ રહિત)",
+        "સ્વામિનારાયણ (ડુંગળી-લસણ રહિત)",
+        "વિગન (Vegan)"
+      ],
+      "wishesLabel": "વર-વધૂ માટે શુભકામનાઓ અને આશીર્વાદ",
+      "wishesPlaceholder": "કાજલ અને નિતેશ માટે આપના સ્નેહભર્યા આશીર્વાદ અહીં લખો...",
+      "submitButton": "આર.એસ.વી.પી. મોકલો",
+      "submittingButton": "મોકલાઈ રહ્યું છે...",
+      "successTitle": "આપના આશીર્વાદ હૃદયપૂર્વક સ્વીકાર્યા!",
+      "successDesc": "આપની ઉપસ્થિતિની નોંધ લેવામાં આવી છે. જયપુરમાં આપનું શાહી સ્વાગત કરવા અમે ઉત્સુક છીએ.",
+      "sendAnother": "બીજો પ્રતિભાવ મોકલો"
+    },
+
+    "blessings": {
+      "title": "અંતરના આશીર્વાદ",
+      "quote": "આપની ઉપસ્થિતિ, પ્રેમ અને અંતરના આશીર્વાદ જ અમારા માટે સૌથી મોટી અમૂલ્ય ભેટ છે.",
+      "note": "કૃપા કરીને કોઈ ભૌતિક ભેટ લાવવી નહીં. ફક્ત આપના પાવન આશીર્વાદ જ સ્વીકાર્ય છે."
+    },
+
+    "footer": {
+      "tagline": "અમે હૃદયપૂર્વક આપને અમારા આ મંગલ મહોત્સવમાં આમંત્રિત કરીએ છીએ.",
+      "couple": "કાજલ અને નિતેશ",
+      "families": "શર્મા અને અગ્રવાલ પરિવાર",
+      "contactHelp": "મુસાફરી કે સહાયતા માટે કૃપા કરીને વેડિંગ હેલ્પડેસ્કનો સંપર્ક કરો.",
+      "credit": "શાહી ભારતીય પરંપરા અને આધુનિક ગરિમા સાથે સમર્પિત."
+    }
+  }
+}
