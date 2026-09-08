@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import confetti from 'canvas-confetti'
-import { WaxSealStamp } from './WaxSealStamp'
+import { RoyalMedallionButton } from './RoyalMedallionButton'
 import { useLanguage } from '../context/LanguageContext'
 
 export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
@@ -27,7 +27,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
       const AudioCtx = window.AudioContext || window.webkitAudioContext
       const ctx = new AudioCtx()
 
-      // Slow resonant low frequency ambient rumble + paper rustle
+      // Slow resonant low-frequency ambient rumble + paper rustle
       const duration = 3.5
       const bufferSize = ctx.sampleRate * duration
       const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate)
@@ -151,15 +151,15 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
 
           {/* THE PHYSICAL DOUBLE DOOR CONTAINER */}
           <motion.div
-            className="relative w-full max-w-[430px] h-[82vh] max-h-[730px] min-h-[500px] rounded-2xl shadow-[0_40px_110px_-15px_rgba(0,0,0,0.98),0_0_50px_rgba(176,138,69,0.3)] preserve-3d cursor-pointer overflow-hidden border-2 border-[#B08A45] bg-[#101B2D]"
+            className="relative w-full max-w-[430px] h-[82vh] max-h-[730px] min-h-[500px] rounded-2xl shadow-[0_40px_110px_-15px_rgba(0,0,0,0.98),0_0_50px_rgba(176,138,69,0.35)] preserve-3d cursor-pointer overflow-hidden border-2 border-[#B08A45] bg-[#101B2D]"
             onClick={handleOpenClick}
             whileHover={!animating ? { scale: 1.012 } : {}}
             transition={{ type: 'spring', stiffness: 280, damping: 26 }}
           >
             {/* INNER CARD PREVIEW (Revealed inside as royal doors swing open completely) */}
             <div className="absolute inset-0 rounded-2xl paper-ivory border-2 border-[#B08A45]/60 flex flex-col items-center justify-center p-6 text-center shadow-inner overflow-hidden">
-              <div className="w-14 h-14 mb-3 opacity-90">
-                <WaxSealStamp size={54} interactive={false} />
+              <div className="w-16 h-16 mb-3 opacity-90">
+                <RoyalMedallionButton size={64} initials="AA" interactive={false} />
               </div>
               <p className="text-[#B08A45] text-xs uppercase tracking-[0.25em] font-serif-luxury font-bold">
                 || SHREE GANESHAY NAMAH ||
@@ -208,6 +208,11 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   transition={{ duration: 3.3, ease: 'easeIn' }}
                 />
 
+                {/* Horizontal Navy Belly Band with Gold Trim (Left Half) */}
+                <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-16 bg-[#0E1726]/90 border-t-2 border-b-2 border-[#B08A45] shadow-lg flex items-center justify-end pr-2 overflow-hidden">
+                  <div className="w-full h-full opacity-40 bg-[linear-gradient(90deg,transparent,rgba(199,167,106,0.3))]" />
+                </div>
+
                 {/* Outer Inlay Antique Gold Foil Borders */}
                 <div className="absolute inset-2.5 sm:inset-3 border-t border-b border-l border-[#B08A45]/80 pointer-events-none" />
                 <div className="absolute inset-3.5 sm:inset-4 border-t border-b border-l border-[#C7A76A]/40 pointer-events-none" />
@@ -251,6 +256,11 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   transition={{ duration: 3.3, ease: 'easeIn' }}
                 />
 
+                {/* Horizontal Navy Belly Band with Gold Trim (Right Half) */}
+                <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-16 bg-[#0E1726]/90 border-t-2 border-b-2 border-[#B08A45] shadow-lg flex items-center justify-start pl-2 overflow-hidden">
+                  <div className="w-full h-full opacity-40 bg-[linear-gradient(270deg,transparent,rgba(199,167,106,0.3))]" />
+                </div>
+
                 {/* Outer Inlay Antique Gold Foil Borders */}
                 <div className="absolute inset-2.5 sm:inset-3 border-t border-b border-r border-[#B08A45]/80 pointer-events-none" />
                 <div className="absolute inset-3.5 sm:inset-4 border-t border-b border-r border-[#C7A76A]/40 pointer-events-none" />
@@ -261,7 +271,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
               <div className="absolute top-0 left-[7px] bottom-0 w-[1px] bg-[#FFFFFF]/80 z-10" />
             </motion.div>
 
-            {/* CENTRAL WAX SEAL STAMP "AA" (Modeled after the reference wax seal) */}
+            {/* CENTRAL ROYAL MEDALLION SEAL (Modelled exactly after reference image: circular navy disc, gold rings, stitching, AA monogram & leaf sprig) */}
             <motion.div
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none"
               animate={
@@ -280,11 +290,11 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   : undefined
               }
             >
-              <WaxSealStamp size={98} interactive />
+              <RoyalMedallionButton size={118} initials="AA" interactive />
 
-              {/* Pulsing Halo Glow around Wax Stamp */}
+              {/* Luminous Pulsing Halo Glow around Medallion */}
               {!animating && (
-                <div className="absolute inset-0 rounded-full border-2 border-[#C7A76A]/50 animate-ping opacity-60 pointer-events-none" />
+                <div className="absolute inset-0 rounded-full border-2 border-[#C7A76A]/40 animate-ping opacity-60 pointer-events-none" />
               )}
             </motion.div>
 
