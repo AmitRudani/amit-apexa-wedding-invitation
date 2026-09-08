@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { LanguageProvider } from './context/LanguageContext'
 import { EnvelopeOpening } from './components/EnvelopeOpening'
 import { Navbar } from './components/Navbar'
@@ -16,6 +16,22 @@ export function AppContent() {
   // Always start with the doors closed so visitors see the grand opening experience
   const [isOpened, setIsOpened] = useState(false)
   const [audioTrigger, setAudioTrigger] = useState(false)
+
+  // Prevent any background scrolling while the doors are closed
+  useEffect(() => {
+    if (!isOpened) {
+      document.body.style.overflow = 'hidden'
+      document.documentElement.style.overflow = 'hidden'
+      window.scrollTo(0, 0)
+    } else {
+      document.body.style.overflow = ''
+      document.documentElement.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+      document.documentElement.style.overflow = ''
+    }
+  }, [isOpened])
 
   const handleOpenInvitation = () => {
     setIsOpened(true)
@@ -38,10 +54,15 @@ export function AppContent() {
 
   const handleReplayEnvelope = () => {
     setIsOpened(false)
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
   return (
-    <div className="relative min-h-screen bg-[#0B1320] text-[#F3EBDD] overflow-x-hidden selection:bg-[#B08A45]/30 selection:text-[#F3EBDD]">
+    <div
+      className={`relative min-h-screen bg-[#0B1320] text-[#F3EBDD] selection:bg-[#B08A45]/30 selection:text-[#F3EBDD] ${
+        !isOpened ? 'overflow-hidden h-screen max-h-screen' : 'overflow-x-hidden'
+      }`}
+    >
       {/* 3D Envelope Opening Experience (Modal/Full-screen Gatefold) */}
       <EnvelopeOpening
         isOpen={isOpened}

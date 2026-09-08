@@ -19,6 +19,30 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
     }
   }, [isOpen])
 
+  // Prevent background site scrolling until the door is completely opened
+  useEffect(() => {
+    if (!fullyOpened) {
+      const prevBodyOverflow = document.body.style.overflow
+      const prevHtmlOverflow = document.documentElement.style.overflow
+      const prevTouchAction = document.body.style.touchAction
+
+      document.body.style.overflow = 'hidden'
+      document.documentElement.style.overflow = 'hidden'
+      document.body.style.touchAction = 'none'
+      window.scrollTo(0, 0)
+
+      return () => {
+        document.body.style.overflow = prevBodyOverflow
+        document.documentElement.style.overflow = prevHtmlOverflow
+        document.body.style.touchAction = prevTouchAction
+      }
+    } else {
+      document.body.style.overflow = ''
+      document.documentElement.style.overflow = ''
+      document.body.style.touchAction = ''
+    }
+  }, [fullyOpened])
+
   // Realistic heavy palace door creak & parchment unfold sound
   const playDoorSound = () => {
     if (soundPlayedRef.current) return
@@ -135,7 +159,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
           key="envelope-overlay"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 1.0, ease: 'easeInOut' } }}
-          className="fixed inset-0 w-screen h-screen z-50 overflow-hidden select-none bg-[#070D17] flex items-center justify-center p-0 sm:p-6 md:p-8"
+          className="fixed inset-0 w-screen h-screen z-50 overflow-hidden select-none bg-[#070D17] flex items-center justify-center p-0 sm:p-6 md:p-8 touch-none overscroll-none"
           style={{ perspective: 2200 }}
         >
           {/* Subtle Ambient Background Glow Behind Folio */}
