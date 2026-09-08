@@ -141,13 +141,6 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
           {/* Subtle Ambient Background Glow Behind Doors */}
           <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(199,167,106,0.18)_0%,rgba(7,13,23,0.95)_75%)]" />
 
-          {/* Skip Intro Button in top right corner */}
-          <button
-            onClick={onSkip}
-            className="absolute top-6 right-6 z-40 px-4 py-1.5 rounded-full border border-[#B08A45]/50 text-[#D9C9AA] text-xs font-sans-refined uppercase tracking-widest hover:text-[#F3EBDD] hover:border-[#B08A45] hover:bg-[#101B2D]/80 transition-all duration-300 shadow-lg cursor-pointer backdrop-blur-md"
-          >
-            {content.opening.skipIntro}
-          </button>
 
           {/* INNER CARD PREVIEW (Revealed inside as full-screen doors swing open) */}
           <div className="absolute inset-0 flex items-center justify-center p-4 sm:p-8 pointer-events-none">
@@ -218,9 +211,6 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   <div className="absolute top-1.5 bottom-1.5 left-0 right-0 border-t border-b border-[#C7A76A]/30 pointer-events-none" />
                 </div>
 
-                {/* Outer Inlay Antique Gold Foil Borders */}
-                <div className="absolute inset-4 sm:inset-6 border-t border-b border-l border-[#B08A45]/85 pointer-events-none" />
-                <div className="absolute inset-6 sm:inset-8 border-t border-b border-l border-[#C7A76A]/40 pointer-events-none" />
               </div>
 
               {/* GLOSSY SLIT BEADING & SPECULAR HIGHLIGHT (Right edge of left door) */}
@@ -274,9 +264,6 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   <div className="absolute top-1.5 bottom-1.5 left-0 right-0 border-t border-b border-[#C7A76A]/30 pointer-events-none" />
                 </div>
 
-                {/* Outer Inlay Antique Gold Foil Borders */}
-                <div className="absolute inset-4 sm:inset-6 border-t border-b border-r border-[#B08A45]/85 pointer-events-none" />
-                <div className="absolute inset-6 sm:inset-8 border-t border-b border-r border-[#C7A76A]/40 pointer-events-none" />
               </div>
 
               {/* GLOSSY SLIT BEADING & SPECULAR HIGHLIGHT (Left edge of right door) */}
