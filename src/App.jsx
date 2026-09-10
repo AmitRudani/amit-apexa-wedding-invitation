@@ -60,7 +60,7 @@ export function AppContent() {
   return (
     <div
       className={`relative min-h-screen bg-[#0B1320] text-[#F3EBDD] selection:bg-[#B08A45]/30 selection:text-[#F3EBDD] ${
-        !isOpened ? 'overflow-hidden h-screen max-h-screen' : 'overflow-x-hidden'
+        !isOpened ? 'overflow-hidden h-[100dvh] max-h-[100dvh]' : 'overflow-x-hidden'
       }`}
     >
       {/* 3D Envelope Opening Experience (Modal/Full-screen Gatefold) */}

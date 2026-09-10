@@ -159,18 +159,18 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
           key="envelope-overlay"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 1.0, ease: 'easeInOut' } }}
-          className="fixed inset-0 w-screen h-screen z-50 overflow-hidden select-none bg-[#070D17] flex items-center justify-center p-0 sm:p-6 md:p-8 touch-none overscroll-none"
+          className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] z-50 overflow-hidden select-none bg-[#070D17] flex items-center justify-center p-0 sm:p-6 md:p-8 touch-none overscroll-none"
           style={{ perspective: 2200 }}
         >
           {/* Subtle Ambient Background Glow Behind Folio */}
           <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(199,167,106,0.18)_0%,rgba(7,13,23,0.98)_75%)]" />
 
           {/* LUXURY INVITATION FOLIO STAGE
-              - Mobile (<sm): Full-screen immersive edge-to-edge experience
+              - Mobile (<sm): Full-screen immersive edge-to-edge experience (fit to dynamic viewport)
               - PC (sm+): Elegant, portrait-proportioned luxury wedding folio card (max-w-[540px])
           */}
           <div
-            className="relative w-full h-full sm:max-w-[500px] md:max-w-[540px] sm:h-[88vh] sm:max-h-[780px] sm:min-h-[580px] preserve-3d cursor-pointer"
+            className="relative w-full h-full max-h-[100dvh] sm:max-w-[500px] md:max-w-[540px] sm:h-[88vh] sm:max-h-[780px] sm:min-h-[580px] preserve-3d cursor-pointer"
             onClick={handleOpenClick}
           >
             {/* Ambient Drop Shadow behind folio on PC */}
@@ -219,7 +219,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                 <img
                   src="/assets/door_red.jpg"
                   alt="Royal Red Marble Door Left"
-                  className="absolute top-0 left-0 w-[200%] h-full max-w-none object-cover object-left filter contrast-[1.04] brightness-[1.02]"
+                  className="absolute top-0 left-0 w-[calc(200%+6px)] sm:w-[calc(200%+8px)] h-full max-w-none object-fill filter contrast-[1.04] brightness-[1.02]"
                 />
 
                 {/* Ambient 3D Depth Shading */}
@@ -261,7 +261,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                 <img
                   src="/assets/door_red.jpg"
                   alt="Royal Red Marble Door Right"
-                  className="absolute top-0 right-0 w-[200%] h-full max-w-none object-cover object-right filter contrast-[1.04] brightness-[1.02]"
+                  className="absolute top-0 right-0 w-[calc(200%+6px)] sm:w-[calc(200%+8px)] h-full max-w-none object-fill filter contrast-[1.04] brightness-[1.02]"
                 />
 
                 {/* Ambient 3D Depth Shading */}
@@ -329,9 +329,9 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
               </motion.div>
             </div>
 
-            {/* 5. TAP TO OPEN INSTRUCTION BADGE (Rigid Centering via inset-x-0 flex justify-center) */}
+            {/* 5. TAP TO OPEN INSTRUCTION BADGE (Rigid Centering via inset-x-0 flex justify-center, safe-area padded) */}
             {!animating && (
-              <div className="absolute bottom-5 sm:bottom-7 inset-x-0 flex justify-center z-30 pointer-events-none">
+              <div className="absolute bottom-6 sm:bottom-8 pb-[env(safe-area-inset-bottom,0px)] inset-x-0 flex justify-center z-30 pointer-events-none">
                 <motion.div
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
