@@ -52,7 +52,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
       const ctx = new AudioCtx()
 
       // Slow resonant low-frequency ambient rumble + paper rustle
-      const duration = 3.5
+      const duration = 5.5
       const bufferSize = ctx.sampleRate * duration
       const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate)
       const output = noiseBuffer.getChannelData(0)
@@ -70,14 +70,14 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
 
       const filter = ctx.createBiquadFilter()
       filter.type = 'bandpass'
-      filter.frequency.setValueAtTime(300, ctx.currentTime)
-      filter.frequency.linearRampToValueAtTime(170, ctx.currentTime + 3.0)
+      filter.frequency.setValueAtTime(280, ctx.currentTime)
+      filter.frequency.linearRampToValueAtTime(160, ctx.currentTime + 4.8)
       filter.Q.setValueAtTime(1.1, ctx.currentTime)
 
       const gain = ctx.createGain()
       gain.gain.setValueAtTime(0.001, ctx.currentTime)
-      gain.gain.linearRampToValueAtTime(0.18, ctx.currentTime + 0.6)
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 3.4)
+      gain.gain.linearRampToValueAtTime(0.18, ctx.currentTime + 1.0)
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 5.2)
 
       whiteNoise.connect(filter)
       filter.connect(gain)
@@ -97,8 +97,8 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
         spread: 80,
         origin: { y: 0.5 },
         colors: ['#C7A76A', '#B08A45', '#FAF5EE', '#E9D7B0'],
-        ticks: 340,
-        gravity: 0.45,
+        ticks: 450,
+        gravity: 0.35,
         scalar: 0.95,
         shapes: ['circle']
       })
@@ -110,12 +110,12 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
           spread: 120,
           origin: { y: 0.45 },
           colors: ['#8C253B', '#B8324F', '#C7A76A'],
-          ticks: 380,
-          gravity: 0.38,
+          ticks: 480,
+          gravity: 0.32,
           scalar: 1.25,
           shapes: ['circle']
         })
-      }, 950)
+      }, 1600)
 
       // Third wave as doors fully clear
       setTimeout(() => {
@@ -124,12 +124,12 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
           spread: 140,
           origin: { y: 0.4 },
           colors: ['#C7A76A', '#B08A45', '#FAF5EE'],
-          ticks: 400,
-          gravity: 0.35,
+          ticks: 500,
+          gravity: 0.3,
           scalar: 0.9,
           shapes: ['circle']
         })
-      }, 1900)
+      }, 3200)
     } catch (e) {
       console.log('Confetti triggered', e)
     }
@@ -141,11 +141,11 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
     playDoorSound()
     triggerGoldPetals()
 
-    // Majestic slow door opening (3.4s total animation time before transition)
+    // Majestic slow door opening (5.3s total animation time before transition)
     setTimeout(() => {
       setFullyOpened(true)
       onOpen()
-    }, 3400)
+    }, 5300)
   }
 
   if (fullyOpened && !animating) {
@@ -209,7 +209,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                       // Full 3D palace door opening: swings out to -165deg
                       rotateY: -165,
                       boxShadow: '50px 0 100px rgba(0,0,0,0.95)',
-                      transition: { duration: 3.35, ease: [0.35, 0, 0.15, 1] }
+                      transition: { duration: 5.2, ease: [0.25, 0, 0.15, 1] }
                     }
                   : { rotateY: 0 }
               }
@@ -233,7 +233,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   className="absolute inset-0 bg-black pointer-events-none"
                   initial={{ opacity: 0 }}
                   animate={animating ? { opacity: 0.7 } : { opacity: 0 }}
-                  transition={{ duration: 3.3, ease: 'easeIn' }}
+                  transition={{ duration: 5.0, ease: 'easeIn' }}
                 />
               </div>
 
@@ -251,7 +251,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                       // Full 3D palace door opening: swings out to 165deg
                       rotateY: 165,
                       boxShadow: '-50px 0 100px rgba(0,0,0,0.95)',
-                      transition: { duration: 3.35, ease: [0.35, 0, 0.15, 1] }
+                      transition: { duration: 5.2, ease: [0.25, 0, 0.15, 1] }
                     }
                   : { rotateY: 0 }
               }
@@ -275,7 +275,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   className="absolute inset-0 bg-black pointer-events-none"
                   initial={{ opacity: 0 }}
                   animate={animating ? { opacity: 0.7 } : { opacity: 0 }}
-                  transition={{ duration: 3.3, ease: 'easeIn' }}
+                  transition={{ duration: 5.0, ease: 'easeIn' }}
                 />
               </div>
 
@@ -289,7 +289,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
               <motion.div
                 className="h-full w-3 sm:w-4 flex items-center justify-center overflow-hidden"
                 initial={{ opacity: 1 }}
-                animate={animating ? { opacity: 0, transition: { duration: 0.8, ease: 'easeOut' } } : { opacity: 1 }}
+                animate={animating ? { opacity: 0, transition: { duration: 1.0, ease: 'easeOut' } } : { opacity: 1 }}
               >
                 {/* Deep dark architectural shadow backing inside the door gap */}
                 <div className="w-full h-full bg-[#140205] shadow-[inset_0_0_8px_rgba(0,0,0,0.95)]" />
@@ -307,7 +307,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                         scale: 1.15,
                         opacity: 0,
                         y: -70,
-                        transition: { duration: 1.2, ease: 'easeOut' }
+                        transition: { duration: 1.8, ease: 'easeOut' }
                       }
                     : { scale: [1, 1.025, 1] }
                 }
