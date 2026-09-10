@@ -173,11 +173,31 @@ export const HeroBanner = () => {
         </motion.div>
       </div>
 
-      {/* 3. SLIGHT BLUR LAYER ABOVE THE ANIMATIONS */}
-      <div
-        className="absolute inset-0 z-10 pointer-events-none backdrop-blur-[2px] bg-[#140204]/20"
-        aria-hidden="true"
-      />
+      {/* 3. TRANSPARENT & GLOSSY LACQUER / GLASS SHEEN LAYER (No Blur) */}
+      <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden select-none" aria-hidden="true">
+        {/* Crystal Clear Diagonal Specular Light Reflection */}
+        <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(255,255,255,0.14)_0%,rgba(255,255,255,0.04)_22%,transparent_38%,rgba(255,255,255,0.07)_52%,transparent_70%)]" />
+
+        {/* Top-Down Prismatic Specular Gloss */}
+        <div className="absolute top-0 inset-x-0 h-64 bg-[linear-gradient(180deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.02)_40%,transparent_100%)]" />
+
+        {/* Soft Radial Glass Gleam at Upper Center */}
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.12)_0%,rgba(216,196,172,0.05)_45%,transparent_70%)]" />
+
+        {/* Animated Moving Glossy Gleam Sweep */}
+        <motion.div
+          animate={{
+            x: ['-100%', '200%']
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            repeatDelay: 4,
+            ease: 'easeInOut'
+          }}
+          className="absolute inset-0 w-1/2 h-full bg-[linear-gradient(105deg,transparent_30%,rgba(255,255,255,0.08)_50%,rgba(255,255,255,0.16)_52%,rgba(255,255,255,0.08)_54%,transparent_70%)] transform -skew-x-12 pointer-events-none"
+        />
+      </div>
 
       {/* 4. ROYAL TYPOGRAPHY OVERLAY */}
       <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 text-center pt-28 pb-20 flex flex-col items-center justify-center">
