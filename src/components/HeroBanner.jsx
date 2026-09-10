@@ -183,20 +183,6 @@ export const HeroBanner = () => {
 
         {/* Soft Radial Glass Gleam at Upper Center */}
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.12)_0%,rgba(216,196,172,0.05)_45%,transparent_70%)]" />
-
-        {/* Animated Moving Glossy Gleam Sweep */}
-        <motion.div
-          animate={{
-            x: ['-100%', '200%']
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            repeatDelay: 4,
-            ease: 'easeInOut'
-          }}
-          className="absolute inset-0 w-1/2 h-full bg-[linear-gradient(105deg,transparent_30%,rgba(255,255,255,0.08)_50%,rgba(255,255,255,0.16)_52%,rgba(255,255,255,0.08)_54%,transparent_70%)] transform -skew-x-12 pointer-events-none"
-        />
       </div>
 
       {/* 4. ROYAL TYPOGRAPHY OVERLAY */}
