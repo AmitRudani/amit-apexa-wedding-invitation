@@ -173,7 +173,13 @@ export const HeroBanner = () => {
         </motion.div>
       </div>
 
-      {/* 3. ROYAL TYPOGRAPHY OVERLAY */}
+      {/* 3. SLIGHT BLUR LAYER ABOVE THE ANIMATIONS */}
+      <div
+        className="absolute inset-0 z-10 pointer-events-none backdrop-blur-[2px] bg-[#140204]/20"
+        aria-hidden="true"
+      />
+
+      {/* 4. ROYAL TYPOGRAPHY OVERLAY */}
       <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 text-center pt-28 pb-20 flex flex-col items-center justify-center">
         {/* Sacred Ganesh Invocation */}
         <motion.div
