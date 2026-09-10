@@ -202,7 +202,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
 
             {/* 1. LEFT DOOR PANEL */}
             <motion.div
-              className="absolute top-0 left-0 w-[calc(50%-3px)] sm:w-[calc(50%-4px)] h-full z-20 origin-left preserve-3d overflow-hidden bg-[#101B2D] shadow-[6px_0_25px_rgba(0,0,0,0.85)] border-r border-[#6B4E1B]/60 sm:rounded-l-2xl"
+              className="absolute top-0 left-0 w-[calc(50%-3px)] sm:w-[calc(50%-4px)] h-full z-20 origin-left preserve-3d overflow-hidden bg-[#240408] shadow-[6px_0_25px_rgba(0,0,0,0.85)] border-r border-[#6B4E1B]/60 sm:rounded-l-2xl"
               animate={
                 animating
                   ? {
@@ -214,16 +214,16 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   : { rotateY: 0 }
               }
             >
-              {/* Royal Navy 3D Embossed Floral Pattern (Left Half) */}
-              <div className="absolute inset-0 overflow-hidden bg-[#101B2D]">
+              {/* Luxury Red Marble & Ribbon Door Pattern (Left Half) */}
+              <div className="absolute inset-0 overflow-hidden bg-[#240408]">
                 <img
-                  src="/assets/embossed_navy_gold.jpg"
-                  alt="Royal Navy 3D Embossed Door Pattern Left"
-                  className="absolute top-0 left-0 w-[200%] h-full max-w-none object-cover object-left filter contrast-[1.06] brightness-[1.02]"
+                  src="/assets/door_red.jpg"
+                  alt="Royal Red Marble Door Left"
+                  className="absolute top-0 left-0 w-[200%] h-full max-w-none object-cover object-left filter contrast-[1.04] brightness-[1.02]"
                 />
 
                 {/* Ambient 3D Depth Shading */}
-                <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/35 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-black/30 pointer-events-none" />
 
                 {/* GLOSSY LACQUER / SATIN FINISH OVERLAY */}
                 <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(255,255,255,0.08)_0%,transparent_30%,rgba(255,255,255,0.05)_50%,transparent_80%)] pointer-events-none" />
@@ -235,26 +235,16 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   animate={animating ? { opacity: 0.7 } : { opacity: 0 }}
                   transition={{ duration: 3.3, ease: 'easeIn' }}
                 />
-
-                {/* Full-width Horizontal Navy Belly Band with Gold Trim (Left Half) */}
-                <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-18 sm:h-22 bg-[#0E1726]/95 border-t-2 border-b-2 border-r-2 border-[#B08A45] shadow-2xl flex items-center justify-end pr-3 overflow-hidden">
-                  <div className="w-full h-full opacity-40 bg-[linear-gradient(90deg,transparent,rgba(199,167,106,0.35))]" />
-                  {/* Subtle Gold Pinstripe Echo inside belly band */}
-                  <div className="absolute top-1.5 bottom-1.5 left-0 right-0 border-t border-b border-[#C7A76A]/30 pointer-events-none" />
-                </div>
               </div>
 
-              {/* GLOSSY SLIT BEADING & SPECULAR HIGHLIGHT (Right edge of left door) */}
-              <div className="absolute top-0 right-0 bottom-0 w-[6px] sm:w-[7px] bg-gradient-to-r from-[#8C6928] via-[#FAF5EE] to-[#C7A76A] border-l border-[#B08A45] shadow-[2px_0_6px_rgba(0,0,0,0.6)] z-10" />
-              <div className="absolute top-0 right-[7px] bottom-0 w-[1.5px] bg-gradient-to-b from-[#FFFFFF]/30 via-[#FFFFFF]/90 to-[#FFFFFF]/30 z-10" />
-
-              {/* Glossy Slit Edge Gleam */}
+              {/* Glossy Slit Edge Rim & Specular Highlight (Right edge of left door) */}
+              <div className="absolute top-0 right-0 bottom-0 w-[3px] bg-gradient-to-b from-[#8C6928] via-[#FAF5EE] to-[#C7A76A] shadow-[1px_0_4px_rgba(0,0,0,0.6)] z-10" />
               <div className="absolute top-0 right-0 bottom-0 w-3 bg-gradient-to-l from-white/20 to-transparent pointer-events-none z-10" />
             </motion.div>
 
             {/* 2. RIGHT DOOR PANEL */}
             <motion.div
-              className="absolute top-0 right-0 w-[calc(50%-3px)] sm:w-[calc(50%-4px)] h-full z-20 origin-right preserve-3d overflow-hidden bg-[#101B2D] shadow-[-6px_0_25px_rgba(0,0,0,0.85)] border-l border-[#6B4E1B]/60 sm:rounded-r-2xl"
+              className="absolute top-0 right-0 w-[calc(50%-3px)] sm:w-[calc(50%-4px)] h-full z-20 origin-right preserve-3d overflow-hidden bg-[#240408] shadow-[-6px_0_25px_rgba(0,0,0,0.85)] border-l border-[#6B4E1B]/60 sm:rounded-r-2xl"
               animate={
                 animating
                   ? {
@@ -266,16 +256,16 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   : { rotateY: 0 }
               }
             >
-              {/* Royal Navy 3D Embossed Floral Pattern (Right Half) */}
-              <div className="absolute inset-0 overflow-hidden bg-[#101B2D]">
+              {/* Luxury Red Marble & Ribbon Door Pattern (Right Half) */}
+              <div className="absolute inset-0 overflow-hidden bg-[#240408]">
                 <img
-                  src="/assets/embossed_navy_gold.jpg"
-                  alt="Royal Navy 3D Embossed Door Pattern Right"
-                  className="absolute top-0 right-0 w-[200%] h-full max-w-none object-cover object-right filter contrast-[1.06] brightness-[1.02]"
+                  src="/assets/door_red.jpg"
+                  alt="Royal Red Marble Door Right"
+                  className="absolute top-0 right-0 w-[200%] h-full max-w-none object-cover object-right filter contrast-[1.04] brightness-[1.02]"
                 />
 
                 {/* Ambient 3D Depth Shading */}
-                <div className="absolute inset-0 bg-gradient-to-l from-black/40 via-transparent to-black/35 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-l from-black/35 via-transparent to-black/30 pointer-events-none" />
 
                 {/* GLOSSY LACQUER / SATIN FINISH OVERLAY */}
                 <div className="absolute inset-0 bg-[linear-gradient(235deg,rgba(255,255,255,0.08)_0%,transparent_30%,rgba(255,255,255,0.05)_50%,transparent_80%)] pointer-events-none" />
@@ -287,20 +277,10 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   animate={animating ? { opacity: 0.7 } : { opacity: 0 }}
                   transition={{ duration: 3.3, ease: 'easeIn' }}
                 />
-
-                {/* Full-width Horizontal Navy Belly Band with Gold Trim (Right Half) */}
-                <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-18 sm:h-22 bg-[#0E1726]/95 border-t-2 border-b-2 border-l-2 border-[#B08A45] shadow-2xl flex items-center justify-start pl-3 overflow-hidden">
-                  <div className="w-full h-full opacity-40 bg-[linear-gradient(270deg,transparent,rgba(199,167,106,0.35))]" />
-                  {/* Subtle Gold Pinstripe Echo inside belly band */}
-                  <div className="absolute top-1.5 bottom-1.5 left-0 right-0 border-t border-b border-[#C7A76A]/30 pointer-events-none" />
-                </div>
               </div>
 
-              {/* GLOSSY SLIT BEADING & SPECULAR HIGHLIGHT (Left edge of right door) */}
-              <div className="absolute top-0 left-0 bottom-0 w-[6px] sm:w-[7px] bg-gradient-to-l from-[#8C6928] via-[#FAF5EE] to-[#C7A76A] border-r border-[#B08A45] shadow-[-2px_0_6px_rgba(0,0,0,0.6)] z-10" />
-              <div className="absolute top-0 left-[7px] bottom-0 w-[1.5px] bg-gradient-to-b from-[#FFFFFF]/30 via-[#FFFFFF]/90 to-[#FFFFFF]/30 z-10" />
-
-              {/* Glossy Slit Edge Gleam */}
+              {/* Glossy Slit Edge Rim & Specular Highlight (Left edge of right door) */}
+              <div className="absolute top-0 left-0 bottom-0 w-[3px] bg-gradient-to-b from-[#8C6928] via-[#FAF5EE] to-[#C7A76A] shadow-[-1px_0_4px_rgba(0,0,0,0.6)] z-10" />
               <div className="absolute top-0 left-0 bottom-0 w-3 bg-gradient-to-r from-white/20 to-transparent pointer-events-none z-10" />
             </motion.div>
 
@@ -312,7 +292,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                 animate={animating ? { opacity: 0, transition: { duration: 0.8, ease: 'easeOut' } } : { opacity: 1 }}
               >
                 {/* Deep dark architectural shadow backing inside the door gap */}
-                <div className="w-full h-full bg-[#060B14] shadow-[inset_0_0_8px_rgba(0,0,0,0.95)]" />
+                <div className="w-full h-full bg-[#140205] shadow-[inset_0_0_8px_rgba(0,0,0,0.95)]" />
                 {/* Golden Ambient Light Ray shining through the vertical door gap */}
                 <div className="absolute inset-y-0 w-1 sm:w-1.5 bg-gradient-to-b from-transparent via-[#FFF0CD] to-transparent shadow-[0_0_12px_rgba(255,235,185,0.95),0_0_24px_rgba(199,167,106,0.6)] opacity-90 animate-pulse" />
               </motion.div>

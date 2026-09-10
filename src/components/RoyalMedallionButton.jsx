@@ -63,11 +63,11 @@ export const RoyalMedallionButton = ({
             <stop offset="100%" stopColor="#B08A45" />
           </linearGradient>
 
-          {/* Deep Navy Disc Radial Shading */}
+          {/* Deep Royal Crimson / Wine Red Disc Radial Shading */}
           <radialGradient id="navyDiscGrad" cx="45%" cy="40%" r="62%">
-            <stop offset="0%" stopColor="#1E2F4C" />
-            <stop offset="55%" stopColor="#121D2F" />
-            <stop offset="100%" stopColor="#080E18" />
+            <stop offset="0%" stopColor="#5A101D" />
+            <stop offset="55%" stopColor="#2E060D" />
+            <stop offset="100%" stopColor="#140205" />
           </radialGradient>
 
           {/* 3D Metallic Gold Text Gradient */}
