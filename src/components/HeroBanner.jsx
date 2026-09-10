@@ -173,16 +173,16 @@ export const HeroBanner = () => {
         </motion.div>
       </div>
 
-      {/* 3. TRANSPARENT & GLOSSY LACQUER / GLASS SHEEN LAYER (No Blur) */}
+      {/* 3. THEMED CHAMPAGNE & SAND GLOSSY LACQUER SHEEN LAYER (Harmonized with Creme/Sand/Burgundy) */}
       <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden select-none" aria-hidden="true">
-        {/* Crystal Clear Diagonal Specular Light Reflection */}
-        <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(255,255,255,0.14)_0%,rgba(255,255,255,0.04)_22%,transparent_38%,rgba(255,255,255,0.07)_52%,transparent_70%)]" />
+        {/* Warm Sand & Creme Diagonal Satin Sheen (Zero harsh white) */}
+        <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(216,196,172,0.09)_0%,rgba(238,228,218,0.04)_20%,transparent_38%,rgba(200,164,159,0.05)_55%,transparent_75%)]" />
 
-        {/* Top-Down Prismatic Specular Gloss */}
-        <div className="absolute top-0 inset-x-0 h-64 bg-[linear-gradient(180deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.02)_40%,transparent_100%)]" />
+        {/* Top-Down Subtle Amber-Sand Lustre */}
+        <div className="absolute top-0 inset-x-0 h-64 bg-[linear-gradient(180deg,rgba(216,196,172,0.07)_0%,rgba(238,228,218,0.02)_35%,transparent_100%)]" />
 
-        {/* Soft Radial Glass Gleam at Upper Center */}
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.12)_0%,rgba(216,196,172,0.05)_45%,transparent_70%)]" />
+        {/* Soft Radial Champagne-Sand Glass Gleam at Upper Center */}
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(238,228,218,0.09)_0%,rgba(216,196,172,0.04)_40%,transparent_70%)]" />
       </div>
 
       {/* 4. ROYAL TYPOGRAPHY OVERLAY */}
