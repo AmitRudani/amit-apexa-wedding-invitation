@@ -159,11 +159,22 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
           key="envelope-overlay"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 1.0, ease: 'easeInOut' } }}
-          className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] z-50 overflow-hidden select-none bg-[#140204] flex items-center justify-center p-0 sm:p-6 md:p-8 touch-none overscroll-none"
+          className={`fixed inset-0 w-full h-[100dvh] max-h-[100dvh] z-50 overflow-hidden select-none flex items-center justify-center p-0 sm:p-6 md:p-8 touch-none overscroll-none ${
+            animating ? 'pointer-events-none' : ''
+          }`}
           style={{ perspective: 2200 }}
         >
-          {/* Subtle Ambient Background Glow Behind Folio */}
-          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(200,164,159,0.16)_0%,rgba(20,2,4,0.98)_75%)]" />
+          {/* Ambient Backdrop Behind Doors (Fades smoothly to reveal website directly as doors swing open) */}
+          <motion.div
+            className="absolute inset-0 pointer-events-none bg-[#140204]"
+            animate={animating ? { opacity: 0 } : { opacity: 1 }}
+            transition={{ duration: 2.2, ease: 'easeInOut' }}
+          />
+          <motion.div
+            className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(200,164,159,0.16)_0%,rgba(20,2,4,0.98)_75%)]"
+            animate={animating ? { opacity: 0 } : { opacity: 1 }}
+            transition={{ duration: 2.2, ease: 'easeInOut' }}
+          />
 
           {/* LUXURY INVITATION FOLIO STAGE
               - Mobile (<sm): Full-screen immersive edge-to-edge experience (fit to dynamic viewport)
@@ -174,31 +185,11 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
             onClick={handleOpenClick}
           >
             {/* Ambient Drop Shadow behind folio on PC */}
-            <div className="absolute inset-0 sm:rounded-2xl shadow-[0_25px_90px_rgba(0,0,0,0.95),0_0_60px_rgba(77,14,19,0.4)] pointer-events-none" />
-
-            {/* INNER CARD PREVIEW (Framed inside the folio, revealed as doors swing open) */}
-            <div className="absolute inset-0 p-3 sm:p-5 pointer-events-none flex items-center justify-center">
-              <div className="w-full h-full sm:rounded-xl paper-ivory border-2 border-[#D8C4AC]/80 p-6 sm:p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.8)] flex flex-col items-center justify-center relative overflow-hidden">
-                {/* Inner Card Border Echo */}
-                <div className="absolute inset-2 border border-[#D8C4AC]/40 rounded-lg pointer-events-none" />
-
-                <div className="w-14 h-14 sm:w-16 sm:h-16 mb-2 opacity-90">
-                  <RoyalMedallionButton size={56} initials="AA" interactive={false} />
-                </div>
-                <p className="text-[#C8A49F] text-[11px] sm:text-xs uppercase tracking-[0.25em] font-serif-luxury font-bold">
-                  || SHREE GANESHAY NAMAH ||
-                </p>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl text-[#4D0E13] font-royal my-2 sm:my-3 tracking-widest font-semibold">
-                  {content.couple.bride} & {content.couple.groom}
-                </h2>
-                <p className="text-xs sm:text-sm text-[#2B070A]/85 font-serif-luxury italic max-w-xs sm:max-w-sm leading-relaxed line-clamp-3">
-                  {content.invitation.invitationText}
-                </p>
-                <div className="mt-4 px-4 py-1.5 rounded-full border border-[#D8C4AC] bg-[#EEE4DA]/60 text-[10.5px] uppercase tracking-widest font-sans-refined text-[#4D0E13] font-semibold">
-                  {content.eventDetails.day} • {content.eventDetails.date} {content.eventDetails.monthYear}
-                </div>
-              </div>
-            </div>
+            <motion.div
+              className="absolute inset-0 sm:rounded-2xl shadow-[0_25px_90px_rgba(0,0,0,0.95),0_0_60px_rgba(77,14,19,0.4)] pointer-events-none"
+              animate={animating ? { opacity: 0 } : { opacity: 1 }}
+              transition={{ duration: 1.5 }}
+            />
 
             {/* 1. LEFT DOOR PANEL */}
             <motion.div
