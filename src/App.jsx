@@ -59,7 +59,7 @@ export function AppContent() {
 
   return (
     <div
-      className={`relative min-h-screen bg-[#0B1320] text-[#F3EBDD] selection:bg-[#B08A45]/30 selection:text-[#F3EBDD] ${
+      className={`relative min-h-screen bg-[#140204] text-[#EEE4DA] selection:bg-[#C8A49F]/30 selection:text-[#EEE4DA] ${
         !isOpened ? 'overflow-hidden h-[100dvh] max-h-[100dvh]' : 'overflow-x-hidden'
       }`}
     >

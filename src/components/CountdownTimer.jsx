@@ -46,12 +46,12 @@ export const CountdownTimer = () => {
     <section id="countdown" className="py-14 px-4 relative">
       <div className="max-w-3xl mx-auto text-center">
         <div className="flex justify-center mb-2">
-          <LotusFlourish className="w-8 h-5 text-[#B08A45]" />
+          <LotusFlourish className="w-8 h-5 text-[#C8A49F]" />
         </div>
-        <h2 className="text-2xl sm:text-3xl font-royal text-[#F3EBDD] tracking-wider mb-2">
+        <h2 className="text-2xl sm:text-3xl font-royal text-[#EEE4DA] tracking-wider mb-2">
           {content.countdown.title}
         </h2>
-        <p className="text-xs sm:text-sm text-[#D9C9AA]/80 font-serif-luxury max-w-md mx-auto mb-8 italic">
+        <p className="text-xs sm:text-sm text-[#D8C4AC]/85 font-serif-luxury max-w-md mx-auto mb-8 italic">
           {content.countdown.subtitle}
         </p>
 
@@ -61,15 +61,15 @@ export const CountdownTimer = () => {
             <motion.div
               key={index}
               whileHover={{ y: -3 }}
-              className="relative rounded-xl paper-ivory p-2.5 sm:p-4 text-center border-2 border-[#B08A45] shadow-[0_10px_25px_rgba(0,0,0,0.5)] overflow-hidden"
+              className="relative rounded-xl paper-ivory p-2.5 sm:p-4 text-center border-2 border-[#D8C4AC] shadow-[0_10px_25px_rgba(0,0,0,0.6)] overflow-hidden"
             >
               {/* Inner Decorative Hairline Border */}
-              <div className="absolute inset-1 border border-[#B08A45]/30 rounded-lg pointer-events-none" />
+              <div className="absolute inset-1 border border-[#D8C4AC]/35 rounded-lg pointer-events-none" />
 
-              <span className="block text-2xl sm:text-4xl md:text-5xl font-royal font-bold text-[#101B2D]">
+              <span className="block text-2xl sm:text-4xl md:text-5xl font-royal font-bold text-[#4D0E13]">
                 {formatNum(unit.value)}
               </span>
-              <span className="block text-[8.5px] sm:text-[10px] tracking-[0.2em] uppercase font-sans-refined text-[#B08A45] font-semibold mt-1">
+              <span className="block text-[8.5px] sm:text-[10px] tracking-[0.2em] uppercase font-sans-refined text-[#C8A49F] font-semibold mt-1">
                 {unit.label}
               </span>
             </motion.div>

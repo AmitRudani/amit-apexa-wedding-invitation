@@ -16,23 +16,23 @@ export const BlessingsGift = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative rounded-2xl bg-[#101B2D]/80 border border-[#B08A45]/50 p-8 sm:p-10 shadow-[0_15px_35px_rgba(0,0,0,0.6)] backdrop-blur-md"
+          className="relative rounded-2xl bg-[#2A0609]/85 border border-[#D8C4AC]/50 p-8 sm:p-10 shadow-[0_15px_35px_rgba(0,0,0,0.7)] backdrop-blur-md"
         >
           {/* Decorative Corner Flairs */}
           <div className="flex justify-center mb-3">
-            <LotusFlourish className="w-8 h-5 text-[#B08A45]" />
+            <LotusFlourish className="w-8 h-5 text-[#C8A49F]" />
           </div>
 
-          <h3 className="text-2xl sm:text-3xl font-royal text-[#F3EBDD] mb-3">
+          <h3 className="text-2xl sm:text-3xl font-royal text-[#EEE4DA] mb-3">
             {blessings.title}
           </h3>
 
-          <p className="text-sm sm:text-base text-[#D9C9AA] font-serif-luxury italic leading-relaxed max-w-lg mx-auto mb-4">
+          <p className="text-sm sm:text-base text-[#D8C4AC] font-serif-luxury italic leading-relaxed max-w-lg mx-auto mb-4">
             "{blessings.quote}"
           </p>
 
-          <div className="flex items-center justify-center gap-2 text-xs font-sans-refined uppercase tracking-widest text-[#C7A76A]">
-            <Heart className="w-3.5 h-3.5 text-[#B08A45] fill-current" />
+          <div className="flex items-center justify-center gap-2 text-xs font-sans-refined uppercase tracking-widest text-[#C8A49F]">
+            <Heart className="w-3.5 h-3.5 text-[#C8A49F] fill-current" />
             <span>{blessings.note}</span>
           </div>
         </motion.div>

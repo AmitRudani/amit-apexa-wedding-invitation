@@ -2,26 +2,36 @@
 
 @layer base {
   :root {
-    --color-navy-deep: #101B2D;
-    --color-navy-royal: #17243A;
-    --color-navy-night: #0B1320;
-    --color-gold-antique: #B08A45;
-    --color-gold-champagne: #C7A76A;
-    --color-gold-light: #E9D7B0;
-    --color-ivory-warm: #F3EBDD;
-    --color-ivory-soft: #FAF6F0;
-    --color-beige-soft: #D9C9AA;
-    --color-text-charcoal: #40372D;
+    --color-creme: #EEE4DA;
+    --color-sand: #D8C4AC;
+    --color-dusty-pink: #C8A49F;
+    --color-burgundy: #4D0E13;
+    --color-burgundy-deep: #2A0609;
+    --color-burgundy-night: #140204;
+    --color-paper-creme: #EEE4DA;
+    --color-text-dark: #2B070A;
+
+    /* Backwards compatibility aliases mapped to new palette */
+    --color-navy-deep: #2A0609;
+    --color-navy-royal: #4D0E13;
+    --color-navy-night: #140204;
+    --color-gold-antique: #D8C4AC;
+    --color-gold-champagne: #C8A49F;
+    --color-gold-light: #EEE4DA;
+    --color-ivory-warm: #EEE4DA;
+    --color-ivory-soft: #FAF5EE;
+    --color-beige-soft: #D8C4AC;
+    --color-text-charcoal: #2B070A;
   }
 
   body {
-    background-color: #0B1320;
-    color: #F3EBDD;
+    background-color: #140204;
+    color: #EEE4DA;
     font-family: 'Cormorant Garamond', serif;
     background-image: 
-      radial-gradient(ellipse at 50% 0%, rgba(23, 36, 58, 0.6) 0%, rgba(11, 19, 32, 0.95) 75%),
-      radial-gradient(circle at 15% 50%, rgba(176, 138, 69, 0.04) 0%, transparent 40%),
-      radial-gradient(circle at 85% 70%, rgba(176, 138, 69, 0.04) 0%, transparent 40%);
+      radial-gradient(ellipse at 50% 0%, rgba(77, 14, 19, 0.55) 0%, rgba(20, 2, 4, 0.98) 75%),
+      radial-gradient(circle at 15% 50%, rgba(200, 164, 159, 0.07) 0%, transparent 40%),
+      radial-gradient(circle at 85% 70%, rgba(216, 196, 172, 0.06) 0%, transparent 40%);
     background-attachment: fixed;
   }
 }
@@ -49,41 +59,41 @@
   font-family: 'Noto Serif Gujarati', 'Rasa', serif;
 }
 
-/* Gold Gradient Text & Effects */
+/* Sand & Creme Gradient Text & Effects */
 .gold-text-gradient {
-  background: linear-gradient(135deg, #C7A76A 0%, #F5E6C8 30%, #B08A45 70%, #D4BA7B 100%);
+  background: linear-gradient(135deg, #D8C4AC 0%, #FFFFFF 30%, #D8C4AC 70%, #C8A49F 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gold-text-antique {
-  color: #B08A45;
+  color: #D8C4AC;
 }
 
 .gold-border {
-  border-color: rgba(176, 138, 69, 0.45);
+  border-color: rgba(216, 196, 172, 0.45);
 }
 
 .gold-border-solid {
-  border-color: #B08A45;
+  border-color: #D8C4AC;
 }
 
 .gold-shadow {
-  box-shadow: 0 10px 30px -10px rgba(176, 138, 69, 0.25), 0 0 1px 1px rgba(176, 138, 69, 0.2);
+  box-shadow: 0 10px 30px -10px rgba(77, 14, 19, 0.45), 0 0 1px 1px rgba(216, 196, 172, 0.3);
 }
 
 /* Paper Texture Overlays */
 .paper-ivory {
-  background-color: #F3EBDD;
-  background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4) 0%, rgba(220, 205, 180, 0.2) 100%);
-  color: #40372D;
+  background-color: #EEE4DA;
+  background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.6) 0%, rgba(216, 196, 172, 0.25) 100%);
+  color: #2B070A;
 }
 
-.navy-folio {
-  background-color: #101B2D;
+.navy-folio, .burgundy-folio {
+  background-color: #2A0609;
   background-image: 
-    linear-gradient(180deg, rgba(23, 36, 58, 0.7) 0%, rgba(16, 27, 45, 0.95) 100%),
-    radial-gradient(circle at 50% 30%, rgba(199, 167, 106, 0.06) 0%, transparent 60%);
+    linear-gradient(180deg, rgba(77, 14, 19, 0.75) 0%, rgba(26, 3, 5, 0.98) 100%),
+    radial-gradient(circle at 50% 30%, rgba(216, 196, 172, 0.08) 0%, transparent 60%);
 }
 
 /* Foil Shimmer Animation */
@@ -99,9 +109,9 @@
 .shimmer-foil {
   background: linear-gradient(
     90deg,
-    rgba(176, 138, 69, 0.3) 0%,
-    rgba(255, 245, 220, 0.8) 50%,
-    rgba(176, 138, 69, 0.3) 100%
+    rgba(216, 196, 172, 0.3) 0%,
+    rgba(238, 228, 218, 0.9) 50%,
+    rgba(216, 196, 172, 0.3) 100%
   );
   background-size: 200% 100%;
   animation: foil-gleam 4s infinite linear;
@@ -147,14 +157,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B1320;
+  background: #140204;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #B08A45;
+  background: #4D0E13;
+  border: 1px solid #D8C4AC;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C7A76A;
+  background: #C8A49F;
 }

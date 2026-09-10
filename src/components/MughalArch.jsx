@@ -1,6 +1,6 @@
 import React from 'react'
 
-export const MughalArchOutline = ({ className = 'w-full h-auto text-[#B08A45]' }) => {
+export const MughalArchOutline = ({ className = 'w-full h-auto text-[#D8C4AC]' }) => {
   return (
     <svg
       viewBox="0 0 500 160"
@@ -11,11 +11,11 @@ export const MughalArchOutline = ({ className = 'w-full h-auto text-[#B08A45]' }
     >
       <defs>
         <linearGradient id="goldArchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#B08A45" stopOpacity="0.4" />
-          <stop offset="25%" stopColor="#E9D7B0" />
-          <stop offset="50%" stopColor="#C7A76A" />
-          <stop offset="75%" stopColor="#E9D7B0" />
-          <stop offset="100%" stopColor="#B08A45" stopOpacity="0.4" />
+          <stop offset="0%" stopColor="#D8C4AC" stopOpacity="0.4" />
+          <stop offset="25%" stopColor="#EEE4DA" />
+          <stop offset="50%" stopColor="#C8A49F" />
+          <stop offset="75%" stopColor="#EEE4DA" />
+          <stop offset="100%" stopColor="#D8C4AC" stopOpacity="0.4" />
         </linearGradient>
       </defs>
 
@@ -59,9 +59,9 @@ export const MughalArchOutline = ({ className = 'w-full h-auto text-[#B08A45]' }
            C 426 45, 441 47, 448 61
            C 456 75, 469 82, 478 84
            L 478 160"
-        stroke="#B08A45"
+        stroke="#D8C4AC"
         strokeWidth="1"
-        strokeOpacity="0.7"
+        strokeOpacity="0.75"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

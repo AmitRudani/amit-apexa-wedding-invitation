@@ -13,18 +13,18 @@ export const OurStory = () => {
         {/* Section Header */}
         <div className="text-center mb-16">
           <OrnateDivider className="mx-auto mb-3" />
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-royal text-[#F3EBDD] tracking-wider mb-3">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-royal text-[#EEE4DA] tracking-wider mb-3">
             {content.story.sectionTitle}
           </h2>
-          <p className="text-xs sm:text-sm md:text-base text-[#D9C9AA]/80 font-serif-luxury max-w-lg mx-auto italic">
+          <p className="text-xs sm:text-sm md:text-base text-[#D8C4AC]/85 font-serif-luxury max-w-lg mx-auto italic">
             {content.story.sectionSubtitle}
           </p>
         </div>
 
         {/* Timeline Track */}
         <div className="relative">
-          {/* Central Gold Vertical Axis */}
-          <div className="absolute left-4 md:left-1/2 top-4 bottom-4 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[#B08A45]/80 to-transparent hidden sm:block" />
+          {/* Central Sand Vertical Axis */}
+          <div className="absolute left-4 md:left-1/2 top-4 bottom-4 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[#D8C4AC]/80 to-transparent hidden sm:block" />
 
           <div className="space-y-10 sm:space-y-14">
             {milestones.map((item, index) => {
@@ -42,24 +42,24 @@ export const OurStory = () => {
                 >
                   {/* Timeline Content Card */}
                   <div className="w-full sm:w-[calc(50%-32px)]">
-                    <div className="relative rounded-xl p-5 sm:p-6 bg-[#101B2D] border border-[#B08A45]/60 shadow-[0_10px_30px_rgba(0,0,0,0.6)] hover:border-[#C7A76A] transition-all duration-300">
+                    <div className="relative rounded-xl p-5 sm:p-6 bg-[#2A0609] border border-[#D8C4AC]/60 shadow-[0_10px_30px_rgba(0,0,0,0.7)] hover:border-[#C8A49F] transition-all duration-300">
                       {/* Paper texture inner border */}
-                      <div className="absolute inset-1.5 border border-[#B08A45]/20 rounded-lg pointer-events-none" />
+                      <div className="absolute inset-1.5 border border-[#D8C4AC]/20 rounded-lg pointer-events-none" />
 
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="text-[10px] sm:text-xs font-sans-refined uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#17243A] text-[#C7A76A] border border-[#B08A45]/30">
+                        <span className="text-[10px] sm:text-xs font-sans-refined uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#4D0E13] text-[#C8A49F] border border-[#D8C4AC]/30 font-medium">
                           {item.tag}
                         </span>
-                        <span className="text-lg sm:text-xl font-royal font-bold text-[#B08A45]">
+                        <span className="text-lg sm:text-xl font-royal font-bold text-[#D8C4AC]">
                           {item.year}
                         </span>
                       </div>
 
-                      <h3 className="text-xl font-royal text-[#F3EBDD] mb-2 tracking-wide">
+                      <h3 className="text-xl font-royal text-[#EEE4DA] mb-2 tracking-wide">
                         {item.title}
                       </h3>
 
-                      <p className="text-xs sm:text-sm text-[#D9C9AA]/90 font-serif-luxury leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#D8C4AC]/90 font-serif-luxury leading-relaxed">
                         {item.description}
                       </p>
                     </div>
@@ -67,8 +67,8 @@ export const OurStory = () => {
 
                   {/* Center Node Ornament */}
                   <div className="relative z-10 my-4 sm:my-0 sm:mx-4 flex items-center justify-center">
-                    <div className="w-9 h-9 rounded-full bg-[#101B2D] border-2 border-[#B08A45] flex items-center justify-center shadow-[0_0_15px_rgba(176,138,69,0.5)]">
-                      <LotusFlourish className="w-4 h-3 text-[#C7A76A]" />
+                    <div className="w-9 h-9 rounded-full bg-[#360A0E] border-2 border-[#D8C4AC] flex items-center justify-center shadow-[0_0_15px_rgba(77,14,19,0.6)]">
+                      <LotusFlourish className="w-4 h-3 text-[#C8A49F]" />
                     </div>
                   </div>
 

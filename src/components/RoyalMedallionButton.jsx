@@ -39,50 +39,50 @@ export const RoyalMedallionButton = ({
         <defs>
           {/* Luminous Outer Glass Halo Gradient */}
           <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="70%" stopColor="#C7A76A" stopOpacity="0.15" />
-            <stop offset="90%" stopColor="#F5E6C8" stopOpacity="0.35" />
+            <stop offset="70%" stopColor="#D8C4AC" stopOpacity="0.15" />
+            <stop offset="90%" stopColor="#EEE4DA" stopOpacity="0.35" />
             <stop offset="98%" stopColor="#FFFFFF" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#C7A76A" stopOpacity="0" />
+            <stop offset="100%" stopColor="#D8C4AC" stopOpacity="0" />
           </radialGradient>
 
-          {/* Heavy Metallic Gold Outer Rim Gradient */}
+          {/* Heavy Metallic Sand & Creme Outer Rim Gradient */}
           <linearGradient id="goldRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="15%" stopColor="#F5E6C8" />
-            <stop offset="35%" stopColor="#C7A76A" />
-            <stop offset="60%" stopColor="#8C6928" />
-            <stop offset="85%" stopColor="#D4BA7B" />
-            <stop offset="100%" stopColor="#75551A" />
+            <stop offset="15%" stopColor="#EEE4DA" />
+            <stop offset="35%" stopColor="#D8C4AC" />
+            <stop offset="60%" stopColor="#A3785D" />
+            <stop offset="85%" stopColor="#D8C4AC" />
+            <stop offset="100%" stopColor="#6E4D38" />
           </linearGradient>
 
           {/* Second Stepped Bevel Ridge Gradient */}
           <linearGradient id="innerRidgeGrad" x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#FFF4DB" />
-            <stop offset="30%" stopColor="#C7A76A" />
-            <stop offset="70%" stopColor="#6E4F18" />
-            <stop offset="100%" stopColor="#B08A45" />
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="30%" stopColor="#EEE4DA" />
+            <stop offset="70%" stopColor="#7E563E" />
+            <stop offset="100%" stopColor="#D8C4AC" />
           </linearGradient>
 
-          {/* Deep Royal Crimson / Wine Red Disc Radial Shading */}
+          {/* Deep Royal Burgundy / Wine Red Disc Radial Shading (#4D0E13) */}
           <radialGradient id="navyDiscGrad" cx="45%" cy="40%" r="62%">
-            <stop offset="0%" stopColor="#5A101D" />
-            <stop offset="55%" stopColor="#2E060D" />
-            <stop offset="100%" stopColor="#140205" />
+            <stop offset="0%" stopColor="#5E1117" />
+            <stop offset="55%" stopColor="#4D0E13" />
+            <stop offset="100%" stopColor="#1A0306" />
           </radialGradient>
 
-          {/* 3D Metallic Gold Text Gradient */}
+          {/* 3D Metallic Sand / Creme Text Gradient */}
           <linearGradient id="monogramGold" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="25%" stopColor="#FDF2D9" />
-            <stop offset="50%" stopColor="#D4B678" />
-            <stop offset="75%" stopColor="#A8833E" />
-            <stop offset="100%" stopColor="#694C16" />
+            <stop offset="25%" stopColor="#EEE4DA" />
+            <stop offset="50%" stopColor="#D8C4AC" />
+            <stop offset="75%" stopColor="#C8A49F" />
+            <stop offset="100%" stopColor="#7E563E" />
           </linearGradient>
 
           {/* 3D Drop Shadow for the Text & Foliage */}
           <filter id="monogramShadow" x="-20%" y="-20%" width="140%" height="140%">
             <feDropShadow dx="1.2" dy="2.2" stdDeviation="1.5" floodColor="#000000" floodOpacity="0.85" />
-            <feDropShadow dx="-0.5" dy="-0.5" stdDeviation="0.8" floodColor="#FFEEC7" floodOpacity="0.55" />
+            <feDropShadow dx="-0.5" dy="-0.5" stdDeviation="0.8" floodColor="#EEE4DA" floodOpacity="0.45" />
           </filter>
 
           <filter id="rimDropShadow" x="-15%" y="-15%" width="130%" height="130%">
@@ -105,7 +105,7 @@ export const RoyalMedallionButton = ({
           cy="60"
           r="57"
           fill="none"
-          stroke="#F5E6C8"
+          stroke="#EEE4DA"
           strokeWidth="0.8"
           strokeOpacity="0.25"
         />
@@ -131,7 +131,7 @@ export const RoyalMedallionButton = ({
           strokeWidth="1.5"
         />
 
-        {/* 4. Deep Royal Navy Interior Disc */}
+        {/* 4. Deep Royal Burgundy Interior Disc */}
         <circle
           cx="60"
           cy="60"
@@ -145,7 +145,7 @@ export const RoyalMedallionButton = ({
           cy="60"
           r="43.5"
           fill="none"
-          stroke="#C7A76A"
+          stroke="#D8C4AC"
           strokeWidth="0.85"
           strokeDasharray="2.5 2"
           strokeOpacity="0.75"

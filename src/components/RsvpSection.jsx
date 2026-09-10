@@ -88,10 +88,10 @@ export const RsvpSection = () => {
         {/* Section Header */}
         <div className="text-center mb-14">
           <OrnateDivider className="mx-auto mb-3" />
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-royal text-[#F3EBDD] tracking-wider mb-3">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-royal text-[#EEE4DA] tracking-wider mb-3">
             {rsvpContent.sectionTitle}
           </h2>
-          <p className="text-xs sm:text-sm md:text-base text-[#D9C9AA]/80 font-serif-luxury max-w-lg mx-auto italic">
+          <p className="text-xs sm:text-sm md:text-base text-[#D8C4AC]/85 font-serif-luxury max-w-lg mx-auto italic">
             {rsvpContent.sectionSubtitle}
           </p>
         </div>
@@ -102,10 +102,10 @@ export const RsvpSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative rounded-2xl paper-ivory text-[#40372D] p-6 sm:p-10 border-2 border-[#B08A45] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden"
+          className="relative rounded-2xl paper-ivory text-[#2B070A] p-6 sm:p-10 border-2 border-[#D8C4AC] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden"
         >
-          {/* Inner Hairline Gold Border */}
-          <div className="absolute inset-3 border border-[#B08A45]/35 rounded-xl pointer-events-none" />
+          {/* Inner Hairline Sand Border */}
+          <div className="absolute inset-3 border border-[#D8C4AC]/40 rounded-xl pointer-events-none" />
 
           <AnimatePresence mode="wait">
             {!isSubmitted ? (
@@ -119,11 +119,11 @@ export const RsvpSection = () => {
               >
                 {/* Full Name */}
                 <div>
-                  <label className="block text-xs font-sans-refined uppercase tracking-widest text-[#101B2D] font-bold mb-2">
+                  <label className="block text-xs font-sans-refined uppercase tracking-widest text-[#4D0E13] font-bold mb-2">
                     {rsvpContent.nameLabel} *
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 text-[#B08A45] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <User className="w-4 h-4 text-[#C8A49F] absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       name="name"
@@ -131,32 +131,32 @@ export const RsvpSection = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       placeholder={rsvpContent.namePlaceholder}
-                      className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#FAF6F0] border border-[#B08A45]/50 focus:border-[#101B2D] focus:ring-1 focus:ring-[#101B2D] text-sm text-[#101B2D] font-serif-luxury placeholder:text-[#40372D]/40 outline-none transition-colors"
+                      className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#FAF5EE] border border-[#D8C4AC]/60 focus:border-[#4D0E13] focus:ring-1 focus:ring-[#4D0E13] text-sm text-[#4D0E13] font-serif-luxury placeholder:text-[#2B070A]/40 outline-none transition-colors"
                     />
                   </div>
                 </div>
 
                 {/* Phone / WhatsApp */}
                 <div>
-                  <label className="block text-xs font-sans-refined uppercase tracking-widest text-[#101B2D] font-bold mb-2">
+                  <label className="block text-xs font-sans-refined uppercase tracking-widest text-[#4D0E13] font-bold mb-2">
                     {rsvpContent.phoneLabel}
                   </label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-[#B08A45] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Phone className="w-4 h-4 text-[#C8A49F] absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="tel"
                       name="phone"
                       value={formData.phone}
                       onChange={handleInputChange}
                       placeholder={rsvpContent.phonePlaceholder}
-                      className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#FAF6F0] border border-[#B08A45]/50 focus:border-[#101B2D] focus:ring-1 focus:ring-[#101B2D] text-sm text-[#101B2D] font-serif-luxury placeholder:text-[#40372D]/40 outline-none transition-colors"
+                      className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#FAF5EE] border border-[#D8C4AC]/60 focus:border-[#4D0E13] focus:ring-1 focus:ring-[#4D0E13] text-sm text-[#4D0E13] font-serif-luxury placeholder:text-[#2B070A]/40 outline-none transition-colors"
                     />
                   </div>
                 </div>
 
                 {/* Attendance Toggle (Joyfully Accept / Regretfully Decline) */}
                 <div>
-                  <label className="block text-xs font-sans-refined uppercase tracking-widest text-[#101B2D] font-bold mb-2">
+                  <label className="block text-xs font-sans-refined uppercase tracking-widest text-[#4D0E13] font-bold mb-2">
                     {rsvpContent.attendingLabel}
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -165,11 +165,11 @@ export const RsvpSection = () => {
                       onClick={() => setFormData((p) => ({ ...p, attending: 'yes' }))}
                       className={`py-3 px-4 rounded-xl text-xs sm:text-sm font-sans-refined uppercase tracking-wider font-semibold border transition-all cursor-pointer flex items-center justify-center gap-2 ${
                         formData.attending === 'yes'
-                          ? 'bg-[#101B2D] text-[#F3EBDD] border-[#101B2D] shadow-md'
-                          : 'bg-[#FAF6F0] text-[#40372D] border-[#B08A45]/40 hover:border-[#B08A45]'
+                          ? 'bg-[#4D0E13] text-[#EEE4DA] border-[#4D0E13] shadow-md'
+                          : 'bg-[#FAF5EE] text-[#2B070A] border-[#D8C4AC]/50 hover:border-[#D8C4AC]'
                       }`}
                     >
-                      <HeartHandshake className="w-4 h-4 text-[#C7A76A]" />
+                      <HeartHandshake className="w-4 h-4 text-[#C8A49F]" />
                       {rsvpContent.attendingYes}
                     </button>
 
@@ -178,8 +178,8 @@ export const RsvpSection = () => {
                       onClick={() => setFormData((p) => ({ ...p, attending: 'no' }))}
                       className={`py-3 px-4 rounded-xl text-xs sm:text-sm font-sans-refined uppercase tracking-wider font-semibold border transition-all cursor-pointer flex items-center justify-center gap-2 ${
                         formData.attending === 'no'
-                          ? 'bg-[#101B2D] text-[#F3EBDD] border-[#101B2D] shadow-md'
-                          : 'bg-[#FAF6F0] text-[#40372D] border-[#B08A45]/40 hover:border-[#B08A45]'
+                          ? 'bg-[#4D0E13] text-[#EEE4DA] border-[#4D0E13] shadow-md'
+                          : 'bg-[#FAF5EE] text-[#2B070A] border-[#D8C4AC]/50 hover:border-[#D8C4AC]'
                       }`}
                     >
                       {rsvpContent.attendingNo}
@@ -193,16 +193,16 @@ export const RsvpSection = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {/* Guest Count */}
                       <div>
-                        <label className="block text-xs font-sans-refined uppercase tracking-widest text-[#101B2D] font-bold mb-2">
+                        <label className="block text-xs font-sans-refined uppercase tracking-widest text-[#4D0E13] font-bold mb-2">
                           {rsvpContent.guestsLabel}
                         </label>
                         <div className="relative">
-                          <Users className="w-4 h-4 text-[#B08A45] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <Users className="w-4 h-4 text-[#C8A49F] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <select
                             name="guests"
                             value={formData.guests}
                             onChange={handleInputChange}
-                            className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#FAF6F0] border border-[#B08A45]/50 focus:border-[#101B2D] text-sm text-[#101B2D] font-serif-luxury outline-none appearance-none cursor-pointer"
+                            className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#FAF5EE] border border-[#D8C4AC]/60 focus:border-[#4D0E13] text-sm text-[#4D0E13] font-serif-luxury outline-none appearance-none cursor-pointer"
                           >
                             {rsvpContent.guestsOptions.map((opt, idx) => (
                               <option key={idx} value={opt}>
@@ -215,16 +215,16 @@ export const RsvpSection = () => {
 
                       {/* Dietary Preference */}
                       <div>
-                        <label className="block text-xs font-sans-refined uppercase tracking-widest text-[#101B2D] font-bold mb-2">
+                        <label className="block text-xs font-sans-refined uppercase tracking-widest text-[#4D0E13] font-bold mb-2">
                           {rsvpContent.dietLabel}
                         </label>
                         <div className="relative">
-                          <Utensils className="w-4 h-4 text-[#B08A45] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <Utensils className="w-4 h-4 text-[#C8A49F] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <select
                             name="diet"
                             value={formData.diet}
                             onChange={handleInputChange}
-                            className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#FAF6F0] border border-[#B08A45]/50 focus:border-[#101B2D] text-sm text-[#101B2D] font-serif-luxury outline-none appearance-none cursor-pointer"
+                            className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#FAF5EE] border border-[#D8C4AC]/60 focus:border-[#4D0E13] text-sm text-[#4D0E13] font-serif-luxury outline-none appearance-none cursor-pointer"
                           >
                             {rsvpContent.dietOptions.map((opt, idx) => (
                               <option key={idx} value={opt}>
@@ -238,7 +238,7 @@ export const RsvpSection = () => {
 
                     {/* Attending Ceremonies */}
                     <div>
-                      <label className="block text-xs font-sans-refined uppercase tracking-widest text-[#101B2D] font-bold mb-2">
+                      <label className="block text-xs font-sans-refined uppercase tracking-widest text-[#4D0E13] font-bold mb-2">
                         {rsvpContent.eventsLabel}
                       </label>
                       <div className="flex flex-wrap gap-2">
@@ -251,8 +251,8 @@ export const RsvpSection = () => {
                               onClick={() => handleEventToggle(evt.id)}
                               className={`px-3 py-1.5 rounded-lg text-xs font-serif-luxury transition-all cursor-pointer border ${
                                 isChecked
-                                  ? 'bg-[#101B2D] text-[#F3EBDD] border-[#101B2D]'
-                                  : 'bg-[#FAF6F0] text-[#40372D] border-[#B08A45]/40 hover:border-[#B08A45]'
+                                  ? 'bg-[#4D0E13] text-[#EEE4DA] border-[#4D0E13]'
+                                  : 'bg-[#FAF5EE] text-[#2B070A] border-[#D8C4AC]/50 hover:border-[#D8C4AC]'
                               }`}
                             >
                               {isChecked ? '✓ ' : '+ '}
@@ -267,7 +267,7 @@ export const RsvpSection = () => {
 
                 {/* Wishes & Blessings */}
                 <div>
-                  <label className="block text-xs font-sans-refined uppercase tracking-widest text-[#101B2D] font-bold mb-2">
+                  <label className="block text-xs font-sans-refined uppercase tracking-widest text-[#4D0E13] font-bold mb-2">
                     {rsvpContent.wishesLabel}
                   </label>
                   <textarea
@@ -276,7 +276,7 @@ export const RsvpSection = () => {
                     value={formData.wishes}
                     onChange={handleInputChange}
                     placeholder={rsvpContent.wishesPlaceholder}
-                    className="w-full p-3.5 rounded-lg bg-[#FAF6F0] border border-[#B08A45]/50 focus:border-[#101B2D] text-sm text-[#101B2D] font-serif-luxury placeholder:text-[#40372D]/40 outline-none transition-colors resize-none"
+                    className="w-full p-3.5 rounded-lg bg-[#FAF5EE] border border-[#D8C4AC]/60 focus:border-[#4D0E13] text-sm text-[#4D0E13] font-serif-luxury placeholder:text-[#2B070A]/40 outline-none transition-colors resize-none"
                   />
                 </div>
 
@@ -288,13 +288,13 @@ export const RsvpSection = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 px-6 rounded-xl bg-[#101B2D] hover:bg-[#17243A] text-[#F3EBDD] hover:text-[#C7A76A] border-2 border-[#B08A45] text-xs sm:text-sm font-sans-refined uppercase tracking-[0.25em] font-semibold flex items-center justify-center gap-3 transition-all duration-300 shadow-md cursor-pointer disabled:opacity-70"
+                  className="w-full py-4 px-6 rounded-xl bg-[#4D0E13] hover:bg-[#63131A] text-[#EEE4DA] hover:text-[#EEE4DA] border-2 border-[#D8C4AC] text-xs sm:text-sm font-sans-refined uppercase tracking-[0.25em] font-semibold flex items-center justify-center gap-3 transition-all duration-300 shadow-md cursor-pointer disabled:opacity-70"
                 >
                   {isSubmitting ? (
                     <span>{rsvpContent.submittingButton}</span>
                   ) : (
                     <>
-                      <Send className="w-4 h-4 text-[#C7A76A]" />
+                      <Send className="w-4 h-4 text-[#C8A49F]" />
                       <span>{rsvpContent.submitButton}</span>
                     </>
                   )}
@@ -312,18 +312,18 @@ export const RsvpSection = () => {
                   <MonogramSeal size={84} initials="K N" />
                 </div>
                 <div className="flex justify-center">
-                  <CheckCircle2 className="w-10 h-10 text-[#B08A45]" />
+                  <CheckCircle2 className="w-10 h-10 text-[#4D0E13]" />
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-royal text-[#101B2D]">
+                <h3 className="text-2xl sm:text-3xl font-royal text-[#4D0E13]">
                   {rsvpContent.successTitle}
                 </h3>
-                <p className="text-sm sm:text-base text-[#40372D]/90 font-serif-luxury max-w-md mx-auto italic">
+                <p className="text-sm sm:text-base text-[#2B070A]/90 font-serif-luxury max-w-md mx-auto italic">
                   {rsvpContent.successDesc}
                 </p>
                 <div className="pt-4">
                   <button
                     onClick={handleReset}
-                    className="px-6 py-2 rounded-full border border-[#B08A45] text-xs font-sans-refined uppercase tracking-widest text-[#101B2D] hover:bg-[#101B2D] hover:text-[#F3EBDD] transition-colors cursor-pointer"
+                    className="px-6 py-2 rounded-full border border-[#D8C4AC] text-xs font-sans-refined uppercase tracking-widest text-[#4D0E13] hover:bg-[#4D0E13] hover:text-[#EEE4DA] transition-colors cursor-pointer"
                   >
                     {rsvpContent.sendAnother}
                   </button>

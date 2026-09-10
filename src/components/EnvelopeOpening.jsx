@@ -91,12 +91,12 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
   // Floating gold dust and subtle rose petals timed with the slow door opening
   const triggerGoldPetals = () => {
     try {
-      // First wave of gold sparkles
+      // First wave of sand & creme sparkles
       confetti({
         particleCount: 45,
         spread: 80,
         origin: { y: 0.5 },
-        colors: ['#C7A76A', '#B08A45', '#FAF5EE', '#E9D7B0'],
+        colors: ['#D8C4AC', '#EEE4DA', '#C8A49F', '#4D0E13'],
         ticks: 450,
         gravity: 0.35,
         scalar: 0.95,
@@ -109,7 +109,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
           particleCount: 40,
           spread: 120,
           origin: { y: 0.45 },
-          colors: ['#8C253B', '#B8324F', '#C7A76A'],
+          colors: ['#4D0E13', '#C8A49F', '#D8C4AC'],
           ticks: 480,
           gravity: 0.32,
           scalar: 1.25,
@@ -123,7 +123,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
           particleCount: 30,
           spread: 140,
           origin: { y: 0.4 },
-          colors: ['#C7A76A', '#B08A45', '#FAF5EE'],
+          colors: ['#D8C4AC', '#EEE4DA', '#C8A49F'],
           ticks: 500,
           gravity: 0.3,
           scalar: 0.9,
@@ -159,11 +159,11 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
           key="envelope-overlay"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 1.0, ease: 'easeInOut' } }}
-          className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] z-50 overflow-hidden select-none bg-[#070D17] flex items-center justify-center p-0 sm:p-6 md:p-8 touch-none overscroll-none"
+          className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] z-50 overflow-hidden select-none bg-[#140204] flex items-center justify-center p-0 sm:p-6 md:p-8 touch-none overscroll-none"
           style={{ perspective: 2200 }}
         >
           {/* Subtle Ambient Background Glow Behind Folio */}
-          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(199,167,106,0.18)_0%,rgba(7,13,23,0.98)_75%)]" />
+          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(200,164,159,0.16)_0%,rgba(20,2,4,0.98)_75%)]" />
 
           {/* LUXURY INVITATION FOLIO STAGE
               - Mobile (<sm): Full-screen immersive edge-to-edge experience (fit to dynamic viewport)
@@ -174,27 +174,27 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
             onClick={handleOpenClick}
           >
             {/* Ambient Drop Shadow behind folio on PC */}
-            <div className="absolute inset-0 sm:rounded-2xl shadow-[0_25px_90px_rgba(0,0,0,0.95),0_0_60px_rgba(176,138,69,0.15)] pointer-events-none" />
+            <div className="absolute inset-0 sm:rounded-2xl shadow-[0_25px_90px_rgba(0,0,0,0.95),0_0_60px_rgba(77,14,19,0.4)] pointer-events-none" />
 
             {/* INNER CARD PREVIEW (Framed inside the folio, revealed as doors swing open) */}
             <div className="absolute inset-0 p-3 sm:p-5 pointer-events-none flex items-center justify-center">
-              <div className="w-full h-full sm:rounded-xl paper-ivory border-2 border-[#B08A45]/70 p-6 sm:p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.8)] flex flex-col items-center justify-center relative overflow-hidden">
+              <div className="w-full h-full sm:rounded-xl paper-ivory border-2 border-[#D8C4AC]/80 p-6 sm:p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.8)] flex flex-col items-center justify-center relative overflow-hidden">
                 {/* Inner Card Border Echo */}
-                <div className="absolute inset-2 border border-[#B08A45]/35 rounded-lg pointer-events-none" />
+                <div className="absolute inset-2 border border-[#D8C4AC]/40 rounded-lg pointer-events-none" />
 
                 <div className="w-14 h-14 sm:w-16 sm:h-16 mb-2 opacity-90">
                   <RoyalMedallionButton size={56} initials="AA" interactive={false} />
                 </div>
-                <p className="text-[#B08A45] text-[11px] sm:text-xs uppercase tracking-[0.25em] font-serif-luxury font-bold">
+                <p className="text-[#C8A49F] text-[11px] sm:text-xs uppercase tracking-[0.25em] font-serif-luxury font-bold">
                   || SHREE GANESHAY NAMAH ||
                 </p>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl text-[#101B2D] font-royal my-2 sm:my-3 tracking-widest font-semibold">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl text-[#4D0E13] font-royal my-2 sm:my-3 tracking-widest font-semibold">
                   {content.couple.bride} & {content.couple.groom}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#40372D]/85 font-serif-luxury italic max-w-xs sm:max-w-sm leading-relaxed line-clamp-3">
+                <p className="text-xs sm:text-sm text-[#2B070A]/85 font-serif-luxury italic max-w-xs sm:max-w-sm leading-relaxed line-clamp-3">
                   {content.invitation.invitationText}
                 </p>
-                <div className="mt-4 px-4 py-1.5 rounded-full border border-[#B08A45]/60 text-[10.5px] uppercase tracking-widest font-sans-refined text-[#B08A45] font-semibold">
+                <div className="mt-4 px-4 py-1.5 rounded-full border border-[#D8C4AC] bg-[#EEE4DA]/60 text-[10.5px] uppercase tracking-widest font-sans-refined text-[#4D0E13] font-semibold">
                   {content.eventDetails.day} • {content.eventDetails.date} {content.eventDetails.monthYear}
                 </div>
               </div>
@@ -238,7 +238,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
               </div>
 
               {/* Glossy Slit Edge Rim & Specular Highlight (Right edge of left door) */}
-              <div className="absolute top-0 right-0 bottom-0 w-[3px] bg-gradient-to-b from-[#8C6928] via-[#FAF5EE] to-[#C7A76A] shadow-[1px_0_4px_rgba(0,0,0,0.6)] z-10" />
+              <div className="absolute top-0 right-0 bottom-0 w-[3px] bg-gradient-to-b from-[#D8C4AC] via-[#EEE4DA] to-[#C8A49F] shadow-[1px_0_4px_rgba(0,0,0,0.6)] z-10" />
               <div className="absolute top-0 right-0 bottom-0 w-3 bg-gradient-to-l from-white/20 to-transparent pointer-events-none z-10" />
             </motion.div>
 
@@ -280,7 +280,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
               </div>
 
               {/* Glossy Slit Edge Rim & Specular Highlight (Left edge of right door) */}
-              <div className="absolute top-0 left-0 bottom-0 w-[3px] bg-gradient-to-b from-[#8C6928] via-[#FAF5EE] to-[#C7A76A] shadow-[-1px_0_4px_rgba(0,0,0,0.6)] z-10" />
+              <div className="absolute top-0 left-0 bottom-0 w-[3px] bg-gradient-to-b from-[#D8C4AC] via-[#EEE4DA] to-[#C8A49F] shadow-[-1px_0_4px_rgba(0,0,0,0.6)] z-10" />
               <div className="absolute top-0 left-0 bottom-0 w-3 bg-gradient-to-r from-white/20 to-transparent pointer-events-none z-10" />
             </motion.div>
 
@@ -292,9 +292,9 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                 animate={animating ? { opacity: 0, transition: { duration: 1.0, ease: 'easeOut' } } : { opacity: 1 }}
               >
                 {/* Deep dark architectural shadow backing inside the door gap */}
-                <div className="w-full h-full bg-[#140205] shadow-[inset_0_0_8px_rgba(0,0,0,0.95)]" />
+                <div className="w-full h-full bg-[#1A0306] shadow-[inset_0_0_8px_rgba(0,0,0,0.95)]" />
                 {/* Golden Ambient Light Ray shining through the vertical door gap */}
-                <div className="absolute inset-y-0 w-1 sm:w-1.5 bg-gradient-to-b from-transparent via-[#FFF0CD] to-transparent shadow-[0_0_12px_rgba(255,235,185,0.95),0_0_24px_rgba(199,167,106,0.6)] opacity-90 animate-pulse" />
+                <div className="absolute inset-y-0 w-1 sm:w-1.5 bg-gradient-to-b from-transparent via-[#EEE4DA] to-transparent shadow-[0_0_12px_rgba(238,228,218,0.95),0_0_24px_rgba(200,164,159,0.6)] opacity-90 animate-pulse" />
               </motion.div>
             </div>
 
@@ -324,7 +324,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
 
                 {/* Luminous Pulsing Halo Glow around Medallion */}
                 {!animating && (
-                  <div className="absolute -inset-1 rounded-full border-2 border-[#C7A76A]/50 animate-ping opacity-60 pointer-events-none" />
+                  <div className="absolute -inset-1 rounded-full border-2 border-[#C8A49F]/50 animate-ping opacity-60 pointer-events-none" />
                 )}
               </motion.div>
             </div>
@@ -338,13 +338,13 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   transition={{ delay: 0.4, duration: 0.8 }}
                   className="text-center px-4"
                 >
-                  <div className="inline-flex items-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#0B1320]/95 border-2 border-[#B08A45] shadow-[0_6px_30px_rgba(0,0,0,0.9)] backdrop-blur-md">
-                    <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#C7A76A] animate-pulse" />
-                    <span className="text-[#F3EBDD] text-xs sm:text-sm font-sans-refined uppercase tracking-[0.22em] font-semibold">
+                  <div className="inline-flex items-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#2A0609]/95 border-2 border-[#D8C4AC] shadow-[0_6px_30px_rgba(0,0,0,0.9)] backdrop-blur-md">
+                    <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#C8A49F] animate-pulse" />
+                    <span className="text-[#EEE4DA] text-xs sm:text-sm font-sans-refined uppercase tracking-[0.22em] font-semibold">
                       {content.opening.tapToOpen}
                     </span>
                   </div>
-                  <p className="text-xs text-[#D9C9AA] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] font-serif-luxury mt-2 italic">
+                  <p className="text-xs text-[#D8C4AC] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] font-serif-luxury mt-2 italic">
                     {content.opening.tapInstruction}
                   </p>
                 </motion.div>

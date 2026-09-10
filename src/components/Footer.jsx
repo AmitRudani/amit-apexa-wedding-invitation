@@ -13,7 +13,7 @@ export const Footer = () => {
   }
 
   return (
-    <footer className="relative bg-[#070D17] text-[#D9C9AA] pt-16 pb-12 px-4 sm:px-6 border-t border-[#B08A45]/30">
+    <footer className="relative bg-[#0E0102] text-[#D8C4AC] pt-16 pb-12 px-4 sm:px-6 border-t border-[#D8C4AC]/25">
       <div className="max-w-4xl mx-auto text-center space-y-6">
         {/* Monogram Seal */}
         <div className="flex justify-center">
@@ -21,17 +21,17 @@ export const Footer = () => {
         </div>
 
         {/* Couple Names */}
-        <h2 className="text-3xl sm:text-4xl font-royal text-[#F3EBDD] tracking-widest">
+        <h2 className="text-3xl sm:text-4xl font-royal text-[#EEE4DA] tracking-widest">
           {content.couple.bride} & {content.couple.groom}
         </h2>
 
         {/* Tagline */}
-        <p className="text-sm sm:text-base font-serif-luxury italic text-[#C7A76A] max-w-md mx-auto">
+        <p className="text-sm sm:text-base font-serif-luxury italic text-[#C8A49F] max-w-md mx-auto">
           "{footerContent.tagline}"
         </p>
 
         {/* Families */}
-        <p className="text-xs uppercase font-sans-refined tracking-[0.25em] text-[#D9C9AA]/80">
+        <p className="text-xs uppercase font-sans-refined tracking-[0.25em] text-[#D8C4AC]/80">
           {footerContent.families}
         </p>
 
@@ -44,15 +44,15 @@ export const Footer = () => {
         <div className="pt-4">
           <button
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#B08A45]/40 text-xs font-sans-refined uppercase tracking-widest text-[#D9C9AA] hover:text-[#F3EBDD] hover:border-[#B08A45] transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2A0609] border border-[#D8C4AC]/40 text-xs font-sans-refined uppercase tracking-widest text-[#D8C4AC] hover:text-[#EEE4DA] hover:border-[#D8C4AC] transition-all cursor-pointer shadow-sm"
           >
-            <ArrowUp className="w-3.5 h-3.5 text-[#C7A76A]" />
+            <ArrowUp className="w-3.5 h-3.5 text-[#C8A49F]" />
             <span>Back to Top</span>
           </button>
         </div>
 
         {/* Credit Note */}
-        <div className="pt-6 border-t border-[#B08A45]/15 text-[11px] font-sans-refined text-[#D9C9AA]/60">
+        <div className="pt-6 border-t border-[#D8C4AC]/15 text-[11px] font-sans-refined text-[#D8C4AC]/60">
           <p>{footerContent.credit}</p>
         </div>
       </div>

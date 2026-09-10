@@ -1,6 +1,6 @@
 import React from 'react'
 
-export const BotanicalCorner = ({ className = 'w-24 h-24 text-[#C7A76A]', position = 'top-left' }) => {
+export const BotanicalCorner = ({ className = 'w-24 h-24 text-[#C8A49F]', position = 'top-left' }) => {
   const getTransform = () => {
     switch (position) {
       case 'top-right':
@@ -57,7 +57,7 @@ export const BotanicalCorner = ({ className = 'w-24 h-24 text-[#C7A76A]', positi
   )
 }
 
-export const LotusFlourish = ({ className = 'w-8 h-8 text-[#B08A45]' }) => {
+export const LotusFlourish = ({ className = 'w-8 h-8 text-[#D8C4AC]' }) => {
   return (
     <svg viewBox="0 0 60 40" className={className} fill="none" stroke="currentColor">
       <g strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
@@ -77,12 +77,12 @@ export const LotusFlourish = ({ className = 'w-8 h-8 text-[#B08A45]' }) => {
   )
 }
 
-export const OrnateDivider = ({ className = 'w-full max-w-xs h-6 text-[#B08A45]' }) => {
+export const OrnateDivider = ({ className = 'w-full max-w-xs h-6 text-[#D8C4AC]' }) => {
   return (
     <div className={`flex items-center justify-center gap-3 ${className}`}>
-      <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#B08A45]/60 to-[#B08A45]" />
-      <LotusFlourish className="w-6 h-5 text-[#B08A45]" />
-      <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#B08A45]/60 to-[#B08A45]" />
+      <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#D8C4AC]/60 to-[#D8C4AC]" />
+      <LotusFlourish className="w-6 h-5 text-[#C8A49F]" />
+      <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#D8C4AC]/60 to-[#D8C4AC]" />
     </div>
   )
 }

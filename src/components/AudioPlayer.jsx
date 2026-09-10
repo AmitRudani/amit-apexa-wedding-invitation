@@ -116,23 +116,23 @@ export const AudioPlayer = ({ autoPlayTrigger = false }) => {
     <button
       onClick={togglePlay}
       aria-label="Toggle Wedding Music"
-      className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#101B2D]/80 hover:bg-[#17243A] backdrop-blur-md border border-[#B08A45]/40 text-[#F3EBDD] transition-all duration-300 shadow-md group cursor-pointer"
+      className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#360A0E]/85 hover:bg-[#4D0E13] backdrop-blur-md border border-[#D8C4AC]/40 text-[#EEE4DA] transition-all duration-300 shadow-md group cursor-pointer"
       title={isPlaying ? 'Pause Background Melody' : 'Play Royal Wedding Melody'}
     >
       {isPlaying ? (
         <>
-          <Volume2 className="w-4 h-4 text-[#C7A76A] animate-pulse" />
+          <Volume2 className="w-4 h-4 text-[#C8A49F] animate-pulse" />
           <div className="flex items-center gap-0.5 h-3.5">
-            <span className="w-0.5 bg-[#C7A76A] h-2.5 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-            <span className="w-0.5 bg-[#C7A76A] h-3.5 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-            <span className="w-0.5 bg-[#C7A76A] h-1.5 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
-            <span className="w-0.5 bg-[#C7A76A] h-3 rounded-full animate-bounce" style={{ animationDelay: '450ms' }} />
+            <span className="w-0.5 bg-[#C8A49F] h-2.5 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+            <span className="w-0.5 bg-[#D8C4AC] h-3.5 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+            <span className="w-0.5 bg-[#C8A49F] h-1.5 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+            <span className="w-0.5 bg-[#D8C4AC] h-3 rounded-full animate-bounce" style={{ animationDelay: '450ms' }} />
           </div>
         </>
       ) : (
         <>
-          <VolumeX className="w-4 h-4 text-[#C7A76A]/70 group-hover:text-[#C7A76A]" />
-          <span className="text-xs uppercase tracking-widest text-[#D9C9AA] font-sans-refined hidden sm:inline">
+          <VolumeX className="w-4 h-4 text-[#D8C4AC]/70 group-hover:text-[#C8A49F]" />
+          <span className="text-xs uppercase tracking-widest text-[#D8C4AC] font-sans-refined hidden sm:inline">
             Music
           </span>
         </>

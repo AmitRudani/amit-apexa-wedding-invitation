@@ -1,6 +1,6 @@
 import React from 'react'
 
-export const GaneshOm = ({ className = 'w-10 h-10 text-[#B08A45]' }) => {
+export const GaneshOm = ({ className = 'w-10 h-10 text-[#D8C4AC]' }) => {
   return (
     <div className="flex flex-col items-center justify-center">
       {/* Traditional Calligraphic OM (ॐ) */}
@@ -16,7 +16,7 @@ export const GaneshOm = ({ className = 'w-10 h-10 text-[#B08A45]' }) => {
   )
 }
 
-export const KalashFlourish = ({ className = 'w-16 h-8 text-[#B08A45]' }) => {
+export const KalashFlourish = ({ className = 'w-16 h-8 text-[#D8C4AC]' }) => {
   return (
     <svg viewBox="0 0 120 40" className={className} fill="currentColor">
       <path d="M60 5 C58 8, 54 12, 50 14 C40 15, 30 12, 10 20 C25 24, 40 22, 52 25 C56 26, 58 30, 60 35 C62 30, 64 26, 68 25 C80 22, 95 24, 110 20 C90 12, 80 15, 70 14 C66 12, 62 8, 60 5 Z" opacity="0.85" />
