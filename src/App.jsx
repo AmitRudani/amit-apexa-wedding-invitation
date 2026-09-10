@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { LanguageProvider } from './context/LanguageContext'
 import { EnvelopeOpening } from './components/EnvelopeOpening'
 import { Navbar } from './components/Navbar'
+import { HeroBanner } from './components/HeroBanner'
 import { HeroInvitation } from './components/HeroInvitation'
 import { CountdownTimer } from './components/CountdownTimer'
 import { OurStory } from './components/OurStory'
@@ -78,6 +79,9 @@ export function AppContent() {
 
       {/* Main Website Content */}
       <main className="relative z-10 space-y-4">
+        {/* Cinematic Hero Video Banner */}
+        <HeroBanner />
+
         {/* Hero Section: Exact 1:1 Invitation Card */}
         <HeroInvitation />
 

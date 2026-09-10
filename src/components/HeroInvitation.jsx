@@ -11,7 +11,7 @@ export const HeroInvitation = () => {
   const { content, isGujarati } = useLanguage()
 
   return (
-    <section id="home" className="relative min-h-screen pt-28 pb-16 px-3 sm:px-6 flex items-center justify-center">
+    <section id="invitation" className="relative min-h-screen pt-28 pb-16 px-3 sm:px-6 flex items-center justify-center">
       {/* Background Ambience */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-[#4D0E13]/30 blur-[130px]" />

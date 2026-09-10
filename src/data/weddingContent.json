@@ -15,6 +15,7 @@
   "en": {
     "navigation": {
       "home": "Home",
+      "invitation": "Invitation",
       "story": "Our Story",
       "events": "Events",
       "venue": "Venue",
@@ -22,6 +23,14 @@
       "gallery": "Gallery",
       "rsvp": "RSVP",
       "replay": "View Envelope"
+    },
+
+    "heroBanner": {
+      "celebration": "THE WEDDING CELEBRATION OF",
+      "tagline": "Two Souls, One Sacred Journey",
+      "scrollPrompt": "Scroll to Invitation",
+      "soundOn": "Sound On",
+      "soundMute": "Mute"
     },
 
     "invitation": {
@@ -286,6 +295,7 @@
   "gu": {
     "navigation": {
       "home": "હોમ",
+      "invitation": "આમંત્રણ પત્રિકા",
       "story": "અમારી કહાની",
       "events": "વિધિઓ",
       "venue": "શુભ સ્થળ",
@@ -293,6 +303,14 @@
       "gallery": "ગેલેરી",
       "rsvp": "આર.એસ.વી.પી.",
       "replay": "કવર જુઓ"
+    },
+
+    "heroBanner": {
+      "celebration": "શુભ લગ્ન મહોત્સવ",
+      "tagline": "બે પવિત્ર આત્માઓનું મંગલ મિલન",
+      "scrollPrompt": "આમંત્રણ પત્રિકા જુઓ",
+      "soundOn": "અવાજ ચાલુ",
+      "soundMute": "મ્યૂટ"
     },
 
     "invitation": {
