@@ -19,6 +19,7 @@ export const Navbar = ({ onReplayEnvelope, audioTrigger }) => {
   const navItems = [
     { label: content.navigation.home, href: '#home' },
     { label: content.navigation.invitation || 'Invitation', href: '#invitation' },
+    { label: content.navigation.vows || 'Sacred Vows', href: '#vows' },
     { label: content.navigation.story, href: '#story' },
     { label: content.navigation.events, href: '#events' },
     { label: content.navigation.venue, href: '#venue' },

@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar'
 import { HeroBanner } from './components/HeroBanner'
 import { HeroInvitation } from './components/HeroInvitation'
 import { CountdownTimer } from './components/CountdownTimer'
+import { SacredVowsSection } from './components/SacredVowsSection'
 import { OurStory } from './components/OurStory'
 import { WeddingEvents } from './components/WeddingEvents'
 import { VenueSection } from './components/VenueSection'
@@ -87,6 +88,9 @@ export function AppContent() {
 
         {/* Live Countdown Timer */}
         <CountdownTimer />
+
+        {/* 7 Sacred Vows with Lord Krishna Flute (Momento Legal Style) */}
+        <SacredVowsSection />
 
         {/* Our Story Timeline */}
         <OurStory />

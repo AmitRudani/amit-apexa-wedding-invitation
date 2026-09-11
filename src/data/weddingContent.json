@@ -16,6 +16,7 @@
     "navigation": {
       "home": "Home",
       "invitation": "Invitation",
+      "vows": "Sacred Vows",
       "story": "Our Story",
       "events": "Events",
       "venue": "Venue",
@@ -85,6 +86,57 @@
       "hours": "HOURS",
       "minutes": "MINUTES",
       "seconds": "SECONDS"
+    },
+
+    "sacredVows": {
+      "watermark": "SAPTAPADI",
+      "subtitle": "THE SEVEN SACRED PILLARS OF ETERNAL UNION",
+      "heading": "The Seven Sacred Vows",
+      "fluteTitle": "Divine Blessings of Lord Krishna",
+      "items": [
+        {
+          "number": "01",
+          "sanskrit": "Prathama Vachan",
+          "title": "Nourishment & Harmony",
+          "description": "Together, we shall nurture our home with health, pure devotion, and mutual respect, sharing life’s sweetest provisions."
+        },
+        {
+          "number": "02",
+          "sanskrit": "Dvitiya Vachan",
+          "title": "Strength & Resilience",
+          "description": "Together, we shall stand as each other's unwavering pillar of courage, through every joy and every challenge of life."
+        },
+        {
+          "number": "03",
+          "sanskrit": "Tritiya Vachan",
+          "title": "Prosperity & Righteousness",
+          "description": "Together, we shall earn with integrity, share our fortune in charity, and cultivate spiritual and worldly abundance."
+        },
+        {
+          "number": "04",
+          "sanskrit": "Chaturtha Vachan",
+          "title": "Family & Mutual Trust",
+          "description": "Together, we shall honor our elders, bring warmth and peace to our loved ones, and uphold lifelong trust."
+        },
+        {
+          "number": "05",
+          "sanskrit": "Panchama Vachan",
+          "title": "Wisdom & Compassion",
+          "description": "Together, we shall walk the noble path with gentle hearts, guiding future generations with kindness and virtue."
+        },
+        {
+          "number": "06",
+          "sanskrit": "Shashtha Vachan",
+          "title": "Lifelong Companionship",
+          "description": "Together, we shall cherish every season of life side by side, finding happiness in each other's eternal friendship."
+        },
+        {
+          "number": "07",
+          "sanskrit": "Saptama Vachan",
+          "title": "Eternal Union & Soul Bond",
+          "description": "Together, we complete our sacred journey as two souls united in divine love, timeless devotion, and everlasting harmony."
+        }
+      ]
     },
 
     "story": {
@@ -296,6 +348,7 @@
     "navigation": {
       "home": "હોમ",
       "invitation": "આમંત્રણ પત્રિકા",
+      "vows": "સપ્તપદી",
       "story": "અમારી કહાની",
       "events": "વિધિઓ",
       "venue": "શુભ સ્થળ",
@@ -365,6 +418,57 @@
       "hours": "કલાકો",
       "minutes": "મિનિટ",
       "seconds": "સેકન્ડ"
+    },
+
+    "sacredVows": {
+      "watermark": "સપ્તપદી",
+      "subtitle": "પવિત્ર પ્રેમ અને લગ્નજીવનના સાત મંગલ વચન",
+      "heading": "સાત પવિત્ર વચન",
+      "fluteTitle": "શ્રીકૃષ્ણના દિવ્ય સુર અને આશીર્વાદ",
+      "items": [
+        {
+          "number": "૦૧",
+          "sanskrit": "પ્રથમ વચન",
+          "title": "સ્વાસ્થ્ય અને પરસ્પર સમ્માન",
+          "description": "સાથે મળીને અમે અમારા ગૃહજીવનને પ્રેમ, આરોગ્ય અને પરસ્પર સમ્માનથી પરિપૂર્ણ બનાવીશું."
+        },
+        {
+          "number": "૦૨",
+          "sanskrit": "દ્વિતીય વચન",
+          "title": "શક્તિ અને સહકાર",
+          "description": "જીવનના દરેક સુખ અને સંઘર્ષમાં અમે એકબીજાની અતૂટ શક્તિ અને આધાર બનીને રહીશું."
+        },
+        {
+          "number": "૦૩",
+          "sanskrit": "તૃતીય વચન",
+          "title": "સમૃદ્ધિ અને સદાચાર",
+          "description": "સત્યનિષ્ઠા અને પરિશ્રમ દ્વારા અમે સમૃદ્ધિનું સર્જન કરીશું અને દાન-પુણ્યમાં સહભાગી થઈશું."
+        },
+        {
+          "number": "૦૪",
+          "sanskrit": "ચતુર્થ વચન",
+          "title": "પરિવાર અને વિશ્વાસ",
+          "description": "અમારા વડીલોનું સમ્માન કરી, પરિવારમાં સ્નેહ અને શાંતિનો દીવો સદાય પ્રજ્વલિત રાખીશું."
+        },
+        {
+          "number": "૦૫",
+          "sanskrit": "પંચમ વચન",
+          "title": "સદગુણ અને કરુણા",
+          "description": "કરુણાવાન હૃદય રાખીને અમે સન્માર્ગે ચાલીશું અને સંસ્કારોનું જતન કરીશું."
+        },
+        {
+          "number": "૦૬",
+          "sanskrit": "ષષ્ઠ વચન",
+          "title": "અખંડ સાથ અને મૈત્રી",
+          "description": "જીવનની દરેક ઋતુમાં સાચા મિત્ર બનીને એકબીજાની ખુશીઓમાં આનંદ માણીશું."
+        },
+        {
+          "number": "૦૭",
+          "sanskrit": "સપ્તમ વચન",
+          "title": "દિવ્ય મિલન અને શાશ્વત પ્રેમ",
+          "description": "સાતમા પગલે બે આત્માઓ એક બનીને પ્રભુના સાનિધ્યમાં શાશ્વત પ્રેમનું વચન નિભાવીશું."
+        }
+      ]
     },
 
     "story": {
