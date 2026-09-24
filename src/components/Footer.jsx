@@ -13,7 +13,7 @@ export const Footer = () => {
   }
 
   return (
-    <footer className="relative bg-[#0E0102] text-[#D8C4AC] pt-16 pb-12 px-4 sm:px-6 border-t border-[#D8C4AC]/25">
+    <footer className="relative bg-transparent text-[#D8C4AC] pt-16 pb-12 px-4 sm:px-6 border-t border-[#D8C4AC]/25">
       <div className="max-w-4xl mx-auto text-center space-y-6">
         {/* Monogram Seal */}
         <div className="flex justify-center">

@@ -4,20 +4,66 @@ import { EnvelopeOpening } from './components/EnvelopeOpening'
 import { Navbar } from './components/Navbar'
 import { HeroBanner } from './components/HeroBanner'
 import { HeroInvitation } from './components/HeroInvitation'
+import { ArchedCardSection } from './components/ArchedCardSection'
 import { CountdownTimer } from './components/CountdownTimer'
-import { SacredVowsSection } from './components/SacredVowsSection'
-import { OurStory } from './components/OurStory'
-import { WeddingEvents } from './components/WeddingEvents'
+import { CardStackingSection } from './components/CardStackingSection'
+import { FamilyTribute } from './components/FamilyTribute'
+import { WeddingNotes } from './components/WeddingNotes'
 import { VenueSection } from './components/VenueSection'
 import { GallerySection } from './components/GallerySection'
 import { RsvpSection } from './components/RsvpSection'
 import { BlessingsGift } from './components/BlessingsGift'
 import { Footer } from './components/Footer'
+import { CelestialGalaxyBackground } from './components/CelestialGalaxyBackground'
+import { BokehCelestialBackground } from './components/BokehCelestialBackground'
 
 export function AppContent() {
-  // Always start with the doors closed so visitors see the grand opening experience
-  const [isOpened, setIsOpened] = useState(false)
+  // Check if visitor previously opened the invitation (use Navbar to replay envelope)
+  const [isOpened, setIsOpened] = useState(() => {
+    try {
+      return localStorage.getItem('weddingInvitationOpened') === 'true'
+    } catch {
+      return false
+    }
+  })
   const [audioTrigger, setAudioTrigger] = useState(false)
+
+  // Dynamic Background: 'bokeh' (new Bokeh Celestial Odyssey) or 'galaxy' (original Spiral Galaxy)
+  const [activeBackground, setActiveBackground] = useState(() => {
+    try {
+      return localStorage.getItem('wedding_bg_style') || 'bokeh'
+    } catch {
+      return 'bokeh'
+    }
+  })
+
+  // Authentic Color Palette for Bokeh background (default 'theme-gold' Surya Imperial Gold)
+  const [bokehTheme, setBokehTheme] = useState(() => {
+    try {
+      return localStorage.getItem('wedding_bg_palette') || 'theme-gold'
+    } catch {
+      return 'theme-gold'
+    }
+  })
+
+  const handleToggleBackground = () => {
+    const next = activeBackground === 'bokeh' ? 'galaxy' : 'bokeh'
+    setActiveBackground(next)
+    try {
+      localStorage.setItem('wedding_bg_style', next)
+    } catch (e) {
+      console.warn('Could not save background preference', e)
+    }
+  }
+
+  const handleSelectBokehTheme = (themeKey) => {
+    setBokehTheme(themeKey)
+    try {
+      localStorage.setItem('wedding_bg_palette', themeKey)
+    } catch (e) {
+      console.warn('Could not save palette preference', e)
+    }
+  }
 
   // Prevent any background scrolling while the doors are closed
   useEffect(() => {
@@ -62,7 +108,7 @@ export function AppContent() {
   return (
     <div
       className={`relative min-h-screen bg-[#140204] text-[#EEE4DA] selection:bg-[#C8A49F]/30 selection:text-[#EEE4DA] ${
-        !isOpened ? 'overflow-hidden h-[100dvh] max-h-[100dvh]' : 'overflow-x-hidden'
+        !isOpened ? 'overflow-hidden h-[100svh] max-h-[100svh]' : ''
       }`}
     >
       {/* 3D Envelope Opening Experience (Modal/Full-screen Gatefold) */}
@@ -76,7 +122,18 @@ export function AppContent() {
       <Navbar
         onReplayEnvelope={handleReplayEnvelope}
         audioTrigger={audioTrigger}
+        activeBackground={activeBackground}
+        onToggleBackground={handleToggleBackground}
+        bokehTheme={bokehTheme}
+        onSelectBokehTheme={handleSelectBokehTheme}
       />
+
+      {/* Dynamic Three.js Cosmic Background (Active after the Hero Section) */}
+      {activeBackground === 'bokeh' ? (
+        <BokehCelestialBackground currentTheme={bokehTheme} />
+      ) : (
+        <CelestialGalaxyBackground />
+      )}
 
       {/* Main Website Content */}
       <main className="relative z-10 space-y-4">
@@ -86,17 +143,20 @@ export function AppContent() {
         {/* Hero Section: Exact 1:1 Invitation Card */}
         <HeroInvitation />
 
+        {/* Interactive Arched Cards Convergence (background_1.0 + background_1.1 + background_1.2 -> background_1) */}
+        <ArchedCardSection />
+
         {/* Live Countdown Timer */}
         <CountdownTimer />
 
-        {/* 7 Sacred Vows with Lord Krishna Flute (Momento Legal Style) */}
-        <SacredVowsSection />
+        {/* Luxury 7-Card Stacking Experience (Wedding Celebrations) */}
+        <CardStackingSection />
 
-        {/* Our Story Timeline */}
-        <OurStory />
+        {/* Family & Well-Wishers Tribute Section (સ્નેહાધીન & પરિવાર) */}
+        <FamilyTribute />
 
-        {/* Wedding Celebrations & Event Cards */}
-        <WeddingEvents />
+        {/* Tahuko, Namra Nivedan & Wedding Venues (ટહુકો, નમ્ર નિવેદન & સ્થળ) */}
+        <WeddingNotes />
 
         {/* Venue & Royal Accommodations */}
         <VenueSection />

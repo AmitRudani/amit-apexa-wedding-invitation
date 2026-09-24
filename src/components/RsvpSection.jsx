@@ -242,7 +242,13 @@ export const RsvpSection = () => {
                         {rsvpContent.eventsLabel}
                       </label>
                       <div className="flex flex-wrap gap-2">
-                        {content.events.list.map((evt) => {
+                        {(content?.events?.list || [
+                          { id: 'haldi', name: 'Haldi' },
+                          { id: 'mehendi', name: 'Mehendi' },
+                          { id: 'sangeet', name: 'Sangeet' },
+                          { id: 'wedding', name: 'Wedding' },
+                          { id: 'reception', name: 'Reception' }
+                        ]).map((evt) => {
                           const isChecked = formData.selectedEvents.includes(evt.id)
                           return (
                             <button

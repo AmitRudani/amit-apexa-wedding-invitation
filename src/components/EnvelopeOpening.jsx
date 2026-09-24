@@ -159,7 +159,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
           key="envelope-overlay"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 1.0, ease: 'easeInOut' } }}
-          className={`fixed inset-0 w-full h-[100dvh] max-h-[100dvh] z-50 overflow-hidden select-none flex items-center justify-center p-0 sm:p-6 md:p-8 touch-none overscroll-none ${
+          className={`fixed inset-0 w-full h-[100svh] max-h-[100svh] z-50 overflow-hidden select-none flex items-center justify-center p-0 sm:p-6 md:p-8 touch-none overscroll-none ${
             animating ? 'pointer-events-none' : ''
           }`}
           style={{ perspective: 2200 }}
@@ -181,7 +181,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
               - PC (sm+): Elegant, portrait-proportioned luxury wedding folio card (max-w-[540px])
           */}
           <div
-            className="relative w-full h-full max-h-[100dvh] sm:max-w-[500px] md:max-w-[540px] sm:h-[88vh] sm:max-h-[780px] sm:min-h-[580px] preserve-3d cursor-pointer"
+            className="relative w-full h-full max-h-[100svh] sm:max-w-[500px] md:max-w-[540px] sm:h-[88vh] sm:max-h-[780px] sm:min-h-[580px] preserve-3d cursor-pointer"
             onClick={handleOpenClick}
           >
             {/* Ambient Drop Shadow behind folio on PC */}

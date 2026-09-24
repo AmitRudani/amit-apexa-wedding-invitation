@@ -25,17 +25,10 @@ export const HeroBanner = () => {
   return (
     <section
       id="home"
-      className="relative min-h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden bg-[#140204]"
+      className="relative z-20 min-h-[100svh] sm:min-h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-[#140204]"
     >
-      {/* 1. PLAIN LUXURY BURGUNDY BACKGROUND */}
-      <div className="absolute inset-0 bg-[#140204] pointer-events-none">
-        {/* Fine Velvet Radial Glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(77,14,19,0.55)_0%,rgba(20,2,4,0.98)_72%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(200,164,159,0.08)_0%,transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_75%,rgba(216,196,172,0.07)_0%,transparent_50%)]" />
-      </div>
 
-      {/* 2. MOVING DESIGN ANIMATIONS (AnimationPattern1, AnimationPattern2, AnimationPattern3) */}
+      {/* 2. MOVING DESIGN ANIMATIONS (AnimationPattern1, AnimationPattern2) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
         {/* A. CORNER AMBIENT ROTATING MANDALAS (Ceiling fresco architectural accents) */}
         {/* Top-Left Rotating Mandala */}
@@ -47,7 +40,7 @@ export const HeroBanner = () => {
           <img
             src="/assets/AnimationPattern1.png"
             alt="Corner Mandala Flourish"
-            className="w-full h-full object-contain filter drop-shadow-[0_0_15px_rgba(216,196,172,0.25)]"
+            className="w-full h-full object-contain"
           />
         </motion.div>
 
@@ -60,7 +53,7 @@ export const HeroBanner = () => {
           <img
             src="/assets/AnimationPattern1.png"
             alt="Corner Mandala Flourish"
-            className="w-full h-full object-contain filter drop-shadow-[0_0_15px_rgba(216,196,172,0.25)]"
+            className="w-full h-full object-contain"
           />
         </motion.div>
 
@@ -73,7 +66,7 @@ export const HeroBanner = () => {
           <img
             src="/assets/AnimationPattern2.png"
             alt="Corner Scallop Flourish"
-            className="w-full h-full object-contain filter drop-shadow-[0_0_12px_rgba(216,196,172,0.25)]"
+            className="w-full h-full object-contain"
           />
         </motion.div>
 
@@ -86,7 +79,7 @@ export const HeroBanner = () => {
           <img
             src="/assets/AnimationPattern2.png"
             alt="Corner Scallop Flourish"
-            className="w-full h-full object-contain filter drop-shadow-[0_0_12px_rgba(216,196,172,0.25)]"
+            className="w-full h-full object-contain"
           />
         </motion.div>
 
@@ -96,7 +89,7 @@ export const HeroBanner = () => {
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 50, repeat: Infinity, ease: 'linear' }}
-            className="w-[340px] h-[340px] sm:w-[520px] sm:h-[520px] md:w-[620px] md:h-[620px] opacity-45 drop-shadow-[0_0_25px_rgba(216,196,172,0.35)]"
+            className="w-[340px] h-[340px] sm:w-[520px] sm:h-[520px] md:w-[620px] md:h-[620px] opacity-45"
           >
             <img
               src="/assets/AnimationPattern1.png"
@@ -109,7 +102,7 @@ export const HeroBanner = () => {
           <motion.div
             animate={{ rotate: -360 }}
             transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
-            className="absolute w-[210px] h-[210px] sm:w-[320px] sm:h-[320px] md:w-[380px] md:h-[380px] opacity-55 drop-shadow-[0_0_20px_rgba(216,196,172,0.4)]"
+            className="absolute w-[210px] h-[210px] sm:w-[320px] sm:h-[320px] md:w-[380px] md:h-[380px] opacity-55"
           >
             <img
               src="/assets/AnimationPattern2.png"
@@ -118,71 +111,6 @@ export const HeroBanner = () => {
             />
           </motion.div>
         </div>
-
-        {/* C. FLOATING & SHIMMERING GOLDEN STARDUST CLOUDS (AnimationPattern3) */}
-        {/* Stardust Cloud 1: Drifting Center-Left */}
-        <motion.div
-          animate={{
-            y: [-16, 16, -16],
-            x: [-12, 12, -12],
-            scale: [0.96, 1.06, 0.96],
-            opacity: [0.45, 0.75, 0.45]
-          }}
-          transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-1/4 left-[-8%] sm:left-[6%] w-[300px] sm:w-[460px] max-w-none"
-        >
-          <img
-            src="/assets/AnimationPattern3.png"
-            alt="Gold Stardust Left"
-            className="w-full h-auto object-contain filter drop-shadow-[0_0_18px_rgba(255,225,160,0.45)]"
-          />
-        </motion.div>
-
-        {/* Stardust Cloud 2: Drifting Center-Right */}
-        <motion.div
-          animate={{
-            y: [16, -16, 16],
-            x: [10, -10, 10],
-            scale: [1.05, 0.95, 1.05],
-            opacity: [0.4, 0.7, 0.4]
-          }}
-          transition={{ duration: 8.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-          className="absolute top-1/3 right-[-10%] sm:right-[5%] w-[320px] sm:w-[490px] max-w-none"
-        >
-          <img
-            src="/assets/AnimationPattern3.png"
-            alt="Gold Stardust Right"
-            className="w-full h-auto object-contain filter drop-shadow-[0_0_20px_rgba(255,225,160,0.45)]"
-          />
-        </motion.div>
-
-        {/* Stardust Cloud 3: Ambient Center Shimmer */}
-        <motion.div
-          animate={{
-            scale: [0.92, 1.05, 0.92],
-            opacity: [0.35, 0.65, 0.35]
-          }}
-          transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[540px] max-w-none"
-        >
-          <img
-            src="/assets/AnimationPattern3.png"
-            alt="Gold Stardust Center"
-            className="w-full h-auto object-contain filter drop-shadow-[0_0_22px_rgba(255,225,160,0.5)]"
-          />
-        </motion.div>
-      </div>
-
-      {/* 3. THEMED CHAMPAGNE & SAND GLOSSY LACQUER SHEEN LAYER (Harmonized with Creme/Sand/Burgundy) */}
-      <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden select-none" aria-hidden="true">
-        {/* Warm Sand & Creme Diagonal Satin Sheen (Zero harsh white) */}
-        <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(216,196,172,0.09)_0%,rgba(238,228,218,0.04)_20%,transparent_38%,rgba(200,164,159,0.05)_55%,transparent_75%)]" />
-
-        {/* Top-Down Subtle Amber-Sand Lustre */}
-        <div className="absolute top-0 inset-x-0 h-64 bg-[linear-gradient(180deg,rgba(216,196,172,0.07)_0%,rgba(238,228,218,0.02)_35%,transparent_100%)]" />
-
-        {/* Soft Radial Champagne-Sand Glass Gleam at Upper Center */}
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(238,228,218,0.09)_0%,rgba(216,196,172,0.04)_40%,transparent_70%)]" />
       </div>
 
       {/* 4. ROYAL TYPOGRAPHY OVERLAY */}

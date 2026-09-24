@@ -17,8 +17,8 @@
       "home": "Home",
       "invitation": "Invitation",
       "vows": "Sacred Vows",
-      "story": "Our Story",
-      "events": "Events",
+      "family": "Family & Well-Wishers",
+      "venues": "Tahuko & Venues",
       "venue": "Venue",
       "countdown": "Countdown",
       "gallery": "Gallery",
@@ -42,6 +42,12 @@
       "daughterOf": "Daughter of",
       "sonOf": "Son of",
       "reception": "RECEPTION TO FOLLOW"
+    },
+
+    "deities": {
+      "left": "|| SHREE MOMAI MAA ||",
+      "center": "|| SHREE GANESHAY NAMAH ||",
+      "right": "|| SHREE KHODIYAR MAA ||"
     },
 
     "couple": {
@@ -77,6 +83,18 @@
       "tapInstruction": "Touch the golden seal to reveal the royal card",
       "skipIntro": "Skip Intro",
       "openedHint": "Scroll down to explore celebrations"
+    },
+
+    "archedCard": {
+      "shloka": "॥ ॐ श्री गणेशाय नमः ॥",
+      "eyebrow": "A ROYAL INVITATION",
+      "title": "Amit & Aditi",
+      "subtitle": "Together with their families",
+      "description": "Joyfully invite you to celebrate the joyous union of love, laughter, and happily ever after as they begin their sacred journey.",
+      "date": "Sunday, May 25, 2025",
+      "time": "06:16 PM Onwards",
+      "venue": "The Grand Taj, Jaipur",
+      "footer": "CELEBRATION OF LOVE & TRADITION"
     },
 
     "countdown": {
@@ -139,104 +157,191 @@
       ]
     },
 
-    "story": {
-      "sectionTitle": "Our Story",
-      "sectionSubtitle": "A journey scripted in the stars and sealed with forever",
-      "milestones": [
-        {
-          "year": "2021",
-          "title": "The Serendipitous Meeting",
-          "tag": "First Glimpse",
-          "description": "An unexpected introduction on a quiet evening in Mumbai where a casual greeting turned into an unforgettable conversation."
-        },
-        {
-          "year": "2022",
-          "title": "Endless Conversations",
-          "tag": "Falling in Love",
-          "description": "Shared coffees, favorite books, and long talks under the monsoon rain that made hours feel like fleeting minutes."
-        },
-        {
-          "year": "2024",
-          "title": "The Golden Proposal",
-          "tag": "She Said Yes",
-          "description": "Under the starlit sky of Udaipur with a golden sunset reflecting over the lake, Nitesh asked the question of a lifetime."
-        },
-        {
-          "year": "2025",
-          "title": "The Sacred Vows",
-          "tag": "Forever Begins",
-          "description": "Surrounded by our beloved families, taking seven sacred pheras to embark on an eternity of love, honor, and togetherness."
-        }
-      ]
+    "familyTribute": {
+      "sectionBadge": "— ✦ SACRED BONDS OF AFFECTION ✦ —",
+      "sectionTitle": "Family & Well-Wishers",
+      "sectionSubtitle": "Cherishing the sacred blessings of our revered elders and the warmth of beloved kin",
+      "categories": {
+        "all": "All Family",
+        "snehadhin": "Snehadhin",
+        "darshanabhilashi": "Darshanabhilashi",
+        "mosaal": "Mosaal Paksh",
+        "bhanej": "Bhanej Paksh"
+      },
+      "snehadhin": {
+        "title": "Snehadhin (સ્નેહાધીન)",
+        "subtitle": "Revered Elders & Respected Family Couples",
+        "badge": "Elder Blessings",
+        "pairs": [
+          {
+            "male": "Late Becharbhai Popatbhai Ponkiya",
+            "female": "Late Kamlaben Becharbhai Ponkiya",
+            "isLateMale": true,
+            "isLateFemale": true
+          },
+          {
+            "male": "Late Dhirubhai Popatbhai Ponkiya",
+            "female": "Late Savitaben Dhirubhai Ponkiya",
+            "isLateMale": true,
+            "isLateFemale": true
+          },
+          {
+            "male": "Shri Govindbhai Popatbhai Ponkiya",
+            "female": "Smt. Vijayaben Govindbhai Ponkiya"
+          },
+          {
+            "male": "Shri Gopalbhai Popatbhai Ponkiya",
+            "female": "Smt. Manjulaben Gopalbhai Ponkiya"
+          },
+          {
+            "male": "Late Ramjibhai Becharbhai Ponkiya",
+            "female": "Smt. Anusuyaben Ramjibhai Ponkiya",
+            "isLateMale": true
+          },
+          {
+            "male": "Shri Jamanbhai Dhirubhai Ponkiya",
+            "female": "Smt. Sarlaben Jamanbhai Ponkiya"
+          },
+          {
+            "male": "Late Pravinbhai Dhirubhai Ponkiya",
+            "female": "Smt. Bhavanaben Pravinbhai Ponkiya",
+            "isLateMale": true
+          },
+          {
+            "male": "Shri Pareshbhai Govindbhai Ponkiya",
+            "female": "Smt. Harshaben Pareshbhai Ponkiya"
+          },
+          {
+            "male": "Shri Chiragbhai Gopalbhai Ponkiya",
+            "female": "Smt. Manishaben Chiragbhai Ponkiya"
+          },
+          {
+            "male": "Shri Pratikbhai Jamanbhai Ponkiya",
+            "female": "Smt. Mitalben Pratikbhai Ponkiya"
+          },
+          {
+            "male": "Shri Darshanbhai Ramjibhai Ponkiya",
+            "female": "Smt. Chandniben Darshanbhai Ponkiya"
+          }
+        ]
+      },
+      "darshanabhilashi": {
+        "title": "Darshanabhilashi (દર્શનાભિલાષી)",
+        "subtitle": "Eagerly Awaiting Your Gracious Presence & Blessings",
+        "badge": "Well-Wishers",
+        "members": [
+          "Zalakbhai Pareshbhai Ponkiya",
+          "Kevalbhai Pravinbhai Ponkiya",
+          "Yugbhai Chiragbhai Ponkiya",
+          "Dhyeybhai Chiragbhai Ponkiya"
+        ]
+      },
+      "mosaal": {
+        "title": "Mosaal Paksh (મોસાળ પક્ષ)",
+        "subtitle": "Maternal Family Relations",
+        "badge": "Maternal Side",
+        "members": [
+          {
+            "name": "Shri Mohanbhai Karshanbhai Radadiya",
+            "village": "Mandlikpur"
+          },
+          {
+            "name": "Shri Nandlalbhai Karshanbhai Radadiya",
+            "village": "Mandlikpur"
+          }
+        ]
+      },
+      "bhanej": {
+        "title": "Bhanej Paksh (ભાણેજ પક્ષ)",
+        "subtitle": "Beloved Nephews & Extended Family",
+        "badge": "Extended Family",
+        "members": [
+          {
+            "name": "Shri Yashkumar Rajubhai Usdadiya",
+            "village": "Zhalansar"
+          },
+          {
+            "name": "Shri Priyankkumar Shashikantbhai Jetani",
+            "village": "Surat"
+          },
+          {
+            "name": "Shri Kunjkumar Rajubhai Usdadiya",
+            "village": "Zhalansar"
+          },
+          {
+            "name": "Shri Dharmkumar Shashikantbhai Jetani",
+            "village": "Surat"
+          }
+        ]
+      }
+    },
+
+    "weddingNotes": {
+      "sectionBadge": "— ✦ JOYOUS INVOCATION & SACRED VENUES ✦ —",
+      "sectionTitle": "Tahuko & Wedding Venues",
+      "sectionSubtitle": "Playful rhymes from our young ones, a loving appeal from our sisters, and sacred celebration venues",
+      "tahuko": {
+        "badge": "Sweet Rhyme",
+        "title": "Tahuko (ટહુકો)",
+        "subtitle": "Playful Call from the Younger Brothers & Little Ones",
+        "poemLines": [
+          "પંડીતે કાઢ્યા મુહુર્ત, આપ કાઢજો ટાઇમ, આવજો",
+          "મારા ભાઈના લગ્નમાં, બની ઠનીને ફાઇન..."
+        ],
+        "poemEnglish": [
+          "The priest has set the auspicious time, you please take out some time,",
+          "Do come to my brother's wedding, all dressed up and looking fine..."
+        ],
+        "members": [
+          "Zalak", "Keval", "Yug", "Dhyey", "Dhyan", "Kunj", "Dharm", "Chhit"
+        ]
+      },
+      "namraNivedan": {
+        "badge": "Heartfelt Appeal",
+        "title": "Namra Nivedan (નમ્ર નિવેદન)",
+        "subtitle": "Warm Welcome & Loving Invitation from the Sisters",
+        "poemLines": [
+          "પ્રેમ થી લખી આ પત્રિકા સ્નેહથી સ્વીકારજો",
+          "મંગલ પ્રસંગ છે અમ ગૃહે પ્રેમથી પધારજો..."
+        ],
+        "poemEnglish": [
+          "Penned with deep affection, please accept this invitation with grace,",
+          "An auspicious dawn graces our home, come bless us in this sacred space..."
+        ],
+        "members": [
+          "Aarti", "Saarathi", "Krishna", "Nandani", "Avanti", "Kalindi", "Khushi"
+        ]
+      },
+      "bhojanSthal": {
+        "badge": "Auspicious Feast",
+        "title": "Bhojan Sthal (ભોજન સ્થળ)",
+        "subtitle": "Grand Wedding Feast & Banquet Hall",
+        "venueName": "Shri Ram Mandir ni Vadi",
+        "address": "Plot Vistar, Majevadi",
+        "mapLink": "https://www.google.com/maps/search/?api=1&query=Shri+Ram+Mandir+ni+Vadi+Majevadi"
+      },
+      "shubhLagnaSthal": {
+        "badge": "Sacred Mandap",
+        "title": "Shubh Lagna Sthal (શુભ લગ્ન સ્થળ)",
+        "subtitle": "Sacred Wedding Ceremony & Pheras Venue",
+        "host": "Shri Sureshbhai Chhaganbhai Rakholiya",
+        "addressLine1": "Kharawad Plot,",
+        "addressLine2": "Behind Shyam Agro, Araniyala",
+        "taluka": "Ta. Mendarda",
+        "mapLink": "https://www.google.com/maps/search/?api=1&query=Shyam+Agro+Araniyala+Mendarda"
+      }
     },
 
     "events": {
       "sectionTitle": "Wedding Festivities",
       "sectionSubtitle": "We request the honor of your presence across our auspicious ceremonies",
       "list": [
-        {
-          "id": "haldi",
-          "name": "Haldi Ceremony",
-          "subname": "Mangal Snan & Turmeric Blessings",
-          "day": "Saturday",
-          "date": "24 May 2025",
-          "time": "10:00 AM",
-          "venue": "Sunlit Courtyard, The Grand Taj",
-          "attire": "Auspicious Shades of Yellow & Marigold",
-          "description": "An auspicious morning filled with joyous laughter, sacred turmeric paste, fragrant marigold flowers, and lively folk songs.",
-          "icon": "sparkles"
-        },
-        {
-          "id": "mehendi",
-          "name": "Mehendi Ceremony",
-          "subname": "Intricate Henna & Folk Melodies",
-          "day": "Saturday",
-          "date": "24 May 2025",
-          "time": "03:30 PM",
-          "venue": "Mughal Fountain Lawns, The Grand Taj",
-          "attire": "Festive Greens, Florals & Ethnic Pastels",
-          "description": "Adorning hands with delicate henna artwork, soothing flute melodies, sweet Rajasthani delicacies, and afternoon celebrations.",
-          "icon": "palette"
-        },
-        {
-          "id": "sangeet",
-          "name": "Sangeet Night",
-          "subname": "A Royal Evening of Dance & Music",
-          "day": "Saturday",
-          "date": "24 May 2025",
-          "time": "07:30 PM",
-          "venue": "The Royal Amber Ballroom, The Grand Taj",
-          "attire": "Regal Royal Blue, Antique Gold & Festive Glam",
-          "description": "Spectacular performances by both families, unforgettable musical duets, and dancing the night away under crystal chandeliers.",
-          "icon": "music"
-        },
-        {
-          "id": "wedding",
-          "name": "The Wedding / Muhurat",
-          "subname": "Hast Melap & Seven Sacred Pheras",
-          "day": "Sunday",
-          "date": "25 May 2025",
-          "time": "06:16 PM",
-          "venue": "The Heritage Mandapam, The Grand Taj",
-          "attire": "Traditional Indian Royal Attire",
-          "description": "The sacred union solemnized with ancient Vedic chants, vermilion blessings, and timeless rituals around the sacred fire.",
-          "icon": "flame"
-        },
-        {
-          "id": "reception",
-          "name": "Royal Reception",
-          "subname": "Dinner, Cocktails & Welcoming the Newlyweds",
-          "day": "Sunday",
-          "date": "25 May 2025",
-          "time": "08:30 PM",
-          "venue": "The Grand Taj Palace Terraces",
-          "attire": "Formal Evening / Black Tie or Royal Ethnic",
-          "description": "A magnificent banquet celebrating the newly wedded couple with live acoustic Indian classical fusion, toasts, and royal dinner.",
-          "icon": "glass-water"
-        }
-      ],
-      "addToCalendar": "Add to Calendar",
-      "dressCode": "Dress Code"
+        { "id": "haldi", "name": "Haldi Ceremony" },
+        { "id": "mehendi", "name": "Mehendi Ceremony" },
+        { "id": "sangeet", "name": "Sangeet Night" },
+        { "id": "wedding", "name": "The Wedding / Muhurat" },
+        { "id": "reception", "name": "Royal Reception" }
+      ]
     },
 
     "venue": {
@@ -349,8 +454,8 @@
       "home": "હોમ",
       "invitation": "આમંત્રણ પત્રિકા",
       "vows": "સપ્તપદી",
-      "story": "અમારી કહાની",
-      "events": "વિધિઓ",
+      "family": "સ્નેહાધીન & પરિવાર",
+      "venues": "ટહુકો અને સ્થળ",
       "venue": "શુભ સ્થળ",
       "countdown": "મંગલ ઘડી",
       "gallery": "ગેલેરી",
@@ -374,6 +479,12 @@
       "daughterOf": "સુપુત્રી",
       "sonOf": "સુપુત્ર",
       "reception": "સ્વાગત સમારંભ ત્યારબાદ યોજાશે"
+    },
+
+    "deities": {
+      "left": "|| શ્રી મોમાઈ માતાજી ||",
+      "center": "|| શ્રી ગણેશાય નમઃ ||",
+      "right": "|| શ્રી ખોડિયાર માતાજી ||"
     },
 
     "couple": {
@@ -409,6 +520,18 @@
       "tapInstruction": "શાહી કંકોતરી ખોલવા માટે સોનેરી સીલ પર સ્પર્શ કરો",
       "skipIntro": "સીધા પ્રવેશ કરો",
       "openedHint": "વિધિઓ અને વિશેષ વિગતો જોવા નીચે સ્ક્રોલ કરો"
+    },
+
+    "archedCard": {
+      "shloka": "॥ ૐ શ્રી ગણેશાય નમઃ ॥",
+      "eyebrow": "શાહી મંગલ આમંત્રણ",
+      "title": "અમિત અને અદિતિ",
+      "subtitle": "સમસ્ત પરિવારજનો સાથે",
+      "description": "સ્નેહ, સંસ્કાર અને સમર્પણની પવિત્ર ગાંઠે બંધાઈને દિવ્ય જીવનયાત્રાના શુભારંભ પ્રસંગે આપનું હાર્દિક સ્વાગત કરે છે.",
+      "date": "રવિવાર, ૨૫ મે, ૨૦૨૫",
+      "time": "સાંજે ૦૬:૧૬ વાગ્યાથી",
+      "venue": "ધ ગ્રાન્ડ તાજ, જયપુર",
+      "footer": "સ્નેહ અને મંગલ આશીર્વાદ"
     },
 
     "countdown": {
@@ -471,104 +594,183 @@
       ]
     },
 
-    "story": {
-      "sectionTitle": "અમારી પ્રેમ કહાની",
-      "sectionSubtitle": "નસીબના ચોપડે લખાયેલી અને આશીર્વાદથી મહેકતી સફર",
-      "milestones": [
-        {
-          "year": "૨૦૨૧",
-          "title": "પ્રથમ મુલાકાત",
-          "tag": "સ્નેહની શરૂઆત",
-          "description": "મુંબઈની એક શાંત સાંજે અણધારી મુલાકાત, જ્યાં એક સાદી વાતચીત અવિસ્મરણીય ક્ષણોમાં ફેરવાઈ ગઈ."
-        },
-        {
-          "year": "૨૦૨૨",
-          "title": "મનની વાતો અને મૈત્રી",
-          "tag": "હૃદયનું જોડાણ",
-          "description": "વરસાદના વાતાવરણમાં લાંબી વાતો, પુસ્તકો અને ચાના સંગાથે કલાકો ક્ષણિક પળો જેવા લાગવા માંડ્યા."
-        },
-        {
-          "year": "૨૦૨૪",
-          "title": "જીવનભરનો સાથ",
-          "tag": "સગાઈનો સંકલ્પ",
-          "description": "ઉદયપુરના સરોવર કિનારે તારાઓની સાક્ષીએ નિતેશે હંમેશ માટે જીવનસાથી બનવાનો પ્રસ્તાવ મૂક્યો."
-        },
-        {
-          "year": "૨૦૨૫",
-          "title": "પવિત્ર સાત ફેરા",
-          "tag": "સદાકાળનો સંગાથ",
-          "description": "પરિવારજનોના આશીર્વાદ સાથે અગ્નિની સાક્ષીએ સાત પવિત્ર ફેરા લઈને અવિરત સ્નેહની સફરનો પ્રારંભ."
-        }
-      ]
+    "familyTribute": {
+      "sectionBadge": "— ✦ પારિવારિક સ્નેહ ✦ —",
+      "sectionTitle": "પરિવાર અને સ્નેહાધીન",
+      "sectionSubtitle": "કુટુંબના વડીલોના પાવન આશીર્વાદ અને સ્વજનોનો સ્નેહાળ સંગાથ",
+      "categories": {
+        "all": "બધા સ્વજનો",
+        "snehadhin": "સ્નેહાધીન",
+        "darshanabhilashi": "દર્શનાભિલાષી",
+        "mosaal": "મોસાળ પક્ષ",
+        "bhanej": "ભાણેજ પક્ષ"
+      },
+      "snehadhin": {
+        "title": "સ્નેહાધીન",
+        "subtitle": "કુટુંબના આદરણીય વડીલો અને દંપતીઓ",
+        "badge": "વડીલોના આશીર્વાદ",
+        "pairs": [
+          {
+            "male": "સ્વ. બેચરભાઈ પોપટભાઈ પોંકિયા",
+            "female": "સ્વ. કમળાબેન બેચરભાઈ પોંકિયા",
+            "isLateMale": true,
+            "isLateFemale": true
+          },
+          {
+            "male": "સ્વ. ધીરૂભાઈ પોપટભાઈ પોંકિયા",
+            "female": "સ્વ. સવિતાબેન ધીરૂભાઈ પોંકિયા",
+            "isLateMale": true,
+            "isLateFemale": true
+          },
+          {
+            "male": "શ્રી ગોવિંદભાઈ પોપટભાઈ પોંકિયા",
+            "female": "અ.સૌ. વિજયાબેન ગોવિંદભાઈ પોંકિયા"
+          },
+          {
+            "male": "શ્રી ગોપાલભાઈ પોપટભાઈ પોંકિયા",
+            "female": "અ.સૌ. મંજુલાબેન ગોપાલભાઈ પોંકિયા"
+          },
+          {
+            "male": "સ્વ. રામજીભાઈ બેચરભાઈ પોંકિયા",
+            "female": "ગં.સ્વ. અનસુયાબેન રામજીભાઈ પોંકિયા",
+            "isLateMale": true
+          },
+          {
+            "male": "શ્રી જમનભાઈ ધીરૂભાઈ પોંકિયા",
+            "female": "અ.સૌ. સરલાબેન જમનભાઈ પોંકિયા"
+          },
+          {
+            "male": "સ્વ. પ્રવિણભાઈ ધીરૂભાઈ પોંકિયા",
+            "female": "ગં.સ્વ. ભાવનાબેન પ્રવિણભાઈ પોંકિયા",
+            "isLateMale": true
+          },
+          {
+            "male": "શ્રી પરેશભાઈ ગોવિંદભાઈ પોંકિયા",
+            "female": "અ.સૌ. હર્ષાબેન પરેશભાઈ પોંકિયા"
+          },
+          {
+            "male": "શ્રી ચિરાગભાઈ ગોપાલભાઈ પોંકિયા",
+            "female": "અ.સૌ. મનીષાબેન ચિરાગભાઈ પોંકિયા"
+          },
+          {
+            "male": "શ્રી પ્રતિકભાઈ જમનભાઈ પોંકિયા",
+            "female": "અ.સૌ. મિતલબેન પ્રતિકભાઈ પોંકિયા"
+          },
+          {
+            "male": "શ્રી દર્શનભાઈ રામજીભાઈ પોંકિયા",
+            "female": "અ.સૌ. ચાંદનીબેન દર્શનભાઈ પોંકિયા"
+          }
+        ]
+      },
+      "darshanabhilashi": {
+        "title": "દર્શનાભિલાષી",
+        "subtitle": "આપના આગમનની પ્રતીક્ષામાં ઉત્સુક સ્નેહીજનો",
+        "badge": "શુભેચ્છકો",
+        "members": [
+          "ઝલકભાઈ પરેશભાઈ પોંકિયા",
+          "કેવલભાઈ પ્રવીણભાઈ પોંકિયા",
+          "યુગભાઈ ચિરાગભાઈ પોંકિયા",
+          "ધ્યેયભાઈ ચિરાગભાઈ પોંકિયા"
+        ]
+      },
+      "mosaal": {
+        "title": "મોસાળ પક્ષ",
+        "subtitle": "માતૃપક્ષના આદરણીય સ્વજનો",
+        "badge": "મોસાળ",
+        "members": [
+          {
+            "name": "શ્રી મોહનભાઈ કરશનભાઈ રાદડિયા",
+            "village": "મંડલીકપૂર"
+          },
+          {
+            "name": "શ્રી નંદલાલભાઈ કરશનભાઈ રાદડિયા",
+            "village": "મંડલીકપૂર"
+          }
+        ]
+      },
+      "bhanej": {
+        "title": "ભાણેજ પક્ષ",
+        "subtitle": "લાડકવાયા ભાણેજ અને પરિવારજનો",
+        "badge": "ભાણેજ પરિવાર",
+        "members": [
+          {
+            "name": "શ્રી યશકુમાર રાજુભાઈ ઉસદડીયા",
+            "village": "ઝાલણસર"
+          },
+          {
+            "name": "શ્રી પ્રિયંકકુમાર શશીકાંતભાઈ જેતાણી",
+            "village": "સુરત"
+          },
+          {
+            "name": "શ્રી કુંજકુમાર રાજુભાઈ ઉસદડીયા",
+            "village": "ઝાલણસર"
+          },
+          {
+            "name": "શ્રી ધર્મકુમાર શશીકાંતભાઈ જેતાણી",
+            "village": "સુરત"
+          }
+        ]
+      }
+    },
+
+    "weddingNotes": {
+      "sectionBadge": "— ✦ મંગલ ટહુકો અને પાવન સ્થળ ✦ —",
+      "sectionTitle": "ટહુકો, નમ્ર નિવેદન અને સ્થળ",
+      "sectionSubtitle": "સ્નેહીજનોનો મધુર ટહુકો, લાડકી બહેનોનું નમ્ર નિવેદન અને લગ્નોત્સવના પવિત્ર સ્થળો",
+      "tahuko": {
+        "badge": "મધુર ટહુકો",
+        "title": "ટહુકો",
+        "subtitle": "નાના ભૂલકાઓ અને સ્નેહી ભાઈઓનો વહાલભર્યો સાદ",
+        "poemLines": [
+          "પંડીતે કાઢ્યા મુહુર્ત, આપ કાઢજો ટાઇમ, આવજો",
+          "મારા ભાઈના લગ્નમાં, બની ઠનીને ફાઇન..."
+        ],
+        "members": [
+          "ઝલક", "કેવલ", "યુગ", "ધ્યેય", "ધ્યાન", "કુંજ", "ધર્મ", "છીત"
+        ]
+      },
+      "namraNivedan": {
+        "badge": "સ્નેહભરી વિનંતી",
+        "title": "નમ્ર નિવેદન",
+        "subtitle": "લાડકી બહેનો અને દીકરીઓનું હૃદયપૂર્વકનું નિમંત્રણ",
+        "poemLines": [
+          "પ્રેમ થી લખી આ પત્રિકા સ્નેહથી સ્વીકારજો",
+          "મંગલ પ્રસંગ છે અમ ગૃહે પ્રેમથી પધારજો..."
+        ],
+        "members": [
+          "આરતી", "સારથી", "ક્રિષ્ના", "નંદની", "અવંતી", "કાલિન્દી", "ખુશી"
+        ]
+      },
+      "bhojanSthal": {
+        "badge": "મંગલ ભોજન",
+        "title": "ભોજન સ્થળ",
+        "subtitle": "શાહી ભોજન સમારંભ",
+        "venueName": "શ્રી રામ મંદિરની વાડી",
+        "address": "પ્લોટ વિસ્તાર, મજેવડી",
+        "mapLink": "https://www.google.com/maps/search/?api=1&query=Shri+Ram+Mandir+ni+Vadi+Majevadi"
+      },
+      "shubhLagnaSthal": {
+        "badge": "મંગલ ફેરા",
+        "title": "શુભ લગ્ન સ્થળ",
+        "subtitle": "પવિત્ર હસ્તમેળાપ અને સપ્તપદી સ્થળ",
+        "host": "શ્રી સુરેશભાઈ છગનભાઈ રાખોલીયા",
+        "addressLine1": "ખરાવાડ પ્લોટ,",
+        "addressLine2": "શ્યામ એગ્રો પાછળ, અરણિયાળા",
+        "taluka": "તા. મેંદરડા",
+        "mapLink": "https://www.google.com/maps/search/?api=1&query=Shyam+Agro+Araniyala+Mendarda"
+      }
     },
 
     "events": {
       "sectionTitle": "મંગલ વિધિઓ અને ઉત્સવ",
       "sectionSubtitle": "અમારા જીવનના આ શુભ પ્રસંગોમાં આપ સકુટુંબ પધારી શોભા વધારશો",
       "list": [
-        {
-          "id": "haldi",
-          "name": "પીઠી રસમ (હળદર વિધિ)",
-          "subname": "મંગલ સ્નાન અને હળદરના આશીર્વાદ",
-          "day": "શનિવાર",
-          "date": "૨૪ મે ૨૦૨૫",
-          "time": "સવારે ૧૦:૦૦ વાગ્યે",
-          "venue": "સનલિટ ચોક, ધ ગ્રાન્ડ તાજ",
-          "attire": "પીળા રંગના માંગલિક પરંપરાગત વસ્ત્રો",
-          "description": "માંગલિક ગીતો, ગલગોટાના પુષ્પો અને સુગંધિત હળદરના આશીર્વાદ સાથે આનંદમય સવાર.",
-          "icon": "sparkles"
-        },
-        {
-          "id": "mehendi",
-          "name": "મહેંદી ઉત્સવ",
-          "subname": "રંગબેરંગી કલા અને લોક સંગીત",
-          "day": "શનિવાર",
-          "date": "૨૪ મે ૨૦૨૫",
-          "time": "બપોરે ૦૩:૩૦ વાગ્યે",
-          "venue": "મુઘલ ફાઉન્ટેન લોન, ધ ગ્રાન્ડ તાજ",
-          "attire": "લીલા અને ઉત્સવીય પેસ્ટલ પરિધાન",
-          "description": "હાથમાં શોભતી બારીક મહેંદી, વાંસળીના મધુર સૂર અને રાજસ્થાની સ્વાદિષ્ટ વાનગીઓનો સંગમ.",
-          "icon": "palette"
-        },
-        {
-          "id": "sangeet",
-          "name": "સંગીત સંધ્યા",
-          "subname": "શાહી નૃત્ય અને સંગીતમય રાત",
-          "day": "શનિવાર",
-          "date": "૨૪ મે ૨૦૨૫",
-          "time": "સાંજે ૦૭:૩૦ વાગ્યે",
-          "venue": "ધ રોયલ આમેર બોલરૂમ, ધ ગ્રાન્ડ તાજ",
-          "attire": "રોયલ બ્લુ, સોનેરી અને આકર્ષક પોશાક",
-          "description": "પરિવારજનોના મનમોહક ડાન્સ પર્ફોર્મન્સ, ઢોલ-નગારા અને ઝુમ્મરની રોશની વચ્ચે સંગીતમય ઉજવણી.",
-          "icon": "music"
-        },
-        {
-          "id": "wedding",
-          "name": "શુભ લગ્ન / મુહૂર્ત",
-          "subname": "હસ્તમેળાપ અને સાત મંગલ ફેરા",
-          "day": "રવિવાર",
-          "date": "૨૫ મે ૨૦૨૫",
-          "time": "સાંજે ૦૬:૧૬ વાગ્યે",
-          "venue": "ધ હેરિટેજ મંડપમ, ધ ગ્રાન્ડ તાજ",
-          "attire": "પરંપરાગત રાજવી પરિધાન",
-          "description": "વેદોક્ત મંત્રોચ્ચાર, સિંદૂરદાન, કંઠહાર અને પવિત્ર અગ્નિદેવની સાક્ષીએ દિવ્ય લગ્ન વિધિ.",
-          "icon": "flame"
-        },
-        {
-          "id": "reception",
-          "name": "સ્વાગત સમારંભ (રિસેપ્શન)",
-          "subname": "નવદંપતીનું સ્વાગત અને શાહી ભોજન",
-          "day": "રવિવાર",
-          "date": "૨૫ મે ૨૦૨૫",
-          "time": "સાંજે ૦૮:૩૦ વાગ્યે",
-          "venue": "ધ ગ્રાન્ડ તાજ પેલેસ ટેરેસ",
-          "attire": "ઔપચારિક શાહી સાંજનો પોશાક",
-          "description": "નવદંપતીને અંતરના આશીર્વાદ, શાહી પ્રીતિભોજન અને શાસ્ત્રીય સંગીતની સુરાવલીઓ વચ્ચે ભવ્ય રાત્રિ.",
-          "icon": "glass-water"
-        }
-      ],
-      "addToCalendar": "કેલેન્ડરમાં નોંધો",
-      "dressCode": "પોશાક / ડ્રેસ કોડ"
+        { "id": "haldi", "name": "પીઠી રસમ (હળદર વિધિ)" },
+        { "id": "mehendi", "name": "મહેંદી ઉત્સવ" },
+        { "id": "sangeet", "name": "સંગીત સંધ્યા" },
+        { "id": "wedding", "name": "શુભ લગ્ન / મુહૂર્ત" },
+        { "id": "reception", "name": "સ્વાગત સમારંભ (રિસેપ્શન)" }
+      ]
     },
 
     "venue": {

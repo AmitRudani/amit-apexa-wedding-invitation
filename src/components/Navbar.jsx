@@ -1,157 +1,177 @@
-import React, { useState, useEffect } from 'react'
-import { Menu, X, MailOpen, Globe } from 'lucide-react'
+import React, { useState, useRef, useEffect } from 'react'
+import { Globe, Sparkles, Orbit, Check } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { AudioPlayer } from './AudioPlayer'
+import { GALAXY_THEMES } from '../data/galaxyThemes'
 
-export const Navbar = ({ onReplayEnvelope, audioTrigger }) => {
-  const { content, language, setLanguage, isGujarati } = useLanguage()
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const navItems = [
-    { label: content.navigation.home, href: '#home' },
-    { label: content.navigation.invitation || 'Invitation', href: '#invitation' },
-    { label: content.navigation.vows || 'Sacred Vows', href: '#vows' },
-    { label: content.navigation.story, href: '#story' },
-    { label: content.navigation.events, href: '#events' },
-    { label: content.navigation.venue, href: '#venue' },
-    { label: content.navigation.gallery, href: '#gallery' },
-    { label: content.navigation.rsvp, href: '#rsvp' }
-  ]
+/**
+ * Minimalist Floating Corner Controls:
+ * - Left Corner: Sacred Ganpati PNG
+ * - Right Corner:
+ *   1. Background Switcher: Toggle between [✨ Bokeh Stars] and [🌌 Spiral Galaxy]
+ *   2. Bokeh Palette Menu (when Bokeh is active): Pick from 5 authentic color themes
+ *   3. Language Switcher (EN | ગુજરાતી)
+ *   4. Music Toggle (AudioPlayer)
+ */
+export const Navbar = ({
+  onReplayEnvelope,
+  audioTrigger,
+  activeBackground = 'bokeh',
+  onToggleBackground,
+  bokehTheme = 'theme-gold',
+  onSelectBokehTheme
+}) => {
+  const { content, language, setLanguage } = useLanguage()
+  const [showPaletteMenu, setShowPaletteMenu] = useState(false)
+  const paletteMenuRef = useRef(null)
 
   const toggleLanguage = () => {
     setLanguage(language === 'en' ? 'gu' : 'en')
   }
 
-  const handleNavClick = (e, href) => {
+  const handleLogoClick = (e) => {
     e.preventDefault()
-    setMobileMenuOpen(false)
-    const target = document.querySelector(href)
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' })
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  // Close palette menu if clicked outside
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (paletteMenuRef.current && !paletteMenuRef.current.contains(e.target)) {
+        setShowPaletteMenu(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-        isScrolled
-          ? 'bg-[#1A0306]/95 backdrop-blur-md py-3 shadow-[0_4px_30px_rgba(0,0,0,0.85)] border-b border-[#D8C4AC]/30'
-          : 'bg-gradient-to-b from-[#1A0306]/90 via-[#1A0306]/50 to-transparent py-5'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
-        {/* Monogram Brand Mark */}
+    <>
+      {/* 1. LEFT CORNER: SACRED GANPATI (No border, original ratio, slightly increased size) */}
+      <div className="fixed top-3 left-3 sm:top-5 sm:left-5 z-50 pointer-events-auto">
         <a
           href="#home"
-          onClick={(e) => handleNavClick(e, '#home')}
-          className="flex items-center gap-2.5 group cursor-pointer"
+          onClick={handleLogoClick}
+          aria-label="Shree Ganesh - Scroll to top"
+          title="Shree Ganesh - Scroll to top"
+          className="block group cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
         >
-          <div className="w-8 h-8 rounded-full border border-[#D8C4AC] flex items-center justify-center bg-[#4D0E13] text-[#EEE4DA] font-serif-luxury text-sm font-semibold shadow-sm group-hover:border-[#C8A49F] transition-colors">
-            K&N
-          </div>
-          <span className="font-royal text-base sm:text-lg tracking-wider text-[#EEE4DA] group-hover:text-[#C8A49F] transition-colors">
-            {content.couple.bride} & {content.couple.groom}
-          </span>
+          <img
+            src="/assets/Ganpati.png"
+            alt="Lord Ganesha"
+            className="w-[42px] sm:w-[50px] md:w-[56px] h-auto aspect-[239/285] object-contain filter drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] select-none"
+          />
         </a>
-
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center space-x-6 lg:space-x-8">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={(e) => handleNavClick(e, item.href)}
-              className="text-xs lg:text-sm uppercase tracking-[0.2em] text-[#D8C4AC] hover:text-[#EEE4DA] font-sans-refined transition-colors duration-200 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[1px] after:bg-[#C8A49F] hover:after:w-full after:transition-all after:duration-300"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Controls: Audio + Language Toggle + Replay Envelope + Mobile Menu */}
-        <div className="flex items-center gap-2.5 sm:gap-3.5">
-          {/* Audio Player Toggle */}
-          <AudioPlayer autoPlayTrigger={audioTrigger} />
-
-          {/* Re-Open Invitation Envelope Button */}
-          <button
-            onClick={onReplayEnvelope}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D8C4AC]/40 bg-[#360A0E]/80 text-[#D8C4AC] hover:text-[#EEE4DA] hover:border-[#D8C4AC] text-xs font-sans-refined uppercase tracking-widest transition-all duration-300 shadow-sm"
-            title="Replay Envelope Opening"
-          >
-            <MailOpen className="w-3.5 h-3.5 text-[#C8A49F]" />
-            <span className="hidden lg:inline">{content.navigation.replay}</span>
-          </button>
-
-          {/* Language Switcher Button (EN | ગુજરાતી) */}
-          <button
-            onClick={toggleLanguage}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 border-[#D8C4AC] bg-[#360A0E] text-[#EEE4DA] hover:bg-[#4D0E13] hover:border-[#C8A49F] text-xs font-semibold tracking-wider transition-all duration-300 shadow-md cursor-pointer"
-            aria-label="Switch Language"
-          >
-            <Globe className="w-3.5 h-3.5 text-[#C8A49F]" />
-            <span className={language === 'en' ? 'text-[#C8A49F] font-bold' : 'text-[#D8C4AC]/70'}>
-              EN
-            </span>
-            <span className="text-[#D8C4AC]/50">|</span>
-            <span
-              className={`font-gujarati ${
-                language === 'gu' ? 'text-[#C8A49F] font-bold' : 'text-[#D8C4AC]/70'
-              }`}
-            >
-              ગુજરાતી
-            </span>
-          </button>
-
-          {/* Mobile Hamburger Toggle */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-[#EEE4DA] hover:text-[#C8A49F] hover:bg-[#360A0E] transition-colors"
-            aria-label="Toggle Navigation Menu"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-[#1A0306]/98 backdrop-blur-xl border-b border-[#D8C4AC]/40 px-6 py-5 shadow-2xl transition-all">
-          <nav className="flex flex-col space-y-4">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className="text-sm uppercase tracking-widest text-[#EEE4DA] hover:text-[#C8A49F] font-sans-refined py-1.5 border-b border-[#D8C4AC]/20"
-              >
-                {item.label}
-              </a>
-            ))}
+      {/* 2. RIGHT CORNER: FLOATING CONTROLS DOCK */}
+      <div className="fixed top-3 right-3 sm:top-5 sm:right-5 z-50 flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+        {/* Button 1: Cosmic Background Switcher */}
+        <div className="relative flex items-center gap-1" ref={paletteMenuRef}>
+          <button
+            onClick={onToggleBackground}
+            className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full border border-[#D8C4AC]/50 bg-[#1A0306]/85 hover:bg-[#360A0E] hover:border-[#C8A49F] backdrop-blur-md text-[#EEE4DA] text-xs font-semibold tracking-wider transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.85)] cursor-pointer"
+            aria-label="Switch Cosmic Background"
+            title={
+              activeBackground === 'bokeh'
+                ? 'Current: Bokeh Stars (Click to switch to Spiral Galaxy)'
+                : 'Current: Spiral Galaxy (Click to switch to Bokeh Stars)'
+            }
+          >
+            {activeBackground === 'bokeh' ? (
+              <>
+                <Sparkles className="w-3.5 h-3.5 text-[#F4E2BB]" />
+                <span className="text-[10px] sm:text-[11px] font-sans-refined uppercase tracking-wider text-[#D8C4AC]">
+                  Bokeh
+                </span>
+              </>
+            ) : (
+              <>
+                <Orbit className="w-3.5 h-3.5 text-[#C8A49F]" />
+                <span className="text-[10px] sm:text-[11px] font-sans-refined uppercase tracking-wider text-[#D8C4AC]">
+                  Galaxy
+                </span>
+              </>
+            )}
+          </button>
 
-            {/* Mobile Replay Envelope Button */}
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false)
-                onReplayEnvelope()
-              }}
-              className="flex items-center gap-2 pt-2 text-sm text-[#C8A49F] uppercase tracking-widest font-sans-refined"
-            >
-              <MailOpen className="w-4 h-4" />
-              {content.navigation.replay}
-            </button>
-          </nav>
+          {/* Optional Palette Selector for Bokeh Mode */}
+          {activeBackground === 'bokeh' && (
+            <div className="relative">
+              <button
+                onClick={() => setShowPaletteMenu((prev) => !prev)}
+                className={`w-7 h-7 rounded-full flex items-center justify-center border transition-all duration-300 cursor-pointer backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.8)] ${
+                  showPaletteMenu
+                    ? 'border-[#EEE4DA] bg-[#360A0E] scale-105'
+                    : 'border-[#D8C4AC]/50 bg-[#1A0306]/85 hover:border-[#C8A49F]'
+                }`}
+                aria-label="Select Bokeh Colors"
+                title="Select Bokeh Color Palette"
+              >
+                <span
+                  className="w-3.5 h-3.5 rounded-full shadow-sm"
+                  style={{ backgroundColor: GALAXY_THEMES[bokehTheme]?.accentColor || '#ffb300' }}
+                />
+              </button>
+
+              {/* Dropdown Floating Palette Bar */}
+              {showPaletteMenu && (
+                <div className="absolute right-0 top-full mt-2 p-2 rounded-2xl bg-[#140204]/95 border border-[#D8C4AC]/60 shadow-[0_12px_35px_rgba(0,0,0,0.95)] backdrop-blur-lg flex items-center gap-2 z-50 animate-in fade-in zoom-in-95 duration-200">
+                  <span className="text-[9px] font-sans-refined uppercase tracking-widest text-[#D8C4AC]/70 px-1 hidden sm:inline">
+                    Palettes:
+                  </span>
+                  {Object.values(GALAXY_THEMES).map((theme) => {
+                    const isSelected = bokehTheme === theme.id
+                    return (
+                      <button
+                        key={theme.id}
+                        onClick={() => {
+                          onSelectBokehTheme(theme.id)
+                          setShowPaletteMenu(false)
+                        }}
+                        title={theme.name}
+                        className={`relative w-5 h-5 rounded-full bg-gradient-to-tr ${theme.previewGradient} transition-transform duration-200 cursor-pointer shadow-md ${
+                          isSelected
+                            ? 'ring-2 ring-white ring-offset-2 ring-offset-[#140204] scale-110'
+                            : 'hover:scale-110 opacity-80 hover:opacity-100'
+                        }`}
+                      >
+                        {isSelected && (
+                          <Check className="w-3 h-3 text-white absolute inset-0 m-auto drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]" />
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+          )}
         </div>
-      )}
-    </header>
+
+        {/* Button 2: Language Switcher (EN | ગુજરાતી) */}
+        <button
+          onClick={toggleLanguage}
+          className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full border border-[#D8C4AC]/50 bg-[#1A0306]/85 hover:bg-[#360A0E] hover:border-[#C8A49F] backdrop-blur-md text-[#EEE4DA] text-xs font-semibold tracking-wider transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.85)] cursor-pointer"
+          aria-label="Switch Language"
+          title="Switch Language (English / ગુજરાતી)"
+        >
+          <Globe className="w-3.5 h-3.5 text-[#C8A49F]" />
+          <span className={language === 'en' ? 'text-[#C8A49F] font-bold' : 'text-[#D8C4AC]/70'}>
+            EN
+          </span>
+          <span className="text-[#D8C4AC]/40">|</span>
+          <span
+            className={`font-gujarati ${
+              language === 'gu' ? 'text-[#C8A49F] font-bold' : 'text-[#D8C4AC]/70'
+            }`}
+          >
+            ગુજરાતી
+          </span>
+        </button>
+
+        {/* Button 3: Music On/Off Toggle */}
+        <AudioPlayer autoPlayTrigger={audioTrigger} />
+      </div>
+    </>
   )
 }

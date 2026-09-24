@@ -43,7 +43,7 @@ export const GallerySection = () => {
   }
 
   return (
-    <section id="gallery" className="py-20 px-4 sm:px-6 relative bg-[#140204]/70">
+    <section id="gallery" className="py-20 px-4 sm:px-6 relative bg-transparent">
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-12">
