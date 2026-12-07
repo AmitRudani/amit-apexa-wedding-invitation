@@ -96,20 +96,20 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
         particleCount: 45,
         spread: 80,
         origin: { y: 0.5 },
-        colors: ['#D8C4AC', '#EEE4DA', '#C8A49F', '#4D0E13'],
+        colors: ['#E0C58F', '#F5F0E9', '#3C5070', '#0B1839'],
         ticks: 450,
         gravity: 0.35,
         scalar: 0.95,
         shapes: ['circle']
       })
 
-      // Second wave of burgundy petals as doors open wide
+      // Second wave of sapphire & gold petals as doors open wide
       setTimeout(() => {
         confetti({
           particleCount: 40,
           spread: 120,
           origin: { y: 0.45 },
-          colors: ['#4D0E13', '#C8A49F', '#D8C4AC'],
+          colors: ['#E0C58F', '#3C5070', '#0B1839', '#D9CBC2'],
           ticks: 480,
           gravity: 0.32,
           scalar: 1.25,
@@ -123,7 +123,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
           particleCount: 30,
           spread: 140,
           origin: { y: 0.4 },
-          colors: ['#D8C4AC', '#EEE4DA', '#C8A49F'],
+          colors: ['#E0C58F', '#F5F0E9', '#D9CBC2'],
           ticks: 500,
           gravity: 0.3,
           scalar: 0.9,
@@ -166,12 +166,12 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
         >
           {/* Ambient Backdrop Behind Doors (Fades smoothly to reveal website directly as doors swing open) */}
           <motion.div
-            className="absolute inset-0 pointer-events-none bg-[#140204]"
+            className="absolute inset-0 pointer-events-none bg-[#0c1833]"
             animate={animating ? { opacity: 0 } : { opacity: 1 }}
             transition={{ duration: 2.2, ease: 'easeInOut' }}
           />
           <motion.div
-            className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(200,164,159,0.16)_0%,rgba(20,2,4,0.98)_75%)]"
+            className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(60,80,112,0.3)_0%,rgba(11,24,57,0.98)_75%)]"
             animate={animating ? { opacity: 0 } : { opacity: 1 }}
             transition={{ duration: 2.2, ease: 'easeInOut' }}
           />
@@ -186,14 +186,14 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
           >
             {/* Ambient Drop Shadow behind folio on PC */}
             <motion.div
-              className="absolute inset-0 sm:rounded-2xl shadow-[0_25px_90px_rgba(0,0,0,0.95),0_0_60px_rgba(77,14,19,0.4)] pointer-events-none"
+              className="absolute inset-0 sm:rounded-2xl shadow-[0_25px_90px_rgba(0,0,0,0.95),0_0_60px_rgba(11,24,57,0.6)] pointer-events-none"
               animate={animating ? { opacity: 0 } : { opacity: 1 }}
               transition={{ duration: 1.5 }}
             />
 
             {/* 1. LEFT DOOR PANEL */}
             <motion.div
-              className="absolute top-0 left-0 w-[calc(50%-3px)] sm:w-[calc(50%-4px)] h-full z-20 origin-left preserve-3d overflow-hidden bg-[#240408] shadow-[6px_0_25px_rgba(0,0,0,0.85)] border-r border-[#6B4E1B]/60 sm:rounded-l-2xl"
+              className="absolute top-0 left-0 w-1/2 h-full z-20 origin-left preserve-3d overflow-hidden bg-[#0c1833] shadow-[4px_0_15px_rgba(0,0,0,0.7)] border-r border-[#E0C58F]/20 sm:rounded-l-2xl"
               animate={
                 animating
                   ? {
@@ -205,19 +205,19 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   : { rotateY: 0 }
               }
             >
-              {/* Luxury Red Marble & Ribbon Door Pattern (Left Half) */}
-              <div className="absolute inset-0 overflow-hidden bg-[#240408]">
+              {/* Luxury Blue Door Pattern (Left Half) */}
+              <div className="absolute inset-0 overflow-hidden bg-[#0c1833]">
                 <img
-                  src="/assets/door_red.jpg"
-                  alt="Royal Red Marble Door Left"
-                  className="absolute top-0 left-0 w-[calc(200%+6px)] sm:w-[calc(200%+8px)] h-full max-w-none object-fill filter contrast-[1.04] brightness-[1.02]"
+                  src="/assets/TempDoor.png"
+                  alt="Royal Sapphire Palace Door Left"
+                  className="absolute top-0 left-0 w-[200%] h-full max-w-none object-fill filter contrast-[1.03] brightness-[1.01]"
                 />
 
                 {/* Ambient 3D Depth Shading */}
-                <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-black/30 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/20 pointer-events-none" />
 
                 {/* GLOSSY LACQUER / SATIN FINISH OVERLAY */}
-                <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(255,255,255,0.08)_0%,transparent_30%,rgba(255,255,255,0.05)_50%,transparent_80%)] pointer-events-none" />
+                <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(255,255,255,0.06)_0%,transparent_30%,rgba(255,255,255,0.04)_50%,transparent_80%)] pointer-events-none" />
 
                 {/* Dynamic Lighting Shift that darkens the panel face as it rotates past 90 degrees */}
                 <motion.div
@@ -228,14 +228,13 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                 />
               </div>
 
-              {/* Glossy Slit Edge Rim & Specular Highlight (Right edge of left door) */}
-              <div className="absolute top-0 right-0 bottom-0 w-[3px] bg-gradient-to-b from-[#D8C4AC] via-[#EEE4DA] to-[#C8A49F] shadow-[1px_0_4px_rgba(0,0,0,0.6)] z-10" />
-              <div className="absolute top-0 right-0 bottom-0 w-3 bg-gradient-to-l from-white/20 to-transparent pointer-events-none z-10" />
+              {/* Delicate Slit Edge Hairline Rim (Right edge of left door) */}
+              <div className="absolute top-0 right-0 bottom-0 w-[1px] bg-gradient-to-b from-[#E0C58F]/70 via-[#F5F0E9] to-[#D9CBC2]/70 shadow-[1px_0_2px_rgba(0,0,0,0.4)] z-10" />
             </motion.div>
 
             {/* 2. RIGHT DOOR PANEL */}
             <motion.div
-              className="absolute top-0 right-0 w-[calc(50%-3px)] sm:w-[calc(50%-4px)] h-full z-20 origin-right preserve-3d overflow-hidden bg-[#240408] shadow-[-6px_0_25px_rgba(0,0,0,0.85)] border-l border-[#6B4E1B]/60 sm:rounded-r-2xl"
+              className="absolute top-0 right-0 w-1/2 h-full z-20 origin-right preserve-3d overflow-hidden bg-[#0c1833] shadow-[-4px_0_15px_rgba(0,0,0,0.7)] border-l border-[#E0C58F]/20 sm:rounded-r-2xl"
               animate={
                 animating
                   ? {
@@ -247,19 +246,19 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   : { rotateY: 0 }
               }
             >
-              {/* Luxury Red Marble & Ribbon Door Pattern (Right Half) */}
-              <div className="absolute inset-0 overflow-hidden bg-[#240408]">
+              {/* Luxury Blue Door Pattern (Right Half) */}
+              <div className="absolute inset-0 overflow-hidden bg-[#0c1833]">
                 <img
-                  src="/assets/door_red.jpg"
-                  alt="Royal Red Marble Door Right"
-                  className="absolute top-0 right-0 w-[calc(200%+6px)] sm:w-[calc(200%+8px)] h-full max-w-none object-fill filter contrast-[1.04] brightness-[1.02]"
+                  src="/assets/TempDoor.png"
+                  alt="Royal Sapphire Palace Door Right"
+                  className="absolute top-0 right-0 w-[200%] h-full max-w-none object-fill filter contrast-[1.03] brightness-[1.01]"
                 />
 
                 {/* Ambient 3D Depth Shading */}
-                <div className="absolute inset-0 bg-gradient-to-l from-black/35 via-transparent to-black/30 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-l from-black/30 via-transparent to-black/20 pointer-events-none" />
 
                 {/* GLOSSY LACQUER / SATIN FINISH OVERLAY */}
-                <div className="absolute inset-0 bg-[linear-gradient(235deg,rgba(255,255,255,0.08)_0%,transparent_30%,rgba(255,255,255,0.05)_50%,transparent_80%)] pointer-events-none" />
+                <div className="absolute inset-0 bg-[linear-gradient(235deg,rgba(255,255,255,0.06)_0%,transparent_30%,rgba(255,255,255,0.04)_50%,transparent_80%)] pointer-events-none" />
 
                 {/* Dynamic Lighting Shift that darkens the panel face as it rotates past 90 degrees */}
                 <motion.div
@@ -270,37 +269,34 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                 />
               </div>
 
-              {/* Glossy Slit Edge Rim & Specular Highlight (Left edge of right door) */}
-              <div className="absolute top-0 left-0 bottom-0 w-[3px] bg-gradient-to-b from-[#D8C4AC] via-[#EEE4DA] to-[#C8A49F] shadow-[-1px_0_4px_rgba(0,0,0,0.6)] z-10" />
-              <div className="absolute top-0 left-0 bottom-0 w-3 bg-gradient-to-r from-white/20 to-transparent pointer-events-none z-10" />
+              {/* Delicate Slit Edge Hairline Rim (Left edge of right door) */}
+              <div className="absolute top-0 left-0 bottom-0 w-[1px] bg-gradient-to-b from-[#E0C58F]/70 via-[#F5F0E9] to-[#D9CBC2]/70 shadow-[-1px_0_2px_rgba(0,0,0,0.4)] z-10" />
             </motion.div>
 
-            {/* 3. SLIGHT GAP REVEAL & LUMINOUS BACKLIGHT SEAM (Rigidly Centered) */}
+            {/* 3. FLUSH SEAM BACKLIGHT ACCENT */}
             <div className="absolute inset-0 flex justify-center z-15 pointer-events-none">
               <motion.div
-                className="h-full w-3 sm:w-4 flex items-center justify-center overflow-hidden"
+                className="h-full w-[1px] flex items-center justify-center overflow-hidden"
                 initial={{ opacity: 1 }}
                 animate={animating ? { opacity: 0, transition: { duration: 1.0, ease: 'easeOut' } } : { opacity: 1 }}
               >
-                {/* Deep dark architectural shadow backing inside the door gap */}
-                <div className="w-full h-full bg-[#1A0306] shadow-[inset_0_0_8px_rgba(0,0,0,0.95)]" />
-                {/* Golden Ambient Light Ray shining through the vertical door gap */}
-                <div className="absolute inset-y-0 w-1 sm:w-1.5 bg-gradient-to-b from-transparent via-[#EEE4DA] to-transparent shadow-[0_0_12px_rgba(238,228,218,0.95),0_0_24px_rgba(200,164,159,0.6)] opacity-90 animate-pulse" />
+                {/* Subtle golden ambient light ray between doors */}
+                <div className="w-[1px] h-full bg-gradient-to-b from-transparent via-[#F5F0E9] to-transparent shadow-[0_0_8px_rgba(245,240,233,0.8),0_0_16px_rgba(224,197,143,0.5)] opacity-80" />
               </motion.div>
             </div>
 
-            {/* 4. CENTRAL ROYAL MEDALLION SEAL BUTTON (100% Guaranteed Mathematical Dead Center) */}
+
+            {/* 4. CENTRAL BROOCH INTERACTIVE PULSING AURA (Aligned directly with the door's built-in brooch) */}
             <div className="absolute inset-0 flex items-center justify-center z-30 pointer-events-none">
               <motion.div
                 animate={
                   animating
                     ? {
-                        scale: 1.15,
+                        scale: 1.25,
                         opacity: 0,
-                        y: -70,
-                        transition: { duration: 1.8, ease: 'easeOut' }
+                        transition: { duration: 1.5, ease: 'easeOut' }
                       }
-                    : { scale: [1, 1.025, 1] }
+                    : { scale: [1, 1.04, 1] }
                 }
                 transition={
                   !animating
@@ -309,13 +305,12 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                 }
                 className="relative flex items-center justify-center"
               >
-                <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 flex items-center justify-center">
-                  <RoyalMedallionButton size="100%" initials="AA" interactive />
-                </div>
-
-                {/* Luminous Pulsing Halo Glow around Medallion */}
+                {/* Luminous Pulsing Halo Glow around Brooch */}
                 {!animating && (
-                  <div className="absolute -inset-1 rounded-full border-2 border-[#C8A49F]/50 animate-ping opacity-60 pointer-events-none" />
+                  <>
+                    <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full border-2 border-[#E0C58F]/60 animate-ping opacity-60 pointer-events-none" />
+                    <div className="absolute w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full border border-[#F5F0E9]/50 shadow-[0_0_25px_rgba(224,197,143,0.55)] pointer-events-none" />
+                  </>
                 )}
               </motion.div>
             </div>
@@ -329,13 +324,13 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   transition={{ delay: 0.4, duration: 0.8 }}
                   className="text-center px-4"
                 >
-                  <div className="inline-flex items-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#2A0609]/95 border-2 border-[#D8C4AC] shadow-[0_6px_30px_rgba(0,0,0,0.9)] backdrop-blur-md">
-                    <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#C8A49F] animate-pulse" />
-                    <span className="text-[#EEE4DA] text-xs sm:text-sm font-sans-refined uppercase tracking-[0.22em] font-semibold">
+                  <div className="inline-flex items-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#0B1839]/95 border-2 border-[#E0C58F] shadow-[0_6px_30px_rgba(0,0,0,0.9)] backdrop-blur-md">
+                    <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#E0C58F] animate-pulse" />
+                    <span className="text-[#F5F0E9] text-xs sm:text-sm font-sans-refined uppercase tracking-[0.22em] font-semibold">
                       {content.opening.tapToOpen}
                     </span>
                   </div>
-                  <p className="text-xs text-[#D8C4AC] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] font-serif-luxury mt-2 italic">
+                  <p className="text-xs text-[#E0C58F] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] font-serif-luxury mt-2 italic">
                     {content.opening.tapInstruction}
                   </p>
                 </motion.div>
@@ -343,6 +338,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
             )}
           </div>
         </motion.div>
+
       )}
     </AnimatePresence>
   )

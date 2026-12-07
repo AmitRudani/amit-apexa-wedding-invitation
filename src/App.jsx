@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { LanguageProvider } from './context/LanguageContext'
+import { ThemeProvider, useTheme } from './context/ThemeContext'
 import { EnvelopeOpening } from './components/EnvelopeOpening'
 import { Navbar } from './components/Navbar'
 import { HeroBanner } from './components/HeroBanner'
@@ -7,25 +8,21 @@ import { HeroInvitation } from './components/HeroInvitation'
 import { ArchedCardSection } from './components/ArchedCardSection'
 import { CountdownTimer } from './components/CountdownTimer'
 import { CardStackingSection } from './components/CardStackingSection'
+import { RoyalHexagonsSection } from './components/RoyalHexagonsSection'
 import { FamilyTribute } from './components/FamilyTribute'
 import { WeddingNotes } from './components/WeddingNotes'
 import { VenueSection } from './components/VenueSection'
 import { GallerySection } from './components/GallerySection'
-import { RsvpSection } from './components/RsvpSection'
 import { BlessingsGift } from './components/BlessingsGift'
 import { Footer } from './components/Footer'
 import { CelestialGalaxyBackground } from './components/CelestialGalaxyBackground'
 import { BokehCelestialBackground } from './components/BokehCelestialBackground'
 
 export function AppContent() {
-  // Check if visitor previously opened the invitation (use Navbar to replay envelope)
-  const [isOpened, setIsOpened] = useState(() => {
-    try {
-      return localStorage.getItem('weddingInvitationOpened') === 'true'
-    } catch {
-      return false
-    }
-  })
+  const { isColorways } = useTheme()
+
+  // Always start with the 3D palace doors closed so every visitor experiences the grand entrance animation
+  const [isOpened, setIsOpened] = useState(false)
   const [audioTrigger, setAudioTrigger] = useState(false)
 
   // Dynamic Background: 'bokeh' (new Bokeh Celestial Odyssey) or 'galaxy' (original Spiral Galaxy)
@@ -40,11 +37,22 @@ export function AppContent() {
   // Authentic Color Palette for Bokeh background (default 'theme-gold' Surya Imperial Gold)
   const [bokehTheme, setBokehTheme] = useState(() => {
     try {
+      const savedTheme = localStorage.getItem('wedding_site_theme')
+      if (savedTheme === 'colorways') return 'theme-colorways'
       return localStorage.getItem('wedding_bg_palette') || 'theme-gold'
     } catch {
       return 'theme-gold'
     }
   })
+
+  // Harmonize bokeh theme when switching between Default and Colorways
+  useEffect(() => {
+    if (isColorways) {
+      setBokehTheme('theme-colorways')
+    } else {
+      setBokehTheme('theme-gold')
+    }
+  }, [isColorways])
 
   const handleToggleBackground = () => {
     const next = activeBackground === 'bokeh' ? 'galaxy' : 'bokeh'
@@ -81,23 +89,22 @@ export function AppContent() {
     }
   }, [isOpened])
 
+  // Ensure leftover door flag is cleared so animation always plays cleanly
+  useEffect(() => {
+    try {
+      localStorage.removeItem('weddingInvitationOpened')
+    } catch {
+      // ignore
+    }
+  }, [])
+
   const handleOpenInvitation = () => {
     setIsOpened(true)
     setAudioTrigger(true)
-    try {
-      localStorage.setItem('weddingInvitationOpened', 'true')
-    } catch (e) {
-      console.warn('Could not save to localStorage', e)
-    }
   }
 
   const handleSkipIntro = () => {
     setIsOpened(true)
-    try {
-      localStorage.setItem('weddingInvitationOpened', 'true')
-    } catch (e) {
-      console.warn('Could not save to localStorage', e)
-    }
   }
 
   const handleReplayEnvelope = () => {
@@ -107,7 +114,11 @@ export function AppContent() {
 
   return (
     <div
-      className={`relative min-h-screen bg-[#140204] text-[#EEE4DA] selection:bg-[#C8A49F]/30 selection:text-[#EEE4DA] ${
+      className={`relative min-h-screen theme-root-container transition-colors duration-300 ${
+        isColorways
+          ? 'bg-[#0B1839] text-[#F5F0E9] selection:bg-[#E0C58F]/30 selection:text-[#FFFFFF]'
+          : 'bg-[#140204] text-[#EEE4DA] selection:bg-[#C8A49F]/30 selection:text-[#EEE4DA]'
+      } ${
         !isOpened ? 'overflow-hidden h-[100svh] max-h-[100svh]' : ''
       }`}
     >
@@ -149,8 +160,12 @@ export function AppContent() {
         {/* Live Countdown Timer */}
         <CountdownTimer />
 
-        {/* Luxury 7-Card Stacking Experience (Wedding Celebrations) */}
-        <CardStackingSection />
+        {/* Wedding Celebrations Experience: Royal 3D Hexagons (Blue Theme) / Luxury 7-Card Stack (Default Theme) */}
+        {isColorways ? (
+          <RoyalHexagonsSection />
+        ) : (
+          <CardStackingSection />
+        )}
 
         {/* Family & Well-Wishers Tribute Section (સ્નેહાધીન & પરિવાર) */}
         <FamilyTribute />
@@ -164,9 +179,6 @@ export function AppContent() {
         {/* Editorial Photo Gallery with Lightbox */}
         <GallerySection />
 
-        {/* Antique Stationery RSVP Form */}
-        <RsvpSection />
-
         {/* Traditional Blessings & Gift Note */}
         <BlessingsGift />
       </main>
@@ -179,8 +191,10 @@ export function AppContent() {
 
 export default function App() {
   return (
-    <LanguageProvider>
-      <AppContent />
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <AppContent />
+      </LanguageProvider>
+    </ThemeProvider>
   )
 }

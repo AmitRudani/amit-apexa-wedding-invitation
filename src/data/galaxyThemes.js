@@ -57,5 +57,17 @@ export const GALAXY_THEMES = {
     bokehRim: '#590d22',
     sparkCore: '#ffffff',
     sparkMid: '#ffb4a2'
+  },
+  'theme-colorways': {
+    id: 'theme-colorways',
+    name: 'Colorways Sapphire & Navy',
+    accentColor: '#E0C58F',
+    previewGradient: 'from-[#0B1839] via-[#3C5070] to-[#E0C58F]',
+    bokehCore: '#F5F0E9',
+    bokehMid: '#3C5070',
+    bokehRim: '#0B1839',
+    sparkCore: '#FFFFFF',
+    sparkMid: '#E0C58F'
   }
 }
+

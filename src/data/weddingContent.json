@@ -93,7 +93,7 @@
       "description": "Joyfully invite you to celebrate the joyous union of love, laughter, and happily ever after as they begin their sacred journey.",
       "date": "Sunday, May 25, 2025",
       "time": "06:16 PM Onwards",
-      "venue": "The Grand Taj, Jaipur",
+      "venue": "Shri Ram Mandir ni Vadi, Majevadi",
       "footer": "CELEBRATION OF LOVE & TRADITION"
     },
 
@@ -277,58 +277,40 @@
     },
 
     "weddingNotes": {
-      "sectionBadge": "— ✦ JOYOUS INVOCATION & SACRED VENUES ✦ —",
-      "sectionTitle": "Tahuko & Wedding Venues",
-      "sectionSubtitle": "Playful rhymes from our young ones, a loving appeal from our sisters, and sacred celebration venues",
+      "sectionBadge": "— ✦ SACRED INVOCATIONS & LOVING APPEAL ✦ —",
+      "sectionTitle": "Tahuko & Namra Nivedan",
+      "sectionSubtitle": "Sweet poetic verses from our younger brothers and a heartfelt appeal from our loving sisters",
       "tahuko": {
-        "badge": "Sweet Rhyme",
-        "title": "Tahuko (ટહુકો)",
-        "subtitle": "Playful Call from the Younger Brothers & Little Ones",
+        "badge": "Children's Call",
+        "title": "Tahuko (:: ટહુકો ::)",
+        "subtitle": "Joyous Invitation from the Younger Brothers & Little Ones",
         "poemLines": [
           "પંડીતે કાઢ્યા મુહુર્ત, આપ કાઢજો ટાઇમ, આવજો",
           "મારા ભાઈના લગ્નમાં, બની ઠનીને ફાઇન..."
         ],
         "poemEnglish": [
-          "The priest has set the auspicious time, you please take out some time,",
-          "Do come to my brother's wedding, all dressed up and looking fine..."
+          "“The priest has set the auspicious hour, please take out your time,",
+          "Come to my brother's wedding, all dressed up and looking fine...”"
         ],
         "members": [
           "Zalak", "Keval", "Yug", "Dhyey", "Dhyan", "Kunj", "Dharm", "Chhit"
         ]
       },
       "namraNivedan": {
-        "badge": "Heartfelt Appeal",
-        "title": "Namra Nivedan (નમ્ર નિવેદન)",
-        "subtitle": "Warm Welcome & Loving Invitation from the Sisters",
+        "badge": "Sisters' Welcome",
+        "title": "Namra Nivedan (:: નમ્ર નિવેદન ::)",
+        "subtitle": "Warm & Loving Invitation from the Sisters",
         "poemLines": [
-          "પ્રેમ થી લખી આ પત્રિકા સ્નેહથી સ્વીકારજો",
+          "પ્રેમ થી લખી આ પત્રિકા સ્નેહથી સ્વીકારજો,",
           "મંગલ પ્રસંગ છે અમ ગૃહે પ્રેમથી પધારજો..."
         ],
         "poemEnglish": [
-          "Penned with deep affection, please accept this invitation with grace,",
-          "An auspicious dawn graces our home, come bless us in this sacred space..."
+          "“Penned with deep affection, please accept this invitation with grace,",
+          "An auspicious dawn graces our home, come bless us in this sacred space...”"
         ],
         "members": [
           "Aarti", "Saarathi", "Krishna", "Nandani", "Avanti", "Kalindi", "Khushi"
         ]
-      },
-      "bhojanSthal": {
-        "badge": "Auspicious Feast",
-        "title": "Bhojan Sthal (ભોજન સ્થળ)",
-        "subtitle": "Grand Wedding Feast & Banquet Hall",
-        "venueName": "Shri Ram Mandir ni Vadi",
-        "address": "Plot Vistar, Majevadi",
-        "mapLink": "https://www.google.com/maps/search/?api=1&query=Shri+Ram+Mandir+ni+Vadi+Majevadi"
-      },
-      "shubhLagnaSthal": {
-        "badge": "Sacred Mandap",
-        "title": "Shubh Lagna Sthal (શુભ લગ્ન સ્થળ)",
-        "subtitle": "Sacred Wedding Ceremony & Pheras Venue",
-        "host": "Shri Sureshbhai Chhaganbhai Rakholiya",
-        "addressLine1": "Kharawad Plot,",
-        "addressLine2": "Behind Shyam Agro, Araniyala",
-        "taluka": "Ta. Mendarda",
-        "mapLink": "https://www.google.com/maps/search/?api=1&query=Shyam+Agro+Araniyala+Mendarda"
       }
     },
 
@@ -345,15 +327,41 @@
     },
 
     "venue": {
-      "sectionTitle": "The Venue",
-      "sectionSubtitle": "A majestic palace backdrop for an unforgettable royal celebration",
-      "name": "The Grand Taj",
-      "city": "Jaipur, Rajasthan",
-      "address": "Amer Palace Road, Royal Heritage Enclave, Jaipur, Rajasthan 302001",
-      "airportNote": "28 km from Jaipur International Airport (JAI) • 14 km from Jaipur Railway Station",
-      "conciergeTitle": "Hospitality & Stay",
-      "conciergeDesc": "Luxury suites and guest transport have been arranged for all wedding attendees. Valet parking is available at the palace porch.",
-      "getDirections": "Get Directions on Google Maps"
+      "sectionBadge": "— ✦ SACRED WEDDING DESTINATIONS ✦ —",
+      "sectionTitle": "Auspicious Wedding Venues",
+      "sectionSubtitle": "The sacred venues where our families unite for festive feasts and divine wedding vows",
+      "bhojanSthal": {
+        "badge": "Grand Feast",
+        "tag": ":: ભોજન સ્થળ ::",
+        "title": "Shri Ram Mandir ni Vadi",
+        "subtitle": "Grand Wedding Feast & Traditional Banquet Hall",
+        "address": "Plot Vistar, Majevadi",
+        "landmark": "Near Ram Mandir Enclave, Majevadi",
+        "mapLink": "https://www.google.com/maps/search/?api=1&query=Shri+Ram+Mandir+ni+Vadi+Majevadi",
+        "embedUrl": "https://maps.google.com/maps?q=Shri+Ram+Mandir+ni+Vadi+Majevadi&t=&z=14&ie=UTF8&iwloc=&output=embed",
+        "features": [
+          "Pure Vegetarian & Jain Hospitality",
+          "Dedicated Guest Parking Space",
+          "Traditional Welcome Drinks & Refreshments"
+        ]
+      },
+      "shubhLagnaSthal": {
+        "badge": "Sacred Mandap",
+        "tag": ":: શુભ લગ્ન સ્થળ ::",
+        "title": "Shri Sureshbhai Chhaganbhai Rakholiya",
+        "subtitle": "Auspicious Family Residence & Mandap Pavilion",
+        "addressLine1": "Kharawad Plot,",
+        "addressLine2": "Behind Shyam Agro, Araniyala",
+        "taluka": "Ta. Mendarda",
+        "fullAddress": "Kharawad Plot, Behind Shyam Agro, Araniyala (Ta. Mendarda)",
+        "mapLink": "https://www.google.com/maps/search/?api=1&query=Shyam+Agro+Araniyala+Mendarda",
+        "embedUrl": "https://maps.google.com/maps?q=Araniyala+Mendarda+Gujarat&t=&z=14&ie=UTF8&iwloc=&output=embed",
+        "features": [
+          "Sacred Seven Pheras & Saptapadi Ceremony",
+          "Traditional Gujarati Barat Welcome (Samaiyu)",
+          "Divine Hastmelap Rites & Elders' Blessings"
+        ]
+      }
     },
 
     "gallery": {
@@ -430,7 +438,7 @@
       "submitButton": "Send RSVP & Blessings",
       "submittingButton": "Submitting...",
       "successTitle": "Blessings Received with Immense Joy!",
-      "successDesc": "Thank you for confirming your presence. We eagerly look forward to celebrating with you in royal Jaipur.",
+      "successDesc": "Thank you for confirming your presence. We eagerly look forward to celebrating together with you and your family.",
       "sendAnother": "Submit Another Response"
     },
 
@@ -530,7 +538,7 @@
       "description": "સ્નેહ, સંસ્કાર અને સમર્પણની પવિત્ર ગાંઠે બંધાઈને દિવ્ય જીવનયાત્રાના શુભારંભ પ્રસંગે આપનું હાર્દિક સ્વાગત કરે છે.",
       "date": "રવિવાર, ૨૫ મે, ૨૦૨૫",
       "time": "સાંજે ૦૬:૧૬ વાગ્યાથી",
-      "venue": "ધ ગ્રાન્ડ તાજ, જયપુર",
+      "venue": "શ્રી રામ મંદિરની વાડી, મજેવડી",
       "footer": "સ્નેહ અને મંગલ આશીર્વાદ"
     },
 
@@ -714,12 +722,12 @@
     },
 
     "weddingNotes": {
-      "sectionBadge": "— ✦ મંગલ ટહુકો અને પાવન સ્થળ ✦ —",
-      "sectionTitle": "ટહુકો, નમ્ર નિવેદન અને સ્થળ",
-      "sectionSubtitle": "સ્નેહીજનોનો મધુર ટહુકો, લાડકી બહેનોનું નમ્ર નિવેદન અને લગ્નોત્સવના પવિત્ર સ્થળો",
+      "sectionBadge": "— ✦ મધુર ટહુકો અને સ્નેહ નિવેદન ✦ —",
+      "sectionTitle": "ટહુકો અને નમ્ર નિવેદન",
+      "sectionSubtitle": "નાના વ્હાલા ભાઈઓનો મધુર સાદ અને લાડકી બહેનોનું હૃદયપૂર્વકનું સ્નેહ નિમંત્રણ",
       "tahuko": {
-        "badge": "મધુર ટહુકો",
-        "title": "ટહુકો",
+        "badge": "ભૂલકાઓનો સાદ",
+        "title": ":: ટહુકો ::",
         "subtitle": "નાના ભૂલકાઓ અને સ્નેહી ભાઈઓનો વહાલભર્યો સાદ",
         "poemLines": [
           "પંડીતે કાઢ્યા મુહુર્ત, આપ કાઢજો ટાઇમ, આવજો",
@@ -730,34 +738,16 @@
         ]
       },
       "namraNivedan": {
-        "badge": "સ્નેહભરી વિનંતી",
-        "title": "નમ્ર નિવેદન",
+        "badge": "બહેનોનું સ્વાગત",
+        "title": ":: નમ્ર નિવેદન ::",
         "subtitle": "લાડકી બહેનો અને દીકરીઓનું હૃદયપૂર્વકનું નિમંત્રણ",
         "poemLines": [
-          "પ્રેમ થી લખી આ પત્રિકા સ્નેહથી સ્વીકારજો",
+          "પ્રેમ થી લખી આ પત્રિકા સ્નેહથી સ્વીકારજો,",
           "મંગલ પ્રસંગ છે અમ ગૃહે પ્રેમથી પધારજો..."
         ],
         "members": [
           "આરતી", "સારથી", "ક્રિષ્ના", "નંદની", "અવંતી", "કાલિન્દી", "ખુશી"
         ]
-      },
-      "bhojanSthal": {
-        "badge": "મંગલ ભોજન",
-        "title": "ભોજન સ્થળ",
-        "subtitle": "શાહી ભોજન સમારંભ",
-        "venueName": "શ્રી રામ મંદિરની વાડી",
-        "address": "પ્લોટ વિસ્તાર, મજેવડી",
-        "mapLink": "https://www.google.com/maps/search/?api=1&query=Shri+Ram+Mandir+ni+Vadi+Majevadi"
-      },
-      "shubhLagnaSthal": {
-        "badge": "મંગલ ફેરા",
-        "title": "શુભ લગ્ન સ્થળ",
-        "subtitle": "પવિત્ર હસ્તમેળાપ અને સપ્તપદી સ્થળ",
-        "host": "શ્રી સુરેશભાઈ છગનભાઈ રાખોલીયા",
-        "addressLine1": "ખરાવાડ પ્લોટ,",
-        "addressLine2": "શ્યામ એગ્રો પાછળ, અરણિયાળા",
-        "taluka": "તા. મેંદરડા",
-        "mapLink": "https://www.google.com/maps/search/?api=1&query=Shyam+Agro+Araniyala+Mendarda"
       }
     },
 
@@ -774,15 +764,41 @@
     },
 
     "venue": {
-      "sectionTitle": "શુભ સ્થળ",
-      "sectionSubtitle": "શાહી લગ્નોત્સવ માટે એક ભવ્ય અને ઐતિહાસિક મહેલ",
-      "name": "ધ ગ્રાન્ડ તાજ",
-      "city": "જયપુર, રાજસ્થાન",
-      "address": "આમેર પેલેસ રોડ, રોયલ હેરિટેજ એન્ક્લેવ, જયપુર, રાજસ્થાન ૩૦૨૦૦૧",
-      "airportNote": "જયપુર એરપોર્ટ (JAI) થી ૨૮ કિ.મી. • જયપુર રેલવે સ્ટેશનથી ૧૪ કિ.મી.",
-      "conciergeTitle": "રહેઠાણ અને આતિથ્ય",
-      "conciergeDesc": "સર્વે પધારેલા વ્હાલા મહેમાનો માટે લક્ઝરી સુટ્સ અને વાહનની સુવિધા ઉપલબ્ધ છે. પેલેસ પોર્ચ ખાતે વેલે પાર્કિંગની ઉત્તમ સગવડ છે.",
-      "getDirections": "ગૂગલ મેપ્સ પર રસ્તો જુઓ"
+      "sectionBadge": "— ✦ પાવન મંગલ સ્થળો ✦ —",
+      "sectionTitle": "ભોજન સ્થળ અને શુભ લગ્ન સ્થળ",
+      "sectionSubtitle": "મંગલ ભોજન સમારંભ અને પવિત્ર સપ્તપદીના પાવન સ્થળો",
+      "bhojanSthal": {
+        "badge": "શાહી ભોજન સમારંભ",
+        "tag": ":: ભોજન સ્થળ ::",
+        "title": "શ્રી રામ મંદિરની વાડી",
+        "subtitle": "શાહી ભોજન સમારંભ અને આતિથ્ય સત્કાર",
+        "address": "પ્લોટ વિસ્તાર, મજેવડી",
+        "landmark": "શ્રી રામ મંદિર પરિસર, મજેવડી",
+        "mapLink": "https://www.google.com/maps/search/?api=1&query=Shri+Ram+Mandir+ni+Vadi+Majevadi",
+        "embedUrl": "https://maps.google.com/maps?q=Shri+Ram+Mandir+ni+Vadi+Majevadi&t=&z=14&ie=UTF8&iwloc=&output=embed",
+        "features": [
+          "શુદ્ધ સાત્વિક, જૈન અને સ્વામિનારાયણ ભોજન",
+          "વિશાળ વાહન પાર્કિંગ વ્યવસ્થા",
+          "પરંપરાગત સ્વાગત શરબત & મુખવાસ"
+        ]
+      },
+      "shubhLagnaSthal": {
+        "badge": "પાવન મંડપ & ફેરા",
+        "tag": ":: શુભ લગ્ન સ્થળ ::",
+        "title": "શ્રી સુરેશભાઈ છગનભાઈ રાખોલીયા",
+        "subtitle": "શુભ નિવાસસ્થાન અને પવિત્ર લગ્ન મંડપ",
+        "addressLine1": "ખરાવાડ પ્લોટ,",
+        "addressLine2": "શ્યામ એગ્રો પાછળ, અરણિયાળા",
+        "taluka": "તા. મેંદરડા",
+        "fullAddress": "ખરાવાડ પ્લોટ, શ્યામ એગ્રો પાછળ, અરણિયાળા (તા. મેંદરડા)",
+        "mapLink": "https://www.google.com/maps/search/?api=1&query=Shyam+Agro+Araniyala+Mendarda",
+        "embedUrl": "https://maps.google.com/maps?q=Araniyala+Mendarda+Gujarat&t=&z=14&ie=UTF8&iwloc=&output=embed",
+        "features": [
+          "પવિત્ર હસ્તમેળાપ અને મંગલ સપ્તપદી ફેરા",
+          "ભવ્ય જાન આગમન અને પરંપરાગત સામૈયું",
+          "વડીલોના મંગલ આશીર્વાદ અને કન્યા વિદાય"
+        ]
+      }
     },
 
     "gallery": {
@@ -859,7 +875,7 @@
       "submitButton": "આર.એસ.વી.પી. મોકલો",
       "submittingButton": "મોકલાઈ રહ્યું છે...",
       "successTitle": "આપના આશીર્વાદ હૃદયપૂર્વક સ્વીકાર્યા!",
-      "successDesc": "આપની ઉપસ્થિતિની નોંધ લેવામાં આવી છે. જયપુરમાં આપનું શાહી સ્વાગત કરવા અમે ઉત્સુક છીએ.",
+      "successDesc": "આપની ઉપસ્થિતિની નોંધ લેવામાં આવી છે. અમારા મંગલ પ્રસંગમાં આપનું હૃદયપૂર્વક સ્વાગત કરવા અમે ઉત્સુક છીએ.",
       "sendAnother": "બીજો પ્રતિભાવ મોકલો"
     },
 

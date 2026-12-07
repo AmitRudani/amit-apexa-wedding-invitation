@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react'
 import { Globe, Sparkles, Orbit, Check } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { AudioPlayer } from './AudioPlayer'
+import { ThemeSwitcher } from './ThemeSwitcher'
 import { GALAXY_THEMES } from '../data/galaxyThemes'
 
 /**
@@ -66,6 +67,9 @@ export const Navbar = ({
 
       {/* 2. RIGHT CORNER: FLOATING CONTROLS DOCK */}
       <div className="fixed top-3 right-3 sm:top-5 sm:right-5 z-50 flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+        {/* Button 0: Luxury Theme Switcher (Default / Colorways) */}
+        <ThemeSwitcher />
+
         {/* Button 1: Cosmic Background Switcher */}
         <div className="relative flex items-center gap-1" ref={paletteMenuRef}>
           <button

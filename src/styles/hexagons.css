@@ -1,0 +1,358 @@
+/* ==========================================================================
+   Royal Navy & Gold Hexagons - Smooth 3D Orbit Engine
+   Scoped Styles for RoyalHexagonsSection
+   ========================================================================== */
+
+:root {
+  --bg-deep-navy: #050d1e;
+  --bg-navy-core: #091736;
+  --bg-navy-glow: #102a5c;
+  --gold-primary: #d4af37;
+  --gold-highlight: #fff2c4;
+  --hex-blue-core: #214380;
+  --hex-blue-deep: #142a54;
+}
+
+/* --------------------------------------------------------------------------
+   1. Fixed Deep Navy & Gold Stardust Cosmic Background
+   -------------------------------------------------------------------------- */
+.hex-cosmos-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg-deep-navy);
+  background-image:
+    radial-gradient(ellipse 65% 55% at 50% 50%, rgba(18, 45, 96, 0.75) 0%, rgba(9, 23, 54, 0.45) 55%, transparent 80%),
+    radial-gradient(ellipse 45% 40% at 75% 30%, rgba(22, 52, 108, 0.5) 0%, transparent 65%),
+    radial-gradient(ellipse 48% 45% at 30% 70%, rgba(16, 38, 80, 0.5) 0%, transparent 70%),
+    radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(3, 7, 16, 0.92) 100%);
+  background-attachment: scroll;
+  overflow: hidden;
+}
+
+/* Stardust Gold Shimmer */
+.hex-cosmos-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  background: transparent;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow:
+    1980px 1045px rgba(245, 215, 120, 0.81), 2233px 178px rgba(255, 240, 180, 0.42),
+    1670px 1485px rgba(255, 240, 180, 0.79), 1718px 451px rgba(245, 215, 120, 0.55),
+    3108px 1650px rgba(245, 215, 120, 0.63), 1776px 1596px rgba(245, 215, 120, 0.61),
+    1390px 1234px rgba(245, 215, 120, 0.65), 1771px 931px rgba(245, 215, 120, 0.75),
+    1481px 1182px rgba(245, 215, 120, 0.44), 3166px 592px rgba(255, 255, 255, 0.87),
+    1556px 569px rgba(245, 215, 120, 0.86), 1160px 1423px rgba(255, 240, 180, 0.78),
+    1207px 666px rgba(245, 215, 120, 0.65), 2253px 751px rgba(245, 215, 120, 0.58),
+    229px 469px rgba(212, 175, 55, 0.84), 2570px 1321px rgba(255, 240, 180, 0.79),
+    602px 1003px rgba(255, 240, 180, 0.48), 1581px 552px rgba(255, 240, 180, 0.64),
+    530px 1944px rgba(245, 215, 120, 0.67), 449px 313px rgba(255, 240, 180, 0.84);
+  animation: goldDustDrift 14s ease-in-out infinite alternate;
+  opacity: 0.85;
+}
+
+@keyframes goldDustDrift {
+  0% { transform: translate(0, 0) scale(0.98); opacity: 0.75; }
+  50% { transform: translate(-10px, 8px) scale(1.02); opacity: 0.95; }
+  100% { transform: translate(8px, -10px) scale(0.99); opacity: 0.82; }
+}
+
+/* --------------------------------------------------------------------------
+   2. Hexagon Stage Container & 3D Items
+   -------------------------------------------------------------------------- */
+.hex-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hexagon-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 320px;
+  height: 277px;
+  margin-left: -160px;
+  margin-top: -138.5px;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hexagon-item:hover {
+  filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.55)) !important;
+}
+
+.hexagon-item svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+}
+
+.hexagon-item:hover svg {
+  transform: scale(1.05);
+}
+
+.hexagon-item:active svg {
+  transform: scale(0.97);
+}
+
+/* Individual Hexagon Shadows */
+.hex-solid-royal {
+  filter: drop-shadow(0 25px 45px rgba(2, 7, 20, 0.85));
+}
+.hex-wavy-gold {
+  filter: drop-shadow(0 25px 45px rgba(2, 7, 20, 0.88)) drop-shadow(0 0 15px rgba(212, 175, 55, 0.25));
+}
+.hex-wire-gold-left {
+  filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.5)) drop-shadow(0 15px 30px rgba(0, 0, 0, 0.7));
+}
+.hex-wire-gold-right {
+  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.45)) drop-shadow(0 20px 40px rgba(0, 0, 0, 0.75));
+}
+.hex-solid-satellite {
+  filter: drop-shadow(0 20px 35px rgba(2, 7, 20, 0.8));
+}
+.hex-solid-sapphire {
+  filter: drop-shadow(0 22px 40px rgba(2, 7, 20, 0.85));
+}
+.hex-crest-royal {
+  filter: drop-shadow(0 25px 50px rgba(2, 7, 20, 0.9)) drop-shadow(0 0 18px rgba(212, 175, 55, 0.35));
+}
+
+/* Center Spotlight Glow */
+.is-center-focus {
+  filter: drop-shadow(0 35px 70px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 45px rgba(212, 175, 55, 0.5)) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Floating UI Controls
+   -------------------------------------------------------------------------- */
+.hex-top-bar {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(7, 16, 38, 0.82);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  padding: 8px 18px;
+  border-radius: 40px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+  user-select: none;
+  max-width: 95vw;
+}
+
+.hex-top-title {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #f7e3af;
+  margin-right: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hex-ctrl-btn {
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #faebd0;
+  font-size: 11px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.hex-ctrl-btn:hover {
+  background: rgba(212, 175, 55, 0.35);
+  border-color: #f5d799;
+  transform: translateY(-1px);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+.hex-ctrl-btn.active {
+  background: linear-gradient(135deg, #c49632, #dfbb5e);
+  color: #081125;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+}
+
+.hex-nav-dots {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(8, 17, 38, 0.78);
+  padding: 12px 9px;
+  border-radius: 30px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.hex-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.35);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.hex-dot::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(5, 12, 28, 0.95);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #f7e3af;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  font-family: 'Cinzel', serif;
+}
+
+.hex-dot:hover::after {
+  opacity: 1;
+}
+
+.hex-dot.active {
+  background: #f7e199;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.85), 0 0 24px rgba(212, 175, 55, 0.45);
+  transform: scale(1.45);
+}
+
+.hex-active-label {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  width: 90%;
+  max-width: 600px;
+}
+
+.hex-active-label .badge {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 3.5px;
+  color: #dfbb5e;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+  display: block;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  font-weight: 600;
+}
+
+.hex-active-label .name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-transform: uppercase;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+}
+
+.hex-active-label .celebration-detail {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #e0c58f;
+  margin-top: 2px;
+  opacity: 0.92;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.hex-active-label .hint {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 1.5px;
+  color: rgba(212, 175, 55, 0.7);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+  .hex-top-title { display: none; }
+  .hex-top-bar { font-size: 10px; padding: 6px 12px; gap: 6px; top: 12px; }
+  .hex-ctrl-btn { padding: 4px 8px; font-size: 9px; gap: 4px; }
+  .hex-nav-dots { right: 8px; padding: 10px 6px; gap: 9px; }
+  .hex-active-label { bottom: 18px; }
+  .hex-active-label .name { font-size: 20px; letter-spacing: 1.5px; }
+  .hex-active-label .badge { font-size: 9.5px; letter-spacing: 2px; }
+  .hex-active-label .celebration-detail { font-size: 9.5px; }
+  .hex-active-label .hint { font-size: 8px; letter-spacing: 1px; }
+
+  /* Mobile GPU Fill-Rate Optimization: Lightweight Single-Pass Shadows */
+  .hexagon-item {
+    filter: drop-shadow(0 10px 18px rgba(2, 7, 20, 0.75)) !important;
+  }
+  .hex-wire-gold-left,
+  .hex-wire-gold-right {
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.45)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65)) !important;
+  }
+  .is-center-focus {
+    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 18px rgba(212, 175, 55, 0.5)) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hexagon-item {
+    width: 250px;
+    height: 216px;
+    margin-left: -125px;
+    margin-top: -108px;
+  }
+}

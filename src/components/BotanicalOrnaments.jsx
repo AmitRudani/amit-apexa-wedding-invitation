@@ -1,6 +1,6 @@
 import React from 'react'
 
-export const BotanicalCorner = ({ className = 'w-24 h-24 text-[#C8A49F]', position = 'top-left' }) => {
+export const BotanicalCorner = ({ className = 'w-24 h-24 text-[#D8C4AC]', position = 'top-left' }) => {
   const getTransform = () => {
     switch (position) {
       case 'top-right':

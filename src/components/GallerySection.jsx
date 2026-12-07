@@ -64,7 +64,7 @@ export const GallerySection = () => {
                 className={`px-4 py-1.5 rounded-full text-xs font-sans-refined uppercase tracking-widest transition-all duration-300 cursor-pointer ${
                   selectedCategory === key
                     ? 'bg-[#4D0E13] text-[#EEE4DA] font-bold border border-[#D8C4AC] shadow-[0_0_15px_rgba(77,14,19,0.7)]'
-                    : 'bg-[#280609] text-[#D8C4AC] border border-[#D8C4AC]/40 hover:border-[#C8A49F]'
+                    : 'bg-[#2A0609] text-[#D8C4AC] border border-[#D8C4AC]/40 hover:border-[#C8A49F]'
                 }`}
               >
                 {label}
@@ -84,7 +84,7 @@ export const GallerySection = () => {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               whileHover={{ y: -4 }}
               onClick={() => openLightbox(index)}
-              className="group relative cursor-pointer overflow-hidden border-2 border-[#D8C4AC]/70 bg-[#280609] shadow-[0_12px_30px_rgba(0,0,0,0.7)] p-2"
+              className="group relative cursor-pointer overflow-hidden border-2 border-[#D8C4AC]/70 bg-[#2A0609] shadow-[0_12px_30px_rgba(0,0,0,0.7)] p-2"
             >
               {/* Image Frame */}
               <div className="relative aspect-[4/3] overflow-hidden bg-[#1A0306]">
@@ -96,14 +96,14 @@ export const GallerySection = () => {
                 />
                 
                 {/* Subtle Hover Shimmer Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#280609]/95 via-[#280609]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2A0609]/95 via-[#2A0609]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
                   <span className="text-[10px] uppercase tracking-widest font-sans-refined text-[#C8A49F]">
                     {item.title}
                   </span>
                   <p className="text-xs text-[#EEE4DA] font-serif-luxury italic">
                     {item.caption}
                   </p>
-                  <div className="absolute top-3 right-3 p-1.5 rounded-full bg-[#280609]/80 border border-[#D8C4AC]/60 text-[#C8A49F]">
+                  <div className="absolute top-3 right-3 p-1.5 rounded-full bg-[#2A0609]/80 border border-[#D8C4AC]/60 text-[#C8A49F]">
                     <Eye className="w-3.5 h-3.5" />
                   </div>
                 </div>
@@ -135,7 +135,7 @@ export const GallerySection = () => {
               {/* Close Button */}
               <button
                 onClick={closeLightbox}
-                className="absolute top-6 right-6 p-2 rounded-full bg-[#280609] border border-[#D8C4AC] text-[#EEE4DA] hover:text-[#C8A49F] transition-colors z-50 cursor-pointer"
+                className="absolute top-6 right-6 p-2 rounded-full bg-[#2A0609] border border-[#D8C4AC] text-[#EEE4DA] hover:text-[#C8A49F] transition-colors z-50 cursor-pointer"
                 aria-label="Close Lightbox"
               >
                 <X className="w-6 h-6" />
@@ -144,7 +144,7 @@ export const GallerySection = () => {
               {/* Previous Button */}
               <button
                 onClick={handlePrev}
-                className="absolute left-4 sm:left-8 p-3 rounded-full bg-[#280609]/80 border border-[#D8C4AC] text-[#EEE4DA] hover:text-[#C8A49F] transition-colors z-50 cursor-pointer"
+                className="absolute left-4 sm:left-8 p-3 rounded-full bg-[#2A0609]/80 border border-[#D8C4AC] text-[#EEE4DA] hover:text-[#C8A49F] transition-colors z-50 cursor-pointer"
                 aria-label="Previous Image"
               >
                 <ChevronLeft className="w-6 h-6" />
@@ -158,7 +158,7 @@ export const GallerySection = () => {
                 onClick={(e) => e.stopPropagation()}
                 className="relative max-w-4xl w-full max-h-[85vh] flex flex-col items-center"
               >
-                <div className="relative border-2 border-[#D8C4AC] bg-[#280609] p-2 shadow-2xl rounded-sm">
+                <div className="relative border-2 border-[#D8C4AC] bg-[#2A0609] p-2 shadow-2xl rounded-sm">
                   <img
                     src={filteredItems[activeImageIndex]?.imageSrc}
                     alt={filteredItems[activeImageIndex]?.alt}
@@ -178,7 +178,7 @@ export const GallerySection = () => {
               {/* Next Button */}
               <button
                 onClick={handleNext}
-                className="absolute right-4 sm:right-8 p-3 rounded-full bg-[#280609]/80 border border-[#D8C4AC] text-[#EEE4DA] hover:text-[#C8A49F] transition-colors z-50 cursor-pointer"
+                className="absolute right-4 sm:right-8 p-3 rounded-full bg-[#2A0609]/80 border border-[#D8C4AC] text-[#EEE4DA] hover:text-[#C8A49F] transition-colors z-50 cursor-pointer"
                 aria-label="Next Image"
               >
                 <ChevronRight className="w-6 h-6" />
