@@ -5,8 +5,10 @@ import { BotanicalCorner, LotusFlourish, OrnateDivider } from './BotanicalOrname
 import { MonogramSeal } from './MonogramSeal'
 
 export const Footer = () => {
-  const { content } = useLanguage()
+  const { content, isBrideSide } = useLanguage()
   const footerContent = content.footer
+  const firstPartner = isBrideSide ? content.couple.bride : content.couple.groom
+  const secondPartner = isBrideSide ? content.couple.groom : content.couple.bride
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -17,12 +19,12 @@ export const Footer = () => {
       <div className="max-w-4xl mx-auto text-center space-y-6">
         {/* Monogram Seal */}
         <div className="flex justify-center">
-          <MonogramSeal size={68} initials={content.couple.monogram || 'K N'} />
+          <MonogramSeal size={68} initials={content.couple.monogram || (isBrideSide ? 'K N' : 'N K')} />
         </div>
 
         {/* Couple Names */}
         <h2 className="text-3xl sm:text-4xl font-royal text-[#EEE4DA] tracking-widest">
-          {content.couple.bride} & {content.couple.groom}
+          {firstPartner} & {secondPartner}
         </h2>
 
         {/* Tagline */}

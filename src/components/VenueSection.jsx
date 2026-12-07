@@ -100,7 +100,7 @@ export const VenueSection = () => {
       aria-label="Auspicious Wedding Venues"
     >
       {/* Background Ambience & Warm Temple Lantern Glow */}
-      <div className="absolute top-1/3 left-1/4 -translate-x-1/2 w-[700px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(77,14,19,0.3)_0%,transparent_70%)] blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 left-1/4 -translate-x-1/2 w-[700px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(60,80,112,0.3)_0%,transparent_70%)] blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/3 right-1/4 translate-x-1/2 w-[700px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(216,196,172,0.12)_0%,transparent_70%)] blur-3xl pointer-events-none" />
 
       {/* Floating Toast Notification on Copy */}

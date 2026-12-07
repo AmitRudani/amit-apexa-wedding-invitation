@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTheme } from '../context/ThemeContext'
 
 export const MonogramSeal = ({
   size = 80,
@@ -8,7 +7,9 @@ export const MonogramSeal = ({
   onClick,
   interactive = false
 }) => {
-  const { isColorways } = useTheme() || {}
+  const parts = (initials || 'K N').trim().split(/\s+/)
+  const firstInitial = parts[0] || 'K'
+  const secondInitial = parts[1] || ''
 
   return (
     <div
@@ -19,11 +20,7 @@ export const MonogramSeal = ({
       } select-none ${className}`}
     >
       {/* Outer Glow / Shadow */}
-      <div className={`absolute inset-0 rounded-full ${
-        isColorways
-          ? 'shadow-[0_4px_25px_rgba(0,0,0,0.6),0_0_15px_rgba(60,80,112,0.55)]'
-          : 'shadow-[0_4px_25px_rgba(0,0,0,0.6),0_0_15px_rgba(77,14,19,0.45)]'
-      }`} />
+      <div className="absolute inset-0 rounded-full shadow-[0_4px_25px_rgba(0,0,0,0.6),0_0_15px_rgba(60,80,112,0.55)]" />
 
       {/* SVG Seal with Concentric Rings and Monogram */}
       <svg
@@ -33,17 +30,17 @@ export const MonogramSeal = ({
       >
         <defs>
           <radialGradient id="sealNavyGrad" cx="40%" cy="35%" r="65%">
-            <stop offset="0%" stopColor={isColorways ? '#3C5070' : '#63131A'} />
-            <stop offset="50%" stopColor={isColorways ? '#172D63' : '#4D0E13'} />
-            <stop offset="100%" stopColor={isColorways ? '#0B1839' : '#1C0407'} />
+            <stop offset="0%" stopColor="#3C5070" />
+            <stop offset="50%" stopColor="#172D63" />
+            <stop offset="100%" stopColor="#0B1839" />
           </radialGradient>
 
           <linearGradient id="sealGoldRims" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="25%" stopColor={isColorways ? '#F5F0E9' : '#EEE4DA'} />
-            <stop offset="50%" stopColor={isColorways ? '#E0C58F' : '#D8C4AC'} />
-            <stop offset="75%" stopColor={isColorways ? '#D9CBC2' : '#C8A49F'} />
-            <stop offset="100%" stopColor={isColorways ? '#B09664' : '#8C664C'} />
+            <stop offset="25%" stopColor="#F5F0E9" />
+            <stop offset="50%" stopColor="#E0C58F" />
+            <stop offset="75%" stopColor="#D9CBC2" />
+            <stop offset="100%" stopColor="#B09664" />
           </linearGradient>
 
           <filter id="sealShadow" x="-20%" y="-20%" width="140%" height="140%">
@@ -92,9 +89,9 @@ export const MonogramSeal = ({
           strokeDasharray="2 1.5"
         />
 
-        {/* Interlocking Monogram Typography "K N" with botanical sprig */}
+        {/* Interlocking Monogram Typography with botanical sprig */}
         <g filter="url(#sealShadow)" fill="url(#sealGoldRims)">
-          {/* Elegant Serif 'K' */}
+          {/* First Initial */}
           <text
             x="32"
             y="64"
@@ -104,10 +101,10 @@ export const MonogramSeal = ({
             textAnchor="middle"
             letterSpacing="-1"
           >
-            K
+            {firstInitial}
           </text>
 
-          {/* Elegant Serif 'N' */}
+          {/* Second Initial */}
           <text
             x="58"
             y="64"
@@ -117,7 +114,7 @@ export const MonogramSeal = ({
             textAnchor="middle"
             letterSpacing="-1"
           >
-            N
+            {secondInitial}
           </text>
 
           {/* Botanical Floral Sprig Entwined on the N */}

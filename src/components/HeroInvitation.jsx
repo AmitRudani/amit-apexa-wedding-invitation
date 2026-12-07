@@ -95,7 +95,7 @@ const AcrylicFlourishDivider = ({ className = '' }) => (
 )
 
 export const HeroInvitation = () => {
-  const { content, isGujarati } = useLanguage()
+  const { content, isGujarati, isBrideSide } = useLanguage()
 
   // Format ALL CAPS names to graceful Title Case for cursive calligraphy in English
   const formatCalligraphyName = (name) => {
@@ -106,6 +106,22 @@ export const HeroInvitation = () => {
       .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
       .join(' ')
   }
+
+  const brideBlock = {
+    name: formatCalligraphyName(content.couple.bride),
+    father: content.parents.brideFather,
+    mother: content.parents.brideMother,
+    relationLabel: content.invitation.daughterOf
+  }
+  const groomBlock = {
+    name: formatCalligraphyName(content.couple.groom),
+    father: content.parents.groomFather,
+    mother: content.parents.groomMother,
+    relationLabel: content.invitation.sonOf
+  }
+
+  const firstPartner = isBrideSide ? brideBlock : groomBlock
+  const secondPartner = isBrideSide ? groomBlock : brideBlock
 
   return (
     <section
@@ -243,26 +259,26 @@ export const HeroInvitation = () => {
 
           {/* Parents' Names (Two Columns with Fine Vertical Hairline Divider) */}
           <div className="grid grid-cols-2 gap-2 sm:gap-4 my-2.5 max-w-md mx-auto text-center relative py-1">
-            {/* Bride's Parents */}
+            {/* First Side's Parents (Bride on Bride-side URL, Groom on Groom-side URL) */}
             <div className="px-1 sm:px-2">
               <p className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined">
-                {content.parents.brideFather}
+                {firstPartner.father}
               </p>
               <p className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined">
-                {content.parents.brideMother}
+                {firstPartner.mother}
               </p>
             </div>
 
             {/* Fine Center Hairline Divider */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-px h-8 bg-gradient-to-b from-transparent via-[#E5C158]/70 to-transparent" />
 
-            {/* Groom's Parents */}
+            {/* Second Side's Parents */}
             <div className="px-1 sm:px-2">
               <p className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined">
-                {content.parents.groomFather}
+                {secondPartner.father}
               </p>
               <p className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined">
-                {content.parents.groomMother}
+                {secondPartner.mother}
               </p>
             </div>
           </div>
@@ -285,13 +301,13 @@ export const HeroInvitation = () => {
           {/* COUPLE NAMES IN ROMANTIC CURSIVE SCRIPT CALLIGRAPHY      */}
           {/* ========================================================= */}
           <div className="my-2">
-            {/* BRIDE NAME */}
+            {/* FIRST PARTNER NAME */}
             <div className="text-center">
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-script gold-calligraphy-gradient drop-shadow-[0_2px_16px_rgba(229,193,88,0.35)] font-normal leading-tight">
-                {formatCalligraphyName(content.couple.bride)}
+                {firstPartner.name}
               </h1>
               <p className="text-[10px] sm:text-[11px] font-serif-luxury italic text-[#E2C992]/80 mt-0.5">
-                {content.invitation.daughterOf} {content.parents.brideFather} &amp; {content.parents.brideMother}
+                {firstPartner.relationLabel} {firstPartner.father} &amp; {firstPartner.mother}
               </p>
             </div>
 
@@ -304,13 +320,13 @@ export const HeroInvitation = () => {
               <span className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-[#E5C158]/60" />
             </div>
 
-            {/* GROOM NAME */}
+            {/* SECOND PARTNER NAME */}
             <div className="text-center">
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-script gold-calligraphy-gradient drop-shadow-[0_2px_16px_rgba(229,193,88,0.35)] font-normal leading-tight">
-                {formatCalligraphyName(content.couple.groom)}
+                {secondPartner.name}
               </h1>
               <p className="text-[10px] sm:text-[11px] font-serif-luxury italic text-[#E2C992]/80 mt-0.5">
-                {content.invitation.sonOf} {content.parents.groomFather} &amp; {content.parents.groomMother}
+                {secondPartner.relationLabel} {secondPartner.father} &amp; {secondPartner.mother}
               </p>
             </div>
           </div>

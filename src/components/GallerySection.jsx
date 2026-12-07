@@ -63,7 +63,7 @@ export const GallerySection = () => {
                 onClick={() => setSelectedCategory(key)}
                 className={`px-4 py-1.5 rounded-full text-xs font-sans-refined uppercase tracking-widest transition-all duration-300 cursor-pointer ${
                   selectedCategory === key
-                    ? 'bg-[#4D0E13] text-[#EEE4DA] font-bold border border-[#D8C4AC] shadow-[0_0_15px_rgba(77,14,19,0.7)]'
+                    ? 'bg-[#3C5070] text-[#F5F0E9] font-bold border border-[#E0C58F] shadow-[0_0_15px_rgba(60,80,112,0.65)]'
                     : 'bg-[#2A0609] text-[#D8C4AC] border border-[#D8C4AC]/40 hover:border-[#C8A49F]'
                 }`}
               >

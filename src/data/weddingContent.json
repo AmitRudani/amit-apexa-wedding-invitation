@@ -53,7 +53,7 @@
     "couple": {
       "bride": "KAJAL",
       "groom": "NITESH",
-      "monogram": "K N",
+      "monogram": "N K",
       "brideTitle": "Kajal Sharma",
       "groomTitle": "Nitesh Agarwal",
       "brideBio": "Radiant, poised, and carrying a heart filled with warmth and graceful traditions.",
@@ -434,7 +434,7 @@
         "Vegan"
       ],
       "wishesLabel": "Message & Blessings for the Couple",
-      "wishesPlaceholder": "Share your prayers, love, or blessings for Kajal & Nitesh...",
+      "wishesPlaceholder": "Share your prayers, love, or blessings for Nitesh & Kajal...",
       "submitButton": "Send RSVP & Blessings",
       "submittingButton": "Submitting...",
       "successTitle": "Blessings Received with Immense Joy!",
@@ -450,8 +450,8 @@
 
     "footer": {
       "tagline": "With love, we invite you to celebrate with us.",
-      "couple": "Kajal & Nitesh",
-      "families": "Sharma & Agarwal Families",
+      "couple": "Nitesh & Kajal",
+      "families": "Agarwal & Sharma Families",
       "contactHelp": "For travel assistance or questions, please reach out to the wedding concierge.",
       "credit": "Handcrafted with royal elegance for an unforgettable Indian wedding celebration."
     }
@@ -887,10 +887,230 @@
 
     "footer": {
       "tagline": "અમે હૃદયપૂર્વક આપને અમારા આ મંગલ મહોત્સવમાં આમંત્રિત કરીએ છીએ.",
-      "couple": "કાજલ અને નિતેશ",
-      "families": "શર્મા અને અગ્રવાલ પરિવાર",
+      "couple": "નિતેશ અને કાજલ",
+      "families": "અગ્રવાલ અને શર્મા પરિવાર",
       "contactHelp": "મુસાફરી કે સહાયતા માટે કૃપા કરીને વેડિંગ હેલ્પડેસ્કનો સંપર્ક કરો.",
       "credit": "શાહી ભારતીય પરંપરા અને આધુનિક ગરિમા સાથે સમર્પિત."
+    }
+  },
+
+  "brideSide": {
+    "en": {
+      "couple": {
+        "monogram": "K N"
+      },
+      "archedCard": {
+        "title": "Aditi & Amit",
+        "subtitle": "Together with the Rakholiya & Ponkiya families",
+        "venue": "Kharawad Plot, Araniyala (Ta. Mendarda)"
+      },
+      "familyTribute": {
+        "sectionBadge": "— ✦ BRIDE SIDE • SACRED BONDS ✦ —",
+        "sectionTitle": "Bride's Family & Well-Wishers",
+        "sectionSubtitle": "Cherishing the sacred blessings of the Rakholiya family elders and the warmth of beloved kin",
+        "snehadhin": {
+          "title": "Snehadhin (સ્નેહાધીન)",
+          "subtitle": "Revered Elders & Couples — Rakholiya Family",
+          "badge": "Elder Blessings",
+          "pairs": [
+            {
+              "male": "Late Chhaganbhai Rakholiya",
+              "female": "Late Elder Matriarch Rakholiya",
+              "isLateMale": true,
+              "isLateFemale": true
+            },
+            {
+              "male": "Shri Sureshbhai Chhaganbhai Rakholiya",
+              "female": "Smt. Bride's Mother Rakholiya"
+            },
+            {
+              "male": "Shri Elder Uncle Rakholiya",
+              "female": "Smt. Elder Aunt Rakholiya"
+            }
+          ]
+        },
+        "darshanabhilashi": {
+          "title": "Darshanabhilashi (દર્શનાભિલાષી)",
+          "subtitle": "Eagerly Awaiting Your Gracious Presence — Bride's Kin",
+          "badge": "Well-Wishers",
+          "members": [
+            "Shri Brother Rakholiya",
+            "Shri Cousin Brother Rakholiya",
+            "All Rakholiya Family Members"
+          ]
+        },
+        "mosaal": {
+          "title": "Mosaal Paksh (મોસાળ પક્ષ)",
+          "subtitle": "Bride's Maternal Family Relations",
+          "badge": "Maternal Side",
+          "members": [
+            {
+              "name": "Shri Maternal Uncle (Mama)",
+              "village": "Araniyala"
+            }
+          ]
+        },
+        "bhanej": {
+          "title": "Bhanej Paksh (ભાણેજ પક્ષ)",
+          "subtitle": "Bride's Nephews & Extended Family",
+          "badge": "Extended Family",
+          "members": [
+            {
+              "name": "Shri Extended Kin Family",
+              "village": "Mendarda"
+            }
+          ]
+        }
+      },
+      "weddingNotes": {
+        "sectionBadge": "— ✦ BRIDE SIDE • SACRED INVOCATIONS ✦ —",
+        "sectionTitle": "Tahuko & Namra Nivedan",
+        "sectionSubtitle": "Sweet poetic verses from the bride's brothers and a heartfelt invitation from her loving sisters",
+        "familyBanner": "The Rakholiya family warmly awaits your auspicious arrival",
+        "tahuko": {
+          "badge": "Brothers' Call",
+          "title": "Tahuko (:: ટહુકો ::)",
+          "subtitle": "Joyous Invitation from the Bride's Younger Brothers",
+          "poemLines": [
+            "પંડીતે કાઢ્યા મુહૂર્ત, આપ કાઢજો ટાઇમ,",
+            "આવજો મારી બેનના લગ્નમાં, બની ઠનીને ફાઇન..."
+          ],
+          "poemEnglish": [
+            "“The priest has set the auspicious hour, please take out your time,",
+            "Come to my sister's wedding, all dressed up and looking fine!”"
+          ],
+          "members": [
+            "Brother 1", "Brother 2", "Brother 3", "Brother 4"
+          ]
+        },
+        "namraNivedan": {
+          "badge": "Sisters' Welcome",
+          "title": "Namra Nivedan (:: નમ્ર નિવેદન ::)",
+          "subtitle": "Warm & Loving Invitation from the Bride's Sisters",
+          "poemLines": [
+            "પ્રેમ થી લખી આ પત્રિકા સ્નેહથી સ્વીકારજો,",
+            "મંગલ પ્રસંગ છે અમ ગૃહે પ્રેમથી પધારજો..."
+          ],
+          "poemEnglish": [
+            "“Penned with deep affection, please accept this invitation with grace,",
+            "An auspicious dawn graces our home, come bless us in this sacred space...”"
+          ],
+          "members": [
+            "Sister 1", "Sister 2", "Sister 3"
+          ]
+        }
+      },
+      "rsvp": {
+        "wishesPlaceholder": "Share your prayers, love, or blessings for Kajal & Nitesh..."
+      },
+      "footer": {
+        "couple": "Kajal & Nitesh",
+        "families": "Rakholiya & Ponkiya Families"
+      }
+    },
+    "gu": {
+      "couple": {
+        "monogram": "અ અ"
+      },
+      "archedCard": {
+        "title": "અદિતિ અને અમિત",
+        "subtitle": "રાખોલીયા અને પોંકિયા પરિવારજનો સાથે",
+        "venue": "ખરાવાડ પ્લોટ, અરણિયાળા (તા. મેંદરડા)"
+      },
+      "familyTribute": {
+        "sectionBadge": "— ✦ કન્યા પક્ષ • પારિવારિક સ્નેહ ✦ —",
+        "sectionTitle": "કન્યા પક્ષ પરિવાર અને સ્નેહાધીન",
+        "sectionSubtitle": "રાખોલીયા પરિવારના વડીલોના પાવન આશીર્વાદ અને સ્વજનોનો સ્નેહાળ સંગાથ",
+        "snehadhin": {
+          "title": "સ્નેહાધીન",
+          "subtitle": "રાખોલીયા પરિવારના આદરણીય વડીલો અને દંપતીઓ",
+          "badge": "વડીલોના આશીર્વાદ",
+          "pairs": [
+            {
+              "male": "સ્વ. છગનભાઈ રાખોલીયા",
+              "female": "સ્વ. વડીલ માતૃશ્રી રાખોલીયા",
+              "isLateMale": true,
+              "isLateFemale": true
+            },
+            {
+              "male": "શ્રી સુરેશભાઈ છગનભાઈ રાખોલીયા",
+              "female": "અ.સૌ. માતૃશ્રી રાખોલીયા"
+            },
+            {
+              "male": "શ્રી વડીલ કાકા રાખોલીયા",
+              "female": "અ.સૌ. વડીલ કાકી રાખોલીયા"
+            }
+          ]
+        },
+        "darshanabhilashi": {
+          "title": "દર્શનાભિલાષી",
+          "subtitle": "આપના આગમનની પ્રતીક્ષામાં ઉત્સુક કન્યા પક્ષના સ્નેહીજનો",
+          "badge": "શુભેચ્છકો",
+          "members": [
+            "ભાઈશ્રી રાખોલીયા પરિવાર",
+            "સમસ્ત રાખોલીયા પરિવાર"
+          ]
+        },
+        "mosaal": {
+          "title": "મોસાળ પક્ષ",
+          "subtitle": "કન્યાના માતૃપક્ષના આદરણીય સ્વજનો",
+          "badge": "મોસાળ",
+          "members": [
+            {
+              "name": "શ્રી મામાશ્રી પરિવાર",
+              "village": "અરણિયાળા"
+            }
+          ]
+        },
+        "bhanej": {
+          "title": "ભાણેજ પક્ષ",
+          "subtitle": "કન્યા પક્ષના લાડકવાયા ભાણેજ અને પરિવારજનો",
+          "badge": "ભાણેજ પરિવાર",
+          "members": [
+            {
+              "name": "શ્રી ભાણેજ પરિવાર",
+              "village": "મેંદરડા"
+            }
+          ]
+        }
+      },
+      "weddingNotes": {
+        "sectionBadge": "— ✦ કન્યા પક્ષ • મધુર ટહુકો અને સ્નેહ નિવેદન ✦ —",
+        "sectionTitle": "ટહુકો અને નમ્ર નિવેદન",
+        "sectionSubtitle": "વ્હાલા ભાઈઓનો મધુર સાદ અને લાડકી બહેનોનું હૃદયપૂર્વકનું સ્નેહ નિમંત્રણ",
+        "familyBanner": "આપ સૌ સ્નેહીજનોના પાવન આગમનની રાહ જોતો અમારો સમગ્ર રાખોલીયા પરિવાર",
+        "tahuko": {
+          "badge": "ભૂલકાઓનો સાદ",
+          "title": ":: ટહુકો ::",
+          "subtitle": "નાના ભૂલકાઓ અને સ્નેહી ભાઈઓનો વહાલભર્યો સાદ",
+          "poemLines": [
+            "પંડીતે કાઢ્યા મુહૂર્ત, આપ કાઢજો ટાઇમ,",
+            "આવજો મારી બેનના લગ્નમાં, બની ઠનીને ફાઇન..."
+          ],
+          "members": [
+            "ભાઈ ૧", "ભાઈ ૨", "ભાઈ ૩", "ભાઈ ૪"
+          ]
+        },
+        "namraNivedan": {
+          "badge": "બહેનોનું સ્વાગત",
+          "title": ":: નમ્ર નિવેદન ::",
+          "subtitle": "લાડકી બહેનો અને દીકરીઓનું હૃદયપૂર્વકનું નિમંત્રણ",
+          "poemLines": [
+            "પ્રેમ થી લખી આ પત્રિકા સ્નેહથી સ્વીકારજો,",
+            "મંગલ પ્રસંગ છે અમ ગૃહે પ્રેમથી પધારજો..."
+          ],
+          "members": [
+            "બહેન ૧", "બહેન ૨", "બહેન ૩"
+          ]
+        }
+      },
+      "rsvp": {
+        "wishesPlaceholder": "અપેક્ષા અને અમિત માટે આપના સ્નેહભર્યા આશીર્વાદ અહીં લખો..."
+      },
+      "footer": {
+        "couple": "અપેક્ષા અને અમિત",
+        "families": "રાખોલીયા અને પોંકિયા પરિવાર"
+      }
     }
   }
 }

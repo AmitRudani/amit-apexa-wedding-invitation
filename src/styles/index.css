@@ -2,28 +2,13 @@
 
 @layer base {
   :root {
-    --color-creme: #EEE4DA;
-    --color-sand: #D8C4AC;
-    --color-dusty-pink: #C8A49F;
-    --color-burgundy: #4D0E13;
-    --color-burgundy-deep: #2A0609;
-    --color-burgundy-night: #140204;
-    --color-paper-creme: #EEE4DA;
-    --color-text-dark: #2B070A;
+    --color-sapphire: #3C5070;
+    --color-navy-blue: #0B1839;
+    --color-royal-blue: #172D63;
+    --color-quicksand: #E0C58F;
+    --color-swan-wing: #F5F0E9;
+    --color-shellstone: #D9CBC2;
 
-    /* Backwards compatibility aliases mapped to new palette */
-    --color-navy-deep: #2A0609;
-    --color-navy-royal: #4D0E13;
-    --color-navy-night: #140204;
-    --color-gold-antique: #D8C4AC;
-    --color-gold-champagne: #C8A49F;
-    --color-gold-light: #EEE4DA;
-    --color-ivory-warm: #EEE4DA;
-    --color-ivory-soft: #FAF5EE;
-    --color-beige-soft: #D8C4AC;
-    --color-text-charcoal: #2B070A;
-
-    /* Exact Colorways Palette (Strict Source of Truth HEX Values) */
     --colorway-sapphire: #3C5070;
     --colorway-navy-blue: #0B1839;
     --colorway-royal-blue: #0B1839;
@@ -32,19 +17,23 @@
     --colorway-shellstone: #D9CBC2;
   }
 
-
   html {
     overflow-anchor: none;
     -webkit-text-size-adjust: 100%;
   }
 
-  html, body {
+  html, body, #root, .theme-root-container {
     overflow-x: clip;
     overflow-anchor: none;
-    background-color: #140204;
-    color: #EEE4DA;
+    background-color: #0B1839;
+    color: #F5F0E9;
     font-family: 'Cormorant Garamond', serif;
   }
+}
+
+::selection {
+  background-color: rgba(224, 197, 143, 0.35);
+  color: #FFFFFF;
 }
 
 /* Luxury Font Families */
@@ -70,76 +59,77 @@
   font-family: 'Noto Serif Gujarati', 'Rasa', serif;
 }
 
-/* Sand & Creme Gradient Text & Effects */
+/* Royal Quicksand & Swan Wing Gradient Text & Effects */
 .gold-text-gradient {
-  background: linear-gradient(135deg, #D8C4AC 0%, #FFFFFF 30%, #D8C4AC 70%, #C8A49F 100%);
+  background: linear-gradient(135deg, #E0C58F 0%, #FFFFFF 30%, #E0C58F 70%, #D9CBC2 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gold-text-antique {
-  color: #D8C4AC;
+  color: #E0C58F;
 }
 
 .gold-border {
-  border-color: rgba(216, 196, 172, 0.45);
+  border-color: rgba(224, 197, 143, 0.45);
 }
 
 .gold-border-solid {
-  border-color: #D8C4AC;
+  border-color: #E0C58F;
 }
 
 .gold-shadow {
-  box-shadow: 0 10px 30px -10px rgba(77, 14, 19, 0.45), 0 0 1px 1px rgba(216, 196, 172, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(11, 24, 57, 0.7), 0 0 1px 1px rgba(224, 197, 143, 0.35);
 }
 
 /* 3D Acrylic Lucite Glass Plate Styles */
 .acrylic-glass-card {
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.09) 0%,
-    rgba(255, 255, 255, 0.03) 40%,
-    rgba(250, 245, 238, 0.04) 70%,
-    rgba(255, 255, 255, 0.07) 100%
+    rgba(60, 80, 112, 0.38) 0%,
+    rgba(11, 24, 57, 0.52) 45%,
+    rgba(60, 80, 112, 0.28) 75%,
+    rgba(11, 24, 57, 0.44) 100%
   );
   backdrop-filter: blur(28px) saturate(140%);
   -webkit-backdrop-filter: blur(28px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(224, 197, 143, 0.45);
   box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.75),
-    inset 1px 0 2px rgba(255, 255, 255, 0.4),
-    inset -1px 0 2px rgba(255, 255, 255, 0.3),
-    inset 0 -2px 4px rgba(255, 255, 255, 0.35),
-    0 25px 80px -10px rgba(0, 0, 0, 0.85),
-    0 0 50px rgba(255, 255, 255, 0.04);
+    inset 0 1.5px 2px rgba(245, 240, 233, 0.5),
+    inset 1px 0 2px rgba(224, 197, 143, 0.3),
+    inset -1px 0 2px rgba(224, 197, 143, 0.2),
+    inset 0 -2px 4px rgba(11, 24, 57, 0.6),
+    0 25px 80px -10px rgba(0, 0, 0, 0.9),
+    0 0 50px rgba(60, 80, 112, 0.2);
 }
 
 .acrylic-edge-bevel {
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.5),
-    inset 1px 0 1px rgba(255, 255, 255, 0.6),
-    inset -1px 0 1px rgba(255, 255, 255, 0.4);
+    inset 0 1px 1px rgba(245, 240, 233, 0.8),
+    inset 0 -1px 1px rgba(60, 80, 112, 0.5),
+    inset 1px 0 1px rgba(224, 197, 143, 0.5),
+    inset -1px 0 1px rgba(224, 197, 143, 0.4);
 }
 
 .gold-calligraphy-gradient {
-  background: linear-gradient(135deg, #FFFDF8 0%, #F5E5C9 30%, #E6C875 60%, #D4AF37 85%, #B88E28 100%);
+  background: linear-gradient(135deg, #FFFFFF 0%, #F5F0E9 25%, #E0C58F 60%, #E0C58F 85%, #D9CBC2 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 /* Paper Texture Overlays */
 .paper-ivory {
-  background-color: #EEE4DA;
-  background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.6) 0%, rgba(216, 196, 172, 0.25) 100%);
-  color: #2B070A;
+  background-color: #F5F0E9;
+  background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.85) 0%, rgba(217, 203, 194, 0.35) 100%);
+  color: #0B1839;
+  border-color: #E0C58F;
 }
 
-.navy-folio, .burgundy-folio {
-  background-color: #2A0609;
-  background-image: 
-    linear-gradient(180deg, rgba(77, 14, 19, 0.75) 0%, rgba(26, 3, 5, 0.98) 100%),
-    radial-gradient(circle at 50% 30%, rgba(216, 196, 172, 0.08) 0%, transparent 60%);
+.navy-folio {
+  background-color: #0B1839;
+  background-image:
+    linear-gradient(180deg, rgba(60, 80, 112, 0.8) 0%, rgba(11, 24, 57, 0.98) 100%),
+    radial-gradient(circle at 50% 30%, rgba(224, 197, 143, 0.1) 0%, transparent 60%);
 }
 
 /* Foil Shimmer Animation */
@@ -155,9 +145,9 @@
 .shimmer-foil {
   background: linear-gradient(
     90deg,
-    rgba(216, 196, 172, 0.3) 0%,
-    rgba(238, 228, 218, 0.9) 50%,
-    rgba(216, 196, 172, 0.3) 100%
+    rgba(224, 197, 143, 0.3) 0%,
+    rgba(245, 240, 233, 0.9) 50%,
+    rgba(224, 197, 143, 0.3) 100%
   );
   background-size: 200% 100%;
   animation: foil-gleam 4s infinite linear;
@@ -203,253 +193,124 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #140204;
+  background: #0B1839;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #4D0E13;
-  border: 1px solid #D8C4AC;
+  background: #3C5070;
+  border: 1px solid #E0C58F;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C8A49F;
+  background: #E0C58F;
 }
 
 /* ==========================================================================
-   COLORWAYS THEME SYSTEM
-   Strict Source of Truth HEX Palette:
-   - Sapphire:    #3C5070 (RGB: 48, 80, 112)
-   - Navy Blue:   #0B1839 (RGB: 11, 24, 57)
-   - Quicksand:   #E0C58F (RGB: 224, 197, 143)
-   - Swan Wing:   #F5F0E9 (RGB: 245, 240, 233)
-   - Shellstone:  #D9CBC2 (RGB: 217, 203, 194)
+   ROYAL NAVY & SAPPHIRE THEME PALETTE
+   - Sapphire:    #3C5070
+   - Navy Blue:   #0B1839
+   - Quicksand:   #E0C58F
+   - Swan Wing:   #F5F0E9
+   - Shellstone:  #D9CBC2
    ========================================================================== */
 
-/* 1. Global Page Foundation in Colorways */
-html[data-theme="colorways"],
-html[data-theme="colorways"] body,
-html[data-theme="colorways"] #root,
-html[data-theme="colorways"] .theme-root-container {
-  background-color: #0B1839 !important;
-  color: #F5F0E9 !important;
-}
-
-html[data-theme="colorways"] ::selection {
-  background-color: rgba(224, 197, 143, 0.35) !important;
-  color: #FFFFFF !important;
-}
-
-/* 2. Custom Scrollbar in Colorways */
-html[data-theme="colorways"] ::-webkit-scrollbar-track {
-  background: #0B1839 !important;
-}
-
-html[data-theme="colorways"] ::-webkit-scrollbar-thumb {
-  background: #3C5070 !important;
-  border: 1px solid #E0C58F !important;
-  border-radius: 3px;
-}
-
-html[data-theme="colorways"] ::-webkit-scrollbar-thumb:hover {
-  background: #E0C58F !important;
-}
-
-/* 3. Luxury Gradients & Shimmers in Colorways */
-html[data-theme="colorways"] .gold-text-gradient {
-  background: linear-gradient(135deg, #E0C58F 0%, #FFFFFF 30%, #E0C58F 70%, #D9CBC2 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-}
-
-html[data-theme="colorways"] .gold-calligraphy-gradient {
-  background: linear-gradient(135deg, #FFFFFF 0%, #F5F0E9 25%, #E0C58F 60%, #E0C58F 85%, #D9CBC2 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-}
-
-html[data-theme="colorways"] .gold-text-antique {
-  color: #E0C58F !important;
-}
-
-html[data-theme="colorways"] .gold-border {
-  border-color: rgba(224, 197, 143, 0.45) !important;
-}
-
-html[data-theme="colorways"] .gold-border-solid {
-  border-color: #E0C58F !important;
-}
-
-html[data-theme="colorways"] .gold-shadow {
-  box-shadow: 0 10px 30px -10px rgba(11, 24, 57, 0.7), 0 0 1px 1px rgba(224, 197, 143, 0.35) !important;
-}
-
-html[data-theme="colorways"] .shimmer-foil {
-  background: linear-gradient(
-    90deg,
-    rgba(224, 197, 143, 0.3) 0%,
-    rgba(245, 240, 233, 0.9) 50%,
-    rgba(224, 197, 143, 0.3) 100%
-  ) !important;
-  background-size: 200% 100% !important;
-}
-
-/* 4. Acrylic Glass Card in Colorways */
-html[data-theme="colorways"] .acrylic-glass-card {
-  background: linear-gradient(
-    135deg,
-    rgba(60, 80, 112, 0.38) 0%,
-    rgba(11, 24, 57, 0.52) 45%,
-    rgba(60, 80, 112, 0.28) 75%,
-    rgba(11, 24, 57, 0.44) 100%
-  ) !important;
-  border: 1px solid rgba(224, 197, 143, 0.45) !important;
-  box-shadow:
-    inset 0 1.5px 2px rgba(245, 240, 233, 0.5),
-    inset 1px 0 2px rgba(224, 197, 143, 0.3),
-    inset -1px 0 2px rgba(224, 197, 143, 0.2),
-    inset 0 -2px 4px rgba(11, 24, 57, 0.6),
-    0 25px 80px -10px rgba(0, 0, 0, 0.9),
-    0 0 50px rgba(60, 80, 112, 0.2) !important;
-}
-
-html[data-theme="colorways"] .acrylic-edge-bevel {
-  box-shadow:
-    inset 0 1px 1px rgba(245, 240, 233, 0.8),
-    inset 0 -1px 1px rgba(60, 80, 112, 0.5),
-    inset 1px 0 1px rgba(224, 197, 143, 0.5),
-    inset -1px 0 1px rgba(224, 197, 143, 0.4) !important;
-}
-
-/* 5. Paper & Folio Surfaces in Colorways */
-html[data-theme="colorways"] .paper-ivory {
-  background-color: #F5F0E9 !important;
-  background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.85) 0%, rgba(217, 203, 194, 0.35) 100%) !important;
-  color: #0B1839 !important;
-  border-color: #E0C58F !important;
-}
-
-html[data-theme="colorways"] .navy-folio,
-html[data-theme="colorways"] .burgundy-folio {
-  background-color: #0B1839 !important;
-  background-image: 
-    linear-gradient(180deg, rgba(60, 80, 112, 0.8) 0%, rgba(11, 24, 57, 0.98) 100%),
-    radial-gradient(circle at 50% 30%, rgba(224, 197, 143, 0.1) 0%, transparent 60%) !important;
-}
-
-/* 6. Raised Nameplates in Colorways */
-html[data-theme="colorways"] .raised-nameplate {
+/* Raised Nameplates */
+.raised-nameplate {
   background: linear-gradient(135deg, #0B1839 0%, #1a2f5a 50%, #3C5070 100%) !important;
   border-color: rgba(224, 197, 143, 0.45) !important;
   box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.85), 0 4px 14px rgba(11, 24, 57, 0.7), inset 0 1px 1px rgba(245, 240, 233, 0.35), inset 0 -1px 2px rgba(0, 0, 0, 0.5) !important;
 }
 
-html[data-theme="colorways"] .raised-nameplate:hover {
+.raised-nameplate:hover {
   border-color: rgba(224, 197, 143, 0.8) !important;
   box-shadow: 0 16px 36px rgba(60, 80, 112, 0.65), inset 0 1px 1px rgba(245, 240, 233, 0.6) !important;
 }
 
-/* 7. Scoped Color Overrides for Components */
-/* Dark foundations */
-html[data-theme="colorways"] [class*="bg-[#140204]"],
-html[data-theme="colorways"] [class*="bg-[#1A0306]"],
-html[data-theme="colorways"] [class*="bg-[#1F0306]"] {
+/* Scoped Blue Palette Mappings for Component Utility Classes */
+[class*="bg-[#140204]"],
+[class*="bg-[#1A0306]"],
+[class*="bg-[#1F0306]"] {
   background-color: #0B1839 !important;
 }
 
-html[data-theme="colorways"] [class*="bg-[#240508]"],
-html[data-theme="colorways"] [class*="bg-[#2A0609]"],
-html[data-theme="colorways"] [class*="bg-[#2C0F12]"] {
+[class*="bg-[#240508]"],
+[class*="bg-[#2A0609]"],
+[class*="bg-[#2C0F12]"] {
   background-color: #172D63 !important;
 }
 
-html[data-theme="colorways"] [class*="bg-[#360A0E]"],
-html[data-theme="colorways"] [class*="bg-[#3B0A0E]"],
-html[data-theme="colorways"] [class*="bg-[#4D0E13]"],
-html[data-theme="colorways"] [class*="bg-[#6B1E23]"],
-html[data-theme="colorways"] [class*="bg-[#63131A]"] {
+[class*="bg-[#360A0E]"],
+[class*="bg-[#3B0A0E]"],
+[class*="bg-[#4D0E13]"],
+[class*="bg-[#6B1E23]"],
+[class*="bg-[#63131A]"] {
   background-color: #3C5070 !important;
 }
 
 /* Gradients */
-html[data-theme="colorways"] [class*="from-[#2A0609]"],
-html[data-theme="colorways"] [class*="from-[#240508]"],
-html[data-theme="colorways"] [class*="from-[#3E0B10]"],
-html[data-theme="colorways"] [class*="from-[#360A0E]"],
-html[data-theme="colorways"] [class*="from-[#4D0E13]"],
-html[data-theme="colorways"] [class*="from-[#8C1B24]"],
-html[data-theme="colorways"] [class*="from-[#2C0F12]"] {
+[class*="from-[#2A0609]"],
+[class*="from-[#240508]"],
+[class*="from-[#3E0B10]"],
+[class*="from-[#360A0E]"],
+[class*="from-[#4D0E13]"],
+[class*="from-[#8C1B24]"],
+[class*="from-[#2C0F12]"] {
   --tw-gradient-from: #172D63 var(--tw-gradient-from-position) !important;
   --tw-gradient-to: rgba(23, 45, 99, 0) var(--tw-gradient-to-position) !important;
   --tw-gradient-stops: var(--tw-gradient-from), #0B1839 var(--tw-gradient-to-position) !important;
 }
 
-html[data-theme="colorways"] [class*="to-[#2A0609]"],
-html[data-theme="colorways"] [class*="to-[#1E0305]"],
-html[data-theme="colorways"] [class*="to-[#260508]"],
-html[data-theme="colorways"] [class*="to-[#220407]"],
-html[data-theme="colorways"] [class*="to-[#200407]"],
-html[data-theme="colorways"] [class*="to-[#6B1E23]"] {
+[class*="to-[#2A0609]"],
+[class*="to-[#1E0305]"],
+[class*="to-[#260508]"],
+[class*="to-[#220407]"],
+[class*="to-[#200407]"],
+[class*="to-[#6B1E23]"] {
   --tw-gradient-to: #0B1839 var(--tw-gradient-to-position) !important;
 }
 
 /* Action button gradient -> Quicksand to Swan Wing */
-html[data-theme="colorways"] [class*="from-[#D8C4AC]"][class*="to-[#C8A49F]"],
-html[data-theme="colorways"] [class*="from-[#D8C4AC]"][class*="via-[#F4E2BB]"] {
+[class*="from-[#D8C4AC]"][class*="to-[#C8A49F]"],
+[class*="from-[#D8C4AC]"][class*="via-[#F4E2BB]"] {
   background-image: linear-gradient(to right, #E0C58F, #F5F0E9, #E0C58F) !important;
   color: #0B1839 !important;
 }
 
 /* Text Colors */
-html[data-theme="colorways"] [class*="text-[#EEE4DA]"] {
+[class*="text-[#EEE4DA]"] {
   color: #F5F0E9 !important;
 }
 
-html[data-theme="colorways"] [class*="text-[#D8C4AC]"] {
+[class*="text-[#D8C4AC]"] {
   color: #E0C58F !important;
 }
 
-html[data-theme="colorways"] [class*="text-[#C8A49F]"] {
+[class*="text-[#C8A49F]"] {
   color: #D9CBC2 !important;
 }
 
-html[data-theme="colorways"] [class*="text-[#F4E2BB]"] {
+[class*="text-[#F4E2BB]"] {
   color: #E0C58F !important;
 }
 
-html[data-theme="colorways"] [class*="text-[#4D0E13]"] {
+[class*="text-[#4D0E13]"] {
   color: #0B1839 !important;
 }
 
 /* Border Colors */
-html[data-theme="colorways"] [class*="border-[#D8C4AC]"] {
+[class*="border-[#D8C4AC]"] {
   border-color: rgba(224, 197, 143, 0.45) !important;
 }
 
-html[data-theme="colorways"] [class*="border-[#C8A49F]"] {
+[class*="border-[#C8A49F]"] {
   border-color: rgba(217, 203, 194, 0.45) !important;
 }
 
-html[data-theme="colorways"] [class*="border-[#E5C158]"] {
+[class*="border-[#E5C158]"] {
   border-color: rgba(224, 197, 143, 0.6) !important;
 }
 
-html[data-theme="colorways"] [class*="border-[#B88D4E]"] {
+[class*="border-[#B88D4E]"] {
   border-color: rgba(224, 197, 143, 0.45) !important;
-}
-
-/* 8. Smooth Color Transitions */
-html[data-theme] {
-  transition: background-color 0.4s ease, color 0.4s ease;
-}
-
-html[data-theme] body,
-html[data-theme] .theme-root-container,
-html[data-theme] section,
-html[data-theme] article,
-html[data-theme] button,
-html[data-theme] .raised-nameplate,
-html[data-theme] .acrylic-glass-card,
-html[data-theme] .paper-ivory {
-  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
 }

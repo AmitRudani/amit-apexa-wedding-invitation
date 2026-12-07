@@ -63,20 +63,20 @@ export const RoyalMedallionButton = ({
             <stop offset="100%" stopColor="#D8C4AC" />
           </linearGradient>
 
-          {/* Deep Royal Burgundy / Wine Red Disc Radial Shading */}
+          {/* Deep Royal Navy Disc Radial Shading */}
           <radialGradient id="navyDiscGrad" cx="45%" cy="40%" r="62%">
-            <stop offset="0%" stopColor="#4D0E13" />
-            <stop offset="55%" stopColor="#360A0E" />
-            <stop offset="100%" stopColor="#140204" />
+            <stop offset="0%" stopColor="#3C5070" />
+            <stop offset="55%" stopColor="#172D63" />
+            <stop offset="100%" stopColor="#0B1839" />
           </radialGradient>
 
-          {/* 3D Metallic Sand / Creme Text Gradient */}
+          {/* 3D Metallic Gold / Quicksand Text Gradient */}
           <linearGradient id="monogramGold" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="25%" stopColor="#EEE4DA" />
-            <stop offset="50%" stopColor="#D8C4AC" />
-            <stop offset="75%" stopColor="#C8A49F" />
-            <stop offset="100%" stopColor="#7E563E" />
+            <stop offset="25%" stopColor="#F5F0E9" />
+            <stop offset="50%" stopColor="#E0C58F" />
+            <stop offset="75%" stopColor="#D9CBC2" />
+            <stop offset="100%" stopColor="#B09664" />
           </linearGradient>
 
           {/* 3D Drop Shadow for the Text & Foliage */}
@@ -131,7 +131,7 @@ export const RoyalMedallionButton = ({
           strokeWidth="1.5"
         />
 
-        {/* 4. Deep Royal Burgundy Interior Disc */}
+        {/* 4. Deep Royal Navy Interior Disc */}
         <circle
           cx="60"
           cy="60"
@@ -145,7 +145,7 @@ export const RoyalMedallionButton = ({
           cy="60"
           r="43.5"
           fill="none"
-          stroke="#D8C4AC"
+          stroke="#E0C58F"
           strokeWidth="0.85"
           strokeDasharray="2.5 2"
           strokeOpacity="0.75"

@@ -5,7 +5,7 @@ import { RoyalMedallionButton } from './RoyalMedallionButton'
 import { useLanguage } from '../context/LanguageContext'
 
 export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
-  const { content } = useLanguage()
+  const { content, isGujarati, guestName } = useLanguage()
   const [animating, setAnimating] = useState(false)
   const [fullyOpened, setFullyOpened] = useState(isOpen)
   const soundPlayedRef = useRef(false)
@@ -315,14 +315,32 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
               </motion.div>
             </div>
 
-            {/* 5. TAP TO OPEN INSTRUCTION BADGE (Rigid Centering via inset-x-0 flex justify-center, safe-area padded) */}
+            {/* 5. PERSONALIZED DOOR GREETING & TAP TO OPEN INSTRUCTION BADGE */}
             {!animating && (
-              <div className="absolute bottom-6 sm:bottom-8 pb-[env(safe-area-inset-bottom,0px)] inset-x-0 flex justify-center z-30 pointer-events-none">
+              <div className="absolute bottom-6 sm:bottom-8 pb-[env(safe-area-inset-bottom,0px)] inset-x-0 flex flex-col items-center z-30 pointer-events-none px-4">
+                {guestName && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.25, duration: 0.7 }}
+                    className="mb-3 sm:mb-4 flex justify-center w-full"
+                  >
+                    <div className="inline-flex flex-col items-center px-5 sm:px-7 py-2 sm:py-2.5 rounded-2xl bg-[#0B1839]/90 border border-[#E0C58F]/70 shadow-[0_10px_32px_rgba(0,0,0,0.9),0_0_22px_rgba(224,197,143,0.18)] backdrop-blur-md max-w-[90vw] sm:max-w-[440px]">
+                      <span className="text-[9px] sm:text-[10px] font-sans-refined uppercase tracking-[0.26em] text-[#E0C58F]/90 mb-0.5">
+                        {isGujarati ? '✦ સાદર સ્નેહભર્યું આમંત્રણ ✦' : '✦ CORDIAL INVITATION FOR ✦'}
+                      </span>
+                      <p className="text-lg sm:text-2xl font-royal font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F5F0E9] to-[#E0C58F] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] text-center break-words leading-snug">
+                        {isGujarati ? `નમસ્તે ${guestName}` : `Hello ${guestName}`}
+                      </p>
+                    </div>
+                  </motion.div>
+                )}
+
                 <motion.div
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.8 }}
-                  className="text-center px-4"
+                  className="text-center"
                 >
                   <div className="inline-flex items-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#0B1839]/95 border-2 border-[#E0C58F] shadow-[0_6px_30px_rgba(0,0,0,0.9)] backdrop-blur-md">
                     <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#E0C58F] animate-pulse" />

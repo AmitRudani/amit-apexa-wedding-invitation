@@ -6,7 +6,9 @@ import { LotusFlourish, OrnateDivider } from './BotanicalOrnaments'
 import { MonogramSeal } from './MonogramSeal'
 
 export const HeroBanner = () => {
-  const { content } = useLanguage()
+  const { content, isBrideSide } = useLanguage()
+  const firstPartner = isBrideSide ? content.couple.bride : content.couple.groom
+  const secondPartner = isBrideSide ? content.couple.groom : content.couple.bride
 
   const scrollToInvitation = (e) => {
     e.preventDefault()
@@ -147,11 +149,11 @@ export const HeroBanner = () => {
           transition={{ duration: 1.1, delay: 0.5 }}
           className="text-4xl sm:text-6xl md:text-7xl font-royal tracking-widest text-[#EEE4DA] my-3 sm:my-4 drop-shadow-[0_6px_35px_rgba(0,0,0,0.98)]"
         >
-          {content.couple.bride}{' '}
+          {firstPartner}{' '}
           <span className="text-[#C8A49F] font-script text-5xl sm:text-7xl md:text-8xl inline-block px-1 align-middle">
             &
           </span>{' '}
-          {content.couple.groom}
+          {secondPartner}
         </motion.h1>
 
         {/* Ornate Divider */}
@@ -183,7 +185,7 @@ export const HeroBanner = () => {
         >
           <span className="w-2 h-2 rounded-full bg-[#C8A49F] animate-pulse" />
           <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-sans-refined text-[#EEE4DA] font-semibold">
-            {content.eventDetails.day} • {content.eventDetails.date} {content.eventDetails.monthYear} • JAIPUR
+            {content.eventDetails.day} • {content.eventDetails.date} {content.eventDetails.monthYear} • {content.eventDetails.location}
           </span>
         </motion.div>
       </div>

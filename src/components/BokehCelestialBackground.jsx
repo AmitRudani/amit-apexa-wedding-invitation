@@ -60,17 +60,14 @@ function createSparkMoteTexture() {
 /**
  * BokehCelestialBackground Component
  * Replicates the "Maha Vyuha - Bokeh Celestial Odyssey" Three.js engine.
- * - 650 floating translucent bokeh discs drifting upward
- * - 2,200 floating sharp spark motes drifting upward
+ * - Floating translucent bokeh discs drifting upward
+ * - Floating sharp spark motes drifting upward
  * - Mouse & touch parallax interaction
  * - Scroll velocity kinematics & camera depth tracking
- * - Strict preservation of reference HTML colors (defaulting to Surya Gold)
+ * - Royal Sapphire & Navy Blue color palette
  */
-export const BokehCelestialBackground = ({ currentTheme = 'theme-gold' }) => {
+export const BokehCelestialBackground = () => {
   const canvasRef = useRef(null)
-
-  // References for live theme switching without recreating the WebGL context
-  const applyThemeColorsRef = useRef(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -178,51 +175,44 @@ export const BokehCelestialBackground = ({ currentTheme = 'theme-gold' }) => {
     scene.add(sparkField)
 
     // ---------------------------------------------------------
-    // Color Palette Re-interpolation function
+    // Color Palette Interpolation (Sapphire & Navy Blue)
     // ---------------------------------------------------------
-    const applyThemeColors = (themeKey) => {
-      const t = GALAXY_THEMES[themeKey] || GALAXY_THEMES['theme-gold']
-      const bCore = new THREE.Color(t.bokehCore)
-      const bMid = new THREE.Color(t.bokehMid)
-      const bRim = new THREE.Color(t.bokehRim)
+    const t = GALAXY_THEMES['theme-colorways']
+    const bCore = new THREE.Color(t.bokehCore)
+    const bMid = new THREE.Color(t.bokehMid)
+    const bRim = new THREE.Color(t.bokehRim)
 
-      const sCore = new THREE.Color(t.sparkCore)
-      const sMid = new THREE.Color(t.sparkMid)
+    const sCore = new THREE.Color(t.sparkCore)
+    const sMid = new THREE.Color(t.sparkMid)
 
-      // Re-interpolate Bokeh Disc colors
-      const bColorAttr = bokehGeo.attributes.color
-      for (let i = 0; i < bokehCount; i++) {
-        const i3 = i * 3
-        const dist = Math.sqrt(bokehPos[i3] * bokehPos[i3] + bokehPos[i3 + 1] * bokehPos[i3 + 1])
-        const factor = Math.min(1.0, dist / 35.0)
+    const bColorAttr = bokehGeo.attributes.color
+    for (let i = 0; i < bokehCount; i++) {
+      const i3 = i * 3
+      const dist = Math.sqrt(bokehPos[i3] * bokehPos[i3] + bokehPos[i3 + 1] * bokehPos[i3 + 1])
+      const factor = Math.min(1.0, dist / 35.0)
 
-        const mixed =
-          factor < 0.4
-            ? bCore.clone().lerp(bMid, factor / 0.4)
-            : bMid.clone().lerp(bRim, (factor - 0.4) / 0.6)
+      const mixed =
+        factor < 0.4
+          ? bCore.clone().lerp(bMid, factor / 0.4)
+          : bMid.clone().lerp(bRim, (factor - 0.4) / 0.6)
 
-        bColorAttr.array[i3] = mixed.r
-        bColorAttr.array[i3 + 1] = mixed.g
-        bColorAttr.array[i3 + 2] = mixed.b
-      }
-      bColorAttr.needsUpdate = true
-
-      // Re-interpolate Spark colors
-      const sColorAttr = sparkGeo.attributes.color
-      for (let i = 0; i < sparkCount; i++) {
-        const i3 = i * 3
-        const factor = Math.random()
-        const mixed = sCore.clone().lerp(sMid, factor)
-
-        sColorAttr.array[i3] = mixed.r
-        sColorAttr.array[i3 + 1] = mixed.g
-        sColorAttr.array[i3 + 2] = mixed.b
-      }
-      sColorAttr.needsUpdate = true
+      bColorAttr.array[i3] = mixed.r
+      bColorAttr.array[i3 + 1] = mixed.g
+      bColorAttr.array[i3 + 2] = mixed.b
     }
+    bColorAttr.needsUpdate = true
 
-    applyThemeColorsRef.current = applyThemeColors
-    applyThemeColors(currentTheme)
+    const sColorAttr = sparkGeo.attributes.color
+    for (let i = 0; i < sparkCount; i++) {
+      const i3 = i * 3
+      const factor = Math.random()
+      const mixed = sCore.clone().lerp(sMid, factor)
+
+      sColorAttr.array[i3] = mixed.r
+      sColorAttr.array[i3 + 1] = mixed.g
+      sColorAttr.array[i3 + 2] = mixed.b
+    }
+    sColorAttr.needsUpdate = true
 
     // ---------------------------------------------------------
     // Parallax & Touch Tracking
@@ -395,13 +385,6 @@ export const BokehCelestialBackground = ({ currentTheme = 'theme-gold' }) => {
       renderer.dispose()
     }
   }, [])
-
-  // React to prop theme changes without tearing down the WebGL scene
-  useEffect(() => {
-    if (applyThemeColorsRef.current) {
-      applyThemeColorsRef.current(currentTheme)
-    }
-  }, [currentTheme])
 
   return (
     <div
