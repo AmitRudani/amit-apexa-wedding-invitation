@@ -65,62 +65,57 @@ const RoyalWaxSeal = ({ type = 'tahuko' }) => {
 }
 
 /**
- * Royal Sapphire Plaque Nameplate (શાહી નીલમ નેમપ્લેટ)
- * Zero truncation on mobile; clean multi-line wrapping if needed.
+ * Unified Royal Sapphire Nameplate (શાહી નીલમ નેમપ્લેટ)
+ * Displays all members cleanly inside one shared sapphire-and-gold plate with zero truncation.
  */
-const SapphireNoteNameplate = ({
-  name,
-  role,
+const UnifiedNamesPlate = ({
+  members = [],
   iconType = 'gold',
-  isSpecial = false,
-  direction = 'ltr'
+  footerHighlight = null
 }) => {
-  const gradientClass = direction === 'rtl'
-    ? 'bg-gradient-to-r from-[#2C487D]/95 via-[#1B3570]/95 to-[#0E1E46]/95'
-    : 'bg-gradient-to-r from-[#0E1E46]/95 via-[#1B3570]/95 to-[#2C487D]/95'
+  const isGold = iconType === 'gold'
 
   return (
     <motion.div
-      whileHover={{ y: -2.5, scale: 1.02 }}
-      transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-      className={`group relative rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 border border-[#E0C58F]/30 hover:border-[#E0C58F]/70 shadow-[0_12px_28px_-6px_rgba(0,0,0,0.85),0_4px_14px_rgba(11,24,57,0.65),inset_0_1px_1px_rgba(245,240,233,0.22),inset_0_-1px_2px_rgba(0,0,0,0.45)] hover:shadow-[0_16px_36px_rgba(60,80,112,0.55),inset_0_1px_1px_rgba(245,240,233,0.35)] transition-all duration-300 cursor-default select-none overflow-hidden raised-nameplate ${gradientClass} ${
-        isSpecial ? 'ring-1 ring-[#E0C58F]/60' : ''
-      }`}
+      whileHover={{ y: -2 }}
+      transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+      className="group relative rounded-2xl px-4 sm:px-6 py-4 sm:py-5 border border-[#E0C58F]/40 hover:border-[#E0C58F]/75 bg-gradient-to-br from-[#0E1E46]/95 via-[#1B3570]/95 to-[#0E1E46]/95 shadow-[0_14px_32px_-8px_rgba(0,0,0,0.85),0_4px_16px_rgba(11,24,57,0.65),inset_0_1px_1px_rgba(245,240,233,0.22),inset_0_-1px_2px_rgba(0,0,0,0.45)] transition-all duration-300 select-none overflow-hidden raised-nameplate my-1"
     >
-      {/* Subtle Specular Sheen Sweep on Hover */}
+      {/* Inset hairline gold border */}
+      <div className="absolute inset-1.5 rounded-xl border border-[#E0C58F]/18 pointer-events-none" />
+
+      {/* Subtle specular sheen sweep on hover */}
       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F5F0E9]/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
 
-      {/* Left: Emblem Disc + Full Name */}
-      <div className="flex items-center gap-2.5 min-w-0 flex-1 z-10">
-        <div className={`shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full p-0.5 shadow-md flex items-center justify-center ${
-          iconType === 'gold'
-            ? 'bg-gradient-to-tr from-[#B09664] via-[#F5F0E9] to-[#E0C58F]'
-            : 'bg-gradient-to-tr from-[#3C5070] via-[#F5F0E9] to-[#D9CBC2]'
-        }`}>
-          <div className="w-full h-full rounded-full bg-[#0B1839] border border-[#E0C58F]/30 flex items-center justify-center">
-            {isSpecial ? (
-              <Sparkles className="w-3.5 h-3.5 text-[#E0C58F] animate-pulse" />
-            ) : iconType === 'gold' ? (
-              <span className="text-[10px] sm:text-xs font-bold text-[#E0C58F]">✦</span>
-            ) : (
-              <Heart className="w-3 h-3 text-[#D9CBC2] fill-current" />
+      {/* All names inside one unified plate */}
+      <div className="relative z-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-4 sm:gap-y-2.5 text-center">
+        {members.map((member, i) => (
+          <React.Fragment key={i}>
+            {i > 0 && (
+              <span className="text-[#E0C58F]/55 flex items-center justify-center shrink-0" aria-hidden="true">
+                {isGold ? (
+                  <span className="text-[10px]">✦</span>
+                ) : (
+                  <Heart className="w-2.5 h-2.5 text-[#D9CBC2]/70 fill-current" />
+                )}
+              </span>
             )}
-          </div>
-        </div>
-
-        {/* Center: Full Name without truncation */}
-        <div className="flex flex-col text-left min-w-0 flex-1">
-          <span className="text-[15px] sm:text-base font-gujarati font-bold leading-snug tracking-wide text-[#F5F0E9] group-hover:text-[#E0C58F] transition-colors drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] break-words">
-            {name}
-          </span>
-          <span className="text-[9px] sm:text-[9.5px] font-sans-refined uppercase tracking-[0.16em] text-[#D9CBC2]/85 leading-tight mt-0.5 break-words">
-            {role}
-          </span>
-        </div>
+            <span className="text-base sm:text-[17px] font-gujarati font-bold tracking-wide text-[#F5F0E9] hover:text-[#E0C58F] transition-colors drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] leading-snug">
+              {member}
+            </span>
+          </React.Fragment>
+        ))}
       </div>
 
-      {/* Right: Gilded Star Accent */}
-      <div className="shrink-0 w-2 h-2 rounded-full bg-[#E0C58F]/60 group-hover:bg-[#E0C58F] group-hover:scale-125 transition-all shadow-[0_0_6px_rgba(224,197,143,0.45)] z-10" />
+      {/* Optional shared family highlight inside the same plate */}
+      {footerHighlight && (
+        <div className="relative z-10 mt-3 pt-2.5 border-t border-[#E0C58F]/20 flex items-center justify-center gap-2 text-center">
+          <Sparkles className="w-3.5 h-3.5 text-[#E0C58F] shrink-0 animate-pulse" />
+          <span className="text-xs sm:text-sm font-gujarati font-semibold tracking-wider text-[#E0C58F] drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+            {footerHighlight}
+          </span>
+        </div>
+      )}
     </motion.div>
   )
 }
@@ -340,19 +335,8 @@ export const WeddingNotes = () => {
                 <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#E0C58F]/30" />
               </div>
 
-              {/* Royal Sapphire Nameplates (Full Name Readability on Mobile) */}
-              <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2.5 sm:gap-3 my-1">
-                {tahukoBoys.map((boy, i) => (
-                  <SapphireNoteNameplate
-                    key={i}
-                    name={boy}
-                    role={isGujarati ? 'સ્નેહી ભાઈ' : 'Loving Brother'}
-                    iconType="gold"
-                    isSpecial={false}
-                    direction={i % 2 === 0 ? 'ltr' : 'rtl'}
-                  />
-                ))}
-              </div>
+              {/* Unified Royal Sapphire Plate for All Brothers */}
+              <UnifiedNamesPlate members={tahukoBoys} iconType="gold" />
 
             </div>
 
@@ -448,28 +432,12 @@ export const WeddingNotes = () => {
                 <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#E0C58F]/30" />
               </div>
 
-              {/* Royal Sapphire Sister Plaques + Imperial Family Crest Plaque */}
-              <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2.5 sm:gap-3 my-1">
-                {nivedanSisters.map((sister, i) => (
-                  <SapphireNoteNameplate
-                    key={i}
-                    name={sister}
-                    role={isGujarati ? 'લાડકી બહેન' : 'Loving Sister'}
-                    iconType="shellstone"
-                    isSpecial={false}
-                    direction={i % 2 === 0 ? 'ltr' : 'rtl'}
-                  />
-                ))}
-
-                {/* 8th Slot: Imperial Family Crest Plaque */}
-                <SapphireNoteNameplate
-                  name={isGujarati ? 'સમગ્ર પરિવાર' : 'Whole Family'}
-                  role={isGujarati ? 'શુભકામનાઓ' : 'With Blessings'}
-                  iconType="gold"
-                  isSpecial={true}
-                  direction="ltr"
-                />
-              </div>
+              {/* Unified Royal Sapphire Plate for All Sisters & Whole Family */}
+              <UnifiedNamesPlate
+                members={nivedanSisters}
+                iconType="shellstone"
+                footerHighlight={isGujarati ? 'સમગ્ર પરિવાર • શુભકામનાઓ સહ' : 'Whole Family • With Eternal Blessings'}
+              />
 
             </div>
 

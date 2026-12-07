@@ -7,7 +7,7 @@ export const CountdownTimer = () => {
   const { content, meta } = useLanguage()
 
   const calculateTimeLeft = () => {
-    const target = new Date(meta.weddingDateISO || '2025-05-25T18:16:00+05:30').getTime()
+    const target = new Date(meta.weddingDateISO || '2027-01-26T12:00:00+05:30').getTime()
     const now = new Date().getTime()
     const difference = target - now
 

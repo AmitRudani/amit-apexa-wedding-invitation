@@ -1,6 +1,6 @@
 {
   "meta": {
-    "weddingDateISO": "2025-05-25T18:16:00+05:30",
+    "weddingDateISO": "2027-01-26T12:00:00+05:30",
     "coupleInitials": "AA",
     "venueCoordinates": {
       "lat": 26.9855,
@@ -51,31 +51,31 @@
     },
 
     "couple": {
-      "bride": "KAJAL",
-      "groom": "NITESH",
-      "monogram": "N K",
-      "brideTitle": "Kajal Sharma",
-      "groomTitle": "Nitesh Agarwal",
+      "bride": "APEXA",
+      "groom": "AMIT",
+      "monogram": "A A",
+      "brideTitle": "Apexa Kapadiya",
+      "groomTitle": "Amit Rudani",
       "brideBio": "Radiant, poised, and carrying a heart filled with warmth and graceful traditions.",
       "groomBio": "Charming, driven, and devoted to building a lifetime of laughter and shared dreams."
     },
 
     "parents": {
-      "brideFather": "MR. RAJESH SHARMA",
-      "brideMother": "MRS. SUNITA SHARMA",
-      "groomFather": "MR. SURESH AGARWAL",
-      "groomMother": "MRS. POONAM AGARWAL"
+      "brideFather": "MR. GIRISHBHAI KALYANBHAI KAPADIYA",
+      "brideMother": "MRS. NAYNABEN GIRISHBHAI KAPADIYA",
+      "groomFather": "MR. HARSUKHBHAI BAVANJIBHAI RUDANI",
+      "groomMother": "MRS. RASHILABEN HARSUKHBHAI RUDANI"
     },
 
     "eventDetails": {
-      "day": "SUNDAY",
-      "date": "25",
-      "monthYear": "MAY, 2025",
+      "day": "TUESDAY",
+      "date": "26",
+      "monthYear": "JAN, 2027",
       "muhurat": "MUHURAT",
       "time": "06:16 PM",
       "timeSuffix": "ONWARDS",
-      "venue": "THE GRAND TAJ",
-      "location": "JAIPUR, RAJASTHAN"
+      "venue": "DHOLARIYA SAMAJ",
+      "location": "MAJEVADI"
     },
 
     "opening": {
@@ -88,12 +88,12 @@
     "archedCard": {
       "shloka": "॥ ॐ श्री गणेशाय नमः ॥",
       "eyebrow": "A ROYAL INVITATION",
-      "title": "Amit & Aditi",
+      "title": "Amit & Apexa",
       "subtitle": "Together with their families",
       "description": "Joyfully invite you to celebrate the joyous union of love, laughter, and happily ever after as they begin their sacred journey.",
-      "date": "Sunday, May 25, 2025",
+      "date": "Tuesday, Jan 26, 2027",
       "time": "06:16 PM Onwards",
-      "venue": "Shri Ram Mandir ni Vadi, Majevadi",
+      "venue": "Dholariya Samaj, Majevadi",
       "footer": "CELEBRATION OF LOVE & TRADITION"
     },
 
@@ -174,54 +174,27 @@
         "badge": "Elder Blessings",
         "pairs": [
           {
-            "male": "Late Becharbhai Popatbhai Ponkiya",
-            "female": "Late Kamlaben Becharbhai Ponkiya",
+            "male": "Late Bavanjibhai Lavjibhai Rudani",
+            "female": "Late Devuben Bavanjibhai Rudani",
             "isLateMale": true,
             "isLateFemale": true
           },
           {
-            "male": "Late Dhirubhai Popatbhai Ponkiya",
-            "female": "Late Savitaben Dhirubhai Ponkiya",
+            "male": "Late Naranbhai Lavjibhai Rudani",
+            "female": "Late Rambhaben Naranbhai Rudani",
             "isLateMale": true,
             "isLateFemale": true
           },
           {
-            "male": "Shri Govindbhai Popatbhai Ponkiya",
-            "female": "Smt. Vijayaben Govindbhai Ponkiya"
+            "male": "Shri Harsukhbhai Bavanjibhai Rudani",
+            "female": "Smt. Rashilaben Harsukhbhai Rudani"
           },
           {
-            "male": "Shri Gopalbhai Popatbhai Ponkiya",
-            "female": "Smt. Manjulaben Gopalbhai Ponkiya"
+            "male": "Shri Bhanubhai Naranbhai Rudani",
+            "female": "Smt. Dhiriben Naranbhai Rudani"
           },
           {
-            "male": "Late Ramjibhai Becharbhai Ponkiya",
-            "female": "Smt. Anusuyaben Ramjibhai Ponkiya",
-            "isLateMale": true
-          },
-          {
-            "male": "Shri Jamanbhai Dhirubhai Ponkiya",
-            "female": "Smt. Sarlaben Jamanbhai Ponkiya"
-          },
-          {
-            "male": "Late Pravinbhai Dhirubhai Ponkiya",
-            "female": "Smt. Bhavanaben Pravinbhai Ponkiya",
-            "isLateMale": true
-          },
-          {
-            "male": "Shri Pareshbhai Govindbhai Ponkiya",
-            "female": "Smt. Harshaben Pareshbhai Ponkiya"
-          },
-          {
-            "male": "Shri Chiragbhai Gopalbhai Ponkiya",
-            "female": "Smt. Manishaben Chiragbhai Ponkiya"
-          },
-          {
-            "male": "Shri Pratikbhai Jamanbhai Ponkiya",
-            "female": "Smt. Mitalben Pratikbhai Ponkiya"
-          },
-          {
-            "male": "Shri Darshanbhai Ramjibhai Ponkiya",
-            "female": "Smt. Chandniben Darshanbhai Ponkiya"
+            "male": "Shri Arvindbhai Naranbhai Rudani"
           }
         ]
       },
@@ -230,10 +203,7 @@
         "subtitle": "Eagerly Awaiting Your Gracious Presence & Blessings",
         "badge": "Well-Wishers",
         "members": [
-          "Zalakbhai Pareshbhai Ponkiya",
-          "Kevalbhai Pravinbhai Ponkiya",
-          "Yugbhai Chiragbhai Ponkiya",
-          "Dhyeybhai Chiragbhai Ponkiya"
+          "Chiragbhai Bhanubhai Rudani"
         ]
       },
       "mosaal": {
@@ -242,12 +212,12 @@
         "badge": "Maternal Side",
         "members": [
           {
-            "name": "Shri Mohanbhai Karshanbhai Radadiya",
-            "village": "Mandlikpur"
+            "name": "Shri Mansukhbhai Mohanbhai Sidapara",
+            "village": "Zhalansar"
           },
           {
-            "name": "Shri Nandlalbhai Karshanbhai Radadiya",
-            "village": "Mandlikpur"
+            "name": "Shri Sureshbhai(Lakhubhai) Mohanbhai Sidapara",
+            "village": "Zhalansar"
           }
         ]
       },
@@ -257,20 +227,36 @@
         "badge": "Extended Family",
         "members": [
           {
-            "name": "Shri Yashkumar Rajubhai Usdadiya",
-            "village": "Zhalansar"
+            "name": "Nakshkumar Yogeshbhai Ramani",
+            "village": "Junagadh"
           },
           {
-            "name": "Shri Priyankkumar Shashikantbhai Jetani",
-            "village": "Surat"
+            "name": "Shri Bhaveshbhai Dhirubhai Talaviya",
+            "village": "Mendpara"
           },
           {
-            "name": "Shri Kunjkumar Rajubhai Usdadiya",
-            "village": "Zhalansar"
+            "name": "Shri Prafulbhai Amulal Trada",
+            "village": "Khambha"
           },
           {
-            "name": "Shri Dharmkumar Shashikantbhai Jetani",
-            "village": "Surat"
+            "name": "Shri Kiritbhai Amulal Trada",
+            "village": "Khambha"
+          },
+          {
+            "name": "Shri Udaybhai Rameshbhai Tarapara",
+            "village": "Mendpara"
+          },
+          {
+            "name": "Shri Umeshbhai Rameshbhai Tarapara",
+            "village": "Mendpara"
+          },
+          {
+            "name": "Smt Arjuben Jentibhai Satani",
+            "village": "Khirasra"
+          },
+          {
+            "name": "Smt Nehaben Jentibhai Satani",
+            "village": "Khirasra"
           }
         ]
       }
@@ -348,7 +334,7 @@
       "shubhLagnaSthal": {
         "badge": "Sacred Mandap",
         "tag": ":: શુભ લગ્ન સ્થળ ::",
-        "title": "Shri Sureshbhai Chhaganbhai Rakholiya",
+        "title": "Shri Sureshbhai Chhaganbhai Kapadiya",
         "subtitle": "Auspicious Family Residence & Mandap Pavilion",
         "addressLine1": "Kharawad Plot,",
         "addressLine2": "Behind Shyam Agro, Araniyala",
@@ -434,7 +420,7 @@
         "Vegan"
       ],
       "wishesLabel": "Message & Blessings for the Couple",
-      "wishesPlaceholder": "Share your prayers, love, or blessings for Nitesh & Kajal...",
+      "wishesPlaceholder": "Share your prayers, love, or blessings for Amit & Apexa...",
       "submitButton": "Send RSVP & Blessings",
       "submittingButton": "Submitting...",
       "successTitle": "Blessings Received with Immense Joy!",
@@ -450,8 +436,8 @@
 
     "footer": {
       "tagline": "With love, we invite you to celebrate with us.",
-      "couple": "Nitesh & Kajal",
-      "families": "Agarwal & Sharma Families",
+      "couple": "Amit & Apexa",
+      "families": "Rudani & Kapadiya Families",
       "contactHelp": "For travel assistance or questions, please reach out to the wedding concierge.",
       "credit": "Handcrafted with royal elegance for an unforgettable Indian wedding celebration."
     }
@@ -900,32 +886,32 @@
         "monogram": "K N"
       },
       "archedCard": {
-        "title": "Aditi & Amit",
-        "subtitle": "Together with the Rakholiya & Ponkiya families",
+        "title": "Apexa & Amit",
+        "subtitle": "Together with the Kapadiya & Rudani families",
         "venue": "Kharawad Plot, Araniyala (Ta. Mendarda)"
       },
       "familyTribute": {
         "sectionBadge": "— ✦ BRIDE SIDE • SACRED BONDS ✦ —",
         "sectionTitle": "Bride's Family & Well-Wishers",
-        "sectionSubtitle": "Cherishing the sacred blessings of the Rakholiya family elders and the warmth of beloved kin",
+        "sectionSubtitle": "Cherishing the sacred blessings of the Kapadiya family elders and the warmth of beloved kin",
         "snehadhin": {
           "title": "Snehadhin (સ્નેહાધીન)",
-          "subtitle": "Revered Elders & Couples — Rakholiya Family",
+          "subtitle": "Revered Elders & Couples — Kapadiya Family",
           "badge": "Elder Blessings",
           "pairs": [
             {
-              "male": "Late Chhaganbhai Rakholiya",
-              "female": "Late Elder Matriarch Rakholiya",
+              "male": "Late Kalyanbhai Kapadiya",
+              "female": "Late Elder Matriarch Kapadiya",
               "isLateMale": true,
               "isLateFemale": true
             },
             {
-              "male": "Shri Sureshbhai Chhaganbhai Rakholiya",
-              "female": "Smt. Bride's Mother Rakholiya"
+              "male": "Shri Sureshbhai Chhaganbhai Kapadiya",
+              "female": "Smt. Bride's Mother Kapadiya"
             },
             {
-              "male": "Shri Elder Uncle Rakholiya",
-              "female": "Smt. Elder Aunt Rakholiya"
+              "male": "Shri Elder Uncle Kapadiya",
+              "female": "Smt. Elder Aunt Kapadiya"
             }
           ]
         },
@@ -934,9 +920,9 @@
           "subtitle": "Eagerly Awaiting Your Gracious Presence — Bride's Kin",
           "badge": "Well-Wishers",
           "members": [
-            "Shri Brother Rakholiya",
-            "Shri Cousin Brother Rakholiya",
-            "All Rakholiya Family Members"
+            "Shri Brother Kapadiya",
+            "Shri Cousin Brother Kapadiya",
+            "All Kapadiya Family Members"
           ]
         },
         "mosaal": {
@@ -966,7 +952,7 @@
         "sectionBadge": "— ✦ BRIDE SIDE • SACRED INVOCATIONS ✦ —",
         "sectionTitle": "Tahuko & Namra Nivedan",
         "sectionSubtitle": "Sweet poetic verses from the bride's brothers and a heartfelt invitation from her loving sisters",
-        "familyBanner": "The Rakholiya family warmly awaits your auspicious arrival",
+        "familyBanner": "The Kapadiya family warmly awaits your auspicious arrival",
         "tahuko": {
           "badge": "Brothers' Call",
           "title": "Tahuko (:: ટહુકો ::)",
@@ -1001,11 +987,11 @@
         }
       },
       "rsvp": {
-        "wishesPlaceholder": "Share your prayers, love, or blessings for Kajal & Nitesh..."
+        "wishesPlaceholder": "Share your prayers, love, or blessings for Apexa & Amit..."
       },
       "footer": {
-        "couple": "Kajal & Nitesh",
-        "families": "Rakholiya & Ponkiya Families"
+        "couple": "Apexa & Amit",
+        "families": "Kapadiya & Ponkiya Families"
       }
     },
     "gu": {

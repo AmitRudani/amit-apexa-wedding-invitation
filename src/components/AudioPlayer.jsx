@@ -50,7 +50,14 @@ export const AudioPlayer = ({ autoPlayTrigger = false }) => {
       // Gentle acoustic bell / chime interval (Raag Yaman notes: Sa Re Ga Ma# Pa Dha Ni Sa)
       const ragaNotes = [293.66, 329.63, 369.99, 415.30, 440.00, 493.88, 554.37, 587.33]
       intervalRef.current = setInterval(() => {
-        if (!masterGainRef.current || masterGainRef.current.gain.value < 0.05) return
+        if (
+          document.hidden ||
+          ctx.state !== 'running' ||
+          !masterGainRef.current ||
+          masterGainRef.current.gain.value < 0.05
+        ) {
+          return
+        }
 
         const note = ragaNotes[Math.floor(Math.random() * ragaNotes.length)]
         const chimeOsc = ctx.createOscillator()
@@ -76,37 +83,72 @@ export const AudioPlayer = ({ autoPlayTrigger = false }) => {
     }
   }
 
+  const stopImmediately = () => {
+    const ctx = audioCtxRef.current
+    const masterGain = masterGainRef.current
+    if (masterGain && ctx) {
+      const now = ctx.currentTime
+      masterGain.gain.cancelScheduledValues(now)
+      masterGain.gain.setValueAtTime(0.0001, now)
+    }
+    if (ctx && ctx.state === 'running') {
+      ctx.suspend().catch(() => {})
+    }
+    setIsPlaying(false)
+  }
+
   const togglePlay = () => {
     if (!audioCtxRef.current) {
       initSynthAudio()
     }
 
-    if (audioCtxRef.current?.state === 'suspended') {
-      audioCtxRef.current.resume()
+    const ctx = audioCtxRef.current
+    const masterGain = masterGainRef.current
+
+    if (ctx?.state === 'suspended') {
+      ctx.resume()
     }
 
     if (isPlaying) {
-      if (masterGainRef.current && audioCtxRef.current) {
-        masterGainRef.current.gain.linearRampToValueAtTime(0.0001, audioCtxRef.current.currentTime + 0.8)
+      if (masterGain && ctx) {
+        const now = ctx.currentTime
+        masterGain.gain.cancelScheduledValues(now)
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now)
+        masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.8)
       }
       setIsPlaying(false)
     } else {
-      if (masterGainRef.current && audioCtxRef.current) {
-        masterGainRef.current.gain.linearRampToValueAtTime(0.35, audioCtxRef.current.currentTime + 1.2)
+      if (masterGain && ctx) {
+        const now = ctx.currentTime
+        masterGain.gain.cancelScheduledValues(now)
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now)
+        masterGain.gain.linearRampToValueAtTime(0.35, now + 1.2)
       }
       setIsPlaying(true)
     }
   }
 
-  // Trigger audio on user interaction if requested
+  // Trigger audio on user interaction only while tab is active
   useEffect(() => {
-    if (autoPlayTrigger && !isPlaying) {
+    if (autoPlayTrigger && !isPlaying && !document.hidden) {
       togglePlay()
     }
   }, [autoPlayTrigger])
 
+  // Stop sound immediately when switching tabs, minimizing, or sleeping the device
   useEffect(() => {
+    const handleVisibilityOrHide = () => {
+      if (document.hidden) {
+        stopImmediately()
+      }
+    }
+
+    document.addEventListener('visibilitychange', handleVisibilityOrHide)
+    window.addEventListener('pagehide', stopImmediately)
+
     return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityOrHide)
+      window.removeEventListener('pagehide', stopImmediately)
       if (intervalRef.current) clearInterval(intervalRef.current)
       if (audioCtxRef.current) audioCtxRef.current.close()
     }

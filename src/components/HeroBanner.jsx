@@ -118,85 +118,42 @@ export const HeroBanner = () => {
       {/* 4. ROYAL TYPOGRAPHY OVERLAY */}
       <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 text-center pt-28 pb-20 flex flex-col items-center justify-center">
         {/* Sacred Ganesh Invocation */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.2 }}
-          className="mb-3"
-        >
+        <div className="mb-3">
           <div className="flex justify-center mb-1">
             <LotusFlourish className="w-12 h-6 text-[#D8C4AC]" />
           </div>
           <p className="text-[11px] sm:text-xs uppercase tracking-[0.32em] text-[#C8A49F] font-serif-luxury font-semibold drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
             {content.invitation.ganeshMantra || '|| SHREE GANESHAY NAMAH ||'}
           </p>
-        </motion.div>
+        </div>
 
         {/* Celebration Tagline */}
-        <motion.p
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.4 }}
-          className="text-[10px] sm:text-[11.5px] uppercase tracking-[0.35em] text-[#D8C4AC] font-sans-refined drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mb-2"
-        >
+        <p className="text-[10px] sm:text-[11.5px] uppercase tracking-[0.35em] text-[#D8C4AC] font-sans-refined drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mb-2">
           {heroContent.celebration}
-        </motion.p>
+        </p>
 
         {/* Couple Names */}
-        <motion.h1
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.5 }}
-          className="text-4xl sm:text-6xl md:text-7xl font-royal tracking-widest text-[#EEE4DA] my-3 sm:my-4 drop-shadow-[0_6px_35px_rgba(0,0,0,0.98)]"
-        >
+        <h1 className="text-4xl sm:text-6xl md:text-7xl font-royal tracking-widest text-[#EEE4DA] my-3 sm:my-4 drop-shadow-[0_6px_35px_rgba(0,0,0,0.98)]">
           {firstPartner}{' '}
           <span className="text-[#C8A49F] font-script text-5xl sm:text-7xl md:text-8xl inline-block px-1 align-middle">
             &
           </span>{' '}
           {secondPartner}
-        </motion.h1>
+        </h1>
 
         {/* Ornate Divider */}
-        <motion.div
-          initial={{ opacity: 0, scaleX: 0 }}
-          animate={{ opacity: 1, scaleX: 1 }}
-          transition={{ duration: 1.0, delay: 0.7 }}
-          className="w-full max-w-xs mx-auto my-3"
-        >
+        <div className="w-full max-w-xs mx-auto my-3">
           <OrnateDivider className="w-full" />
-        </motion.div>
+        </div>
 
         {/* Tagline */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.0, delay: 0.8 }}
-          className="text-xs sm:text-sm font-serif-luxury italic text-[#D8C4AC] max-w-md mx-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] mb-5"
-        >
+        <p className="text-xs sm:text-sm font-serif-luxury italic text-[#D8C4AC] max-w-md mx-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
           "{heroContent.tagline}"
-        </motion.p>
-
-        {/* Event Date & Location Pill Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.9 }}
-          className="inline-flex items-center gap-2 px-5 sm:px-7 py-2 rounded-full bg-[#2A0609]/90 border border-[#D8C4AC]/60 backdrop-blur-md shadow-[0_10px_35px_rgba(0,0,0,0.85)]"
-        >
-          <span className="w-2 h-2 rounded-full bg-[#C8A49F] animate-pulse" />
-          <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-sans-refined text-[#EEE4DA] font-semibold">
-            {content.eventDetails.day} • {content.eventDetails.date} {content.eventDetails.monthYear} • {content.eventDetails.location}
-          </span>
-        </motion.div>
+        </p>
       </div>
 
       {/* 4. SCROLL DOWN TO INVITATION INDICATOR */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2, duration: 0.8 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 text-center pointer-events-auto"
-      >
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 text-center pointer-events-auto">
         <a
           href="#invitation"
           onClick={scrollToInvitation}
@@ -212,7 +169,7 @@ export const HeroBanner = () => {
             <ChevronDown className="w-5 h-5 text-[#C8A49F] group-hover:text-[#EEE4DA] transition-colors" />
           </motion.div>
         </a>
-      </motion.div>
+      </div>
     </section>
   )
 }
