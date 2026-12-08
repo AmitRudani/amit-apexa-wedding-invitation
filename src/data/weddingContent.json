@@ -2,6 +2,7 @@
   "meta": {
     "weddingDateISO": "2027-01-26T12:00:00+05:30",
     "coupleInitials": "AA",
+    "engagementSelectedGuests": [],
     "venueCoordinates": {
       "lat": 26.9855,
       "lng": 75.8513
@@ -312,6 +313,79 @@
       ]
     },
 
+    "ceremonyHexagons": {
+      "sectionTitle": "|| Mangalik Prasang ||",
+      "sectionSubtitle": "Groom Side • Auspicious Wedding Ceremonies",
+      "sideLabel": "Groom Side",
+      "ceremonies": [
+        {
+          "id": "engagement",
+          "onlySelectedGuest": true,
+          "title": "|| Engagement ||",
+          "shortName": "Engagement",
+          "tithiDay": "Posh Vad Bij, Sunday",
+          "date": "24/01/2027",
+          "time": "10:00 AM Onwards",
+          "venue": "Special Invitation • Groom Side"
+        },
+        {
+          "id": "sanjina-geet",
+          "title": "|| Sanjina Geet ||",
+          "shortName": "Sanjina Geet",
+          "tithiDay": "Posh Vad Bij, Sunday",
+          "date": "24/01/2027",
+          "time": "08:30 PM Onwards",
+          "venue": "Rudani Residence, Majevadi"
+        },
+        {
+          "id": "mandap-ropan",
+          "title": "|| Mandap Ropan ||",
+          "shortName": "Mandap Ropan",
+          "tithiDay": "Posh Vad Choth, Monday",
+          "date": "25/01/2027",
+          "time": "09:00 AM to 10:30 AM",
+          "venue": "Rudani Residence, Majevadi"
+        },
+        {
+          "id": "bhojan-samarambh",
+          "title": "|| Bhojan Samarambh ||",
+          "shortName": "Bhojan Samarambh",
+          "tithiDay": "Posh Vad Pancham, Tuesday",
+          "date": "26/01/2027",
+          "time": "11:30 AM to 02:00 PM",
+          "venue": "Shri Ram Mandir ni Vadi, Majevadi"
+        },
+        {
+          "id": "dandiya-ras",
+          "title": "|| Dandiya Ras ||",
+          "shortName": "Dandiya Ras",
+          "tithiDay": "Posh Vad Choth, Monday",
+          "date": "25/01/2027",
+          "time": "08:00 PM Onwards",
+          "venue": "Majevadi Celebration Ground"
+        },
+        {
+          "id": "jan-prasthan",
+          "brideExcluded": true,
+          "title": "|| Jan Prasthan ||",
+          "shortName": "Jan Prasthan",
+          "tithiDay": "Posh Vad Pancham, Tuesday",
+          "date": "26/01/2027",
+          "time": "02:30 PM Onwards",
+          "venue": "Departure from Majevadi to Araniyala"
+        },
+        {
+          "id": "hast-medap",
+          "title": "|| Hast Medap ||",
+          "shortName": "Hast Medap",
+          "tithiDay": "Posh Vad Pancham, Tuesday",
+          "date": "26/01/2027",
+          "time": "06:16 PM (Muhurat)",
+          "venue": "Araniyala (Ta. Mendarda)"
+        }
+      ]
+    },
+
     "venue": {
       "sectionBadge": "— ✦ SACRED WEDDING DESTINATIONS ✦ —",
       "sectionTitle": "Auspicious Wedding Venues",
@@ -484,18 +558,18 @@
     "couple": {
       "bride": "અપેક્ષા",
       "groom": "અમિત",
-      "monogram": "કે એન",
-      "brideTitle": "કાજલ શર્મા",
-      "groomTitle": "નિતેશ અગ્રવાલ",
+      "monogram": "એ એ",
+      "brideTitle": "અપેક્ષા શર્મા",
+      "groomTitle": "અમિત અગ્રવાલ",
       "brideBio": "સંસ્કારી, વિનમ્ર અને સંસ્કૃતિ તથા આધુનિક મૂલ્યોનો સુંદર સમન્વય ધરાવતી.",
       "groomBio": "પરિશ્રમી, પ્રેરણાદાયી અને પરિવાર પ્રત્યે સમર્પિત જીવનસાથી."
     },
 
     "parents": {
-      "brideFather": "શ્રી રાજેશ શર્મા",
-      "brideMother": "શ્રીમતી સુનિતા શર્મા",
-      "groomFather": "શ્રી સુરેશ અગ્રવાલ",
-      "groomMother": "શ્રીમતી પૂનમ અગ્રવાલ"
+      "brideFather": "શ્રી ગિરીશભાઈ કલ્યાણભાઈ કાપડિયા",
+      "brideMother": "શ્રીમતી નયનાબેન ગીરીશભાઈ કાપડીયા",
+      "groomFather": "શ્રી હરસુખભાઈ બાવનજીભાઈ રૂડાણી",
+      "groomMother": "શ્રીમતી રશિલાબેન હરસુખભાઈ રૂડાણી"
     },
 
     "eventDetails": {
@@ -605,54 +679,27 @@
         "badge": "વડીલોના આશીર્વાદ",
         "pairs": [
           {
-            "male": "સ્વ. બેચરભાઈ પોપટભાઈ પોંકિયા",
-            "female": "સ્વ. કમળાબેન બેચરભાઈ પોંકિયા",
+            "male": "સ્વ. બાવનજીભાઈ લવજીભાઈ રૂડાણી",
+            "female": "સ્વ. દેવુબેન બાવનજીભાઈ રૂડાણી",
             "isLateMale": true,
             "isLateFemale": true
           },
           {
-            "male": "સ્વ. ધીરૂભાઈ પોપટભાઈ પોંકિયા",
-            "female": "સ્વ. સવિતાબેન ધીરૂભાઈ પોંકિયા",
+            "male": "સ્વ. નારણભાઈ લવજીભાઈ રૂડાણી",
+            "female": "સ્સ્વ. રંભાબેન નારણભાઈ રૂડાણી",
             "isLateMale": true,
             "isLateFemale": true
           },
           {
-            "male": "શ્રી ગોવિંદભાઈ પોપટભાઈ પોંકિયા",
-            "female": "અ.સૌ. વિજયાબેન ગોવિંદભાઈ પોંકિયા"
+            "male": "શ્રી હરસુખભાઈ બાવનજીભાઈ રૂડાણી",
+            "female": "અ.સૌ. રસીલાબેન હરસુખભાઈ રૂડાણી"
           },
           {
-            "male": "શ્રી ગોપાલભાઈ પોપટભાઈ પોંકિયા",
-            "female": "અ.સૌ. મંજુલાબેન ગોપાલભાઈ પોંકિયા"
+            "male": "શ્રી ભનુભાઈ નારણભાઈ રૂડાણી",
+            "female": "અ.સૌ. ધીરીબેન ભનુભાઈ રૂડાણી"
           },
           {
-            "male": "સ્વ. રામજીભાઈ બેચરભાઈ પોંકિયા",
-            "female": "ગં.સ્વ. અનસુયાબેન રામજીભાઈ પોંકિયા",
-            "isLateMale": true
-          },
-          {
-            "male": "શ્રી જમનભાઈ ધીરૂભાઈ પોંકિયા",
-            "female": "અ.સૌ. સરલાબેન જમનભાઈ પોંકિયા"
-          },
-          {
-            "male": "સ્વ. પ્રવિણભાઈ ધીરૂભાઈ પોંકિયા",
-            "female": "ગં.સ્વ. ભાવનાબેન પ્રવિણભાઈ પોંકિયા",
-            "isLateMale": true
-          },
-          {
-            "male": "શ્રી પરેશભાઈ ગોવિંદભાઈ પોંકિયા",
-            "female": "અ.સૌ. હર્ષાબેન પરેશભાઈ પોંકિયા"
-          },
-          {
-            "male": "શ્રી ચિરાગભાઈ ગોપાલભાઈ પોંકિયા",
-            "female": "અ.સૌ. મનીષાબેન ચિરાગભાઈ પોંકિયા"
-          },
-          {
-            "male": "શ્રી પ્રતિકભાઈ જમનભાઈ પોંકિયા",
-            "female": "અ.સૌ. મિતલબેન પ્રતિકભાઈ પોંકિયા"
-          },
-          {
-            "male": "શ્રી દર્શનભાઈ રામજીભાઈ પોંકિયા",
-            "female": "અ.સૌ. ચાંદનીબેન દર્શનભાઈ પોંકિયા"
+            "male": "શ્રી અરવિંદભાઈ નારણભાઈ રૂડાણી"
           }
         ]
       },
@@ -661,10 +708,7 @@
         "subtitle": "આપના આગમનની પ્રતીક્ષામાં ઉત્સુક સ્નેહીજનો",
         "badge": "શુભેચ્છકો",
         "members": [
-          "ઝલકભાઈ પરેશભાઈ પોંકિયા",
-          "કેવલભાઈ પ્રવીણભાઈ પોંકિયા",
-          "યુગભાઈ ચિરાગભાઈ પોંકિયા",
-          "ધ્યેયભાઈ ચિરાગભાઈ પોંકિયા"
+          "ચિરાગ ભનુભાઈ રૂડાણી"
         ]
       },
       "mosaal": {
@@ -673,12 +717,12 @@
         "badge": "મોસાળ",
         "members": [
           {
-            "name": "શ્રી મોહનભાઈ કરશનભાઈ રાદડિયા",
-            "village": "મંડલીકપૂર"
+            "name": "શ્રી મનસુખભાઈ મોહનભાઈ સીદપરા",
+            "village": "ઝાલણસર"
           },
           {
-            "name": "શ્રી નંદલાલભાઈ કરશનભાઈ રાદડિયા",
-            "village": "મંડલીકપૂર"
+            "name": "શ્રી લખુભાઈ મોહનભાઈ સીદપરા",
+            "village": "ઝાલણસર"
           }
         ]
       },
@@ -688,20 +732,32 @@
         "badge": "ભાણેજ પરિવાર",
         "members": [
           {
-            "name": "શ્રી યશકુમાર રાજુભાઈ ઉસદડીયા",
-            "village": "ઝાલણસર"
+            "name": "શ્રી ભાવેશભાઇ ધીરૂભાઇ તળાવીયા",
+            "village": "મેંદપરા"
           },
           {
-            "name": "શ્રી પ્રિયંકકુમાર શશીકાંતભાઈ જેતાણી",
-            "village": "સુરત"
+            "name": "શ્રી પ્રફુલભાઈ અમુલાલ ત્રાડા",
+            "village": "ખાંભા"
           },
           {
-            "name": "શ્રી કુંજકુમાર રાજુભાઈ ઉસદડીયા",
-            "village": "ઝાલણસર"
+            "name": "શ્રી કિરીટભાઈ અમુલાલ ત્રાડા",
+            "village": "ખાંભા"
           },
           {
-            "name": "શ્રી ધર્મકુમાર શશીકાંતભાઈ જેતાણી",
-            "village": "સુરત"
+            "name": "શ્રી ઉદયભાઈ રમેશભાઈ તારાપરા",
+            "village": "મેંદપરા"
+          },
+          {
+            "name": "શ્રી ઉમેશભાઈ રમેશભાઈ તારાપરા",
+            "village": "મેંદપરા"
+          },
+          {
+            "name": "કુ. આરજુબેન જેન્તીભાઈ સતાણી",
+            "village": "ખીરસરા"
+          },
+          {
+            "name": "કુ. નેહાબેન જેન્તીભાઈ સતાણી",
+            "village": "ખીરસરા"
           }
         ]
       }
@@ -720,7 +776,7 @@
           "મારા ભાઈના લગ્નમાં, બની ઠનીને ફાઇન..."
         ],
         "members": [
-          "ઝલક", "કેવલ", "યુગ", "ધ્યેય", "ધ્યાન", "કુંજ", "ધર્મ", "છીત"
+          "નિરજા", "નક્ષ", "ખ્યાત"
         ]
       },
       "namraNivedan": {
@@ -732,7 +788,7 @@
           "મંગલ પ્રસંગ છે અમ ગૃહે પ્રેમથી પધારજો..."
         ],
         "members": [
-          "આરતી", "સારથી", "ક્રિષ્ના", "નંદની", "અવંતી", "કાલિન્દી", "ખુશી"
+          "નિરજા", "નક્ષ", "ખ્યાત"
         ]
       }
     },
@@ -746,6 +802,79 @@
         { "id": "sangeet", "name": "સંગીત સંધ્યા" },
         { "id": "wedding", "name": "શુભ લગ્ન / મુહૂર્ત" },
         { "id": "reception", "name": "સ્વાગત સમારંભ (રિસેપ્શન)" }
+      ]
+    },
+
+    "ceremonyHexagons": {
+      "sectionTitle": "|| માંગલિક પ્રસંગ ||",
+      "sectionSubtitle": "વર પક્ષ • મંગલ લગ્ન પ્રસંગો",
+      "sideLabel": "વર પક્ષ",
+      "ceremonies": [
+        {
+          "id": "engagement",
+          "onlySelectedGuest": true,
+          "title": "|| સગાઈ પ્રસંગ ||",
+          "shortName": "સગાઈ પ્રસંગ",
+          "tithiDay": "પોષ વદ બીજ રવિવારે",
+          "date": "તા. ૨૪/૦૧/૨૦૨૭",
+          "time": "સવારે ૧૦:૦૦ કલાકે",
+          "venue": "ખાસ આમંત્રિત સ્નેહીજનો માટે • વર પક્ષ"
+        },
+        {
+          "id": "sanjina-geet",
+          "title": "|| સાંજીના ગીત ||",
+          "shortName": "સાંજીના ગીત",
+          "tithiDay": "પોષ વદ બીજ રવિવારે",
+          "date": "તા. ૨૪/૦૧/૨૦૨૭",
+          "time": "રાત્રે ૮:૩૦ કલાકે",
+          "venue": "રૂદાણી નિવાસ, મજેવડી"
+        },
+        {
+          "id": "mandap-ropan",
+          "title": "|| મંડપ રોપણ ||",
+          "shortName": "મંડપ રોપણ",
+          "tithiDay": "પોષ વદ ચોથ સોમવારે",
+          "date": "તા. ૨૫/૦૧/૨૦૨૭",
+          "time": "સવારે ૯:૦૦ થી ૧૦:૩૦ કલાકે",
+          "venue": "રૂદાણી નિવાસ, મજેવડી"
+        },
+        {
+          "id": "bhojan-samarambh",
+          "title": "|| ભોજન સમારંભ ||",
+          "shortName": "ભોજન સમારંભ",
+          "tithiDay": "પોષ વદ પાંચમ મંગળવારે",
+          "date": "તા. ૨૬/૦૧/૨૦૨૭",
+          "time": "બપોરે ૧૧:૩૦ થી ૨:૦૦ કલાકે",
+          "venue": "શ્રી રામ મંદિરની વાડી, મજેવડી"
+        },
+        {
+          "id": "dandiya-ras",
+          "title": "|| દાંડિયા રાસ ||",
+          "shortName": "દાંડિયા રાસ",
+          "tithiDay": "પોષ વદ ચોથ સોમવારે",
+          "date": "તા. ૨૫/૦૧/૨૦૨૭",
+          "time": "રાત્રે ૮:૦૦ કલાકે",
+          "venue": "મજેવડી ઉત્સવ મેદાન"
+        },
+        {
+          "id": "jan-prasthan",
+          "brideExcluded": true,
+          "title": "|| જાન પ્રસ્થાન ||",
+          "shortName": "જાન પ્રસ્થાન",
+          "tithiDay": "પોષ વદ પાંચમ મંગળવારે",
+          "date": "તા. ૨૬/૦૧/૨૦૨૭",
+          "time": "બપોરે ૨:૩૦ કલાકે",
+          "venue": "મજેવડી થી અરણિયાળા"
+        },
+        {
+          "id": "hast-medap",
+          "title": "|| હસ્તમેળાપ ||",
+          "shortName": "હસ્તમેળાપ",
+          "tithiDay": "પોષ વદ પાંચમ મંગળવારે",
+          "date": "તા. ૨૬/૦૧/૨૦૨૭",
+          "time": "સાંજે ૬:૧૬ કલાકે",
+          "venue": "અરણિયાળા (તા. મેંદરડા)"
+        }
       ]
     },
 
@@ -986,6 +1115,68 @@
           ]
         }
       },
+      "ceremonyHexagons": {
+        "sectionTitle": "|| Mangalik Prasang ||",
+        "sectionSubtitle": "Bride Side • Auspicious Wedding Ceremonies",
+        "sideLabel": "Bride Side",
+        "ceremonies": [
+          {
+            "id": "engagement",
+            "onlySelectedGuest": true,
+            "title": "|| Engagement ||",
+            "shortName": "Engagement",
+            "tithiDay": "Posh Vad Bij, Sunday",
+            "date": "24/01/2027",
+            "time": "10:00 AM Onwards",
+            "venue": "Special Invitation • Bride Side"
+          },
+          {
+            "id": "sanjina-geet",
+            "title": "|| Sanjina Geet ||",
+            "shortName": "Sanjina Geet",
+            "tithiDay": "Posh Vad Bij, Sunday",
+            "date": "24/01/2027",
+            "time": "08:00 PM Onwards",
+            "venue": "Kapadiya Residence, Araniyala"
+          },
+          {
+            "id": "mandap-ropan",
+            "title": "|| Mandap Ropan ||",
+            "shortName": "Mandap Ropan",
+            "tithiDay": "Posh Vad Choth, Monday",
+            "date": "25/01/2027",
+            "time": "08:45 AM to 10:15 AM",
+            "venue": "Kapadiya Residence, Araniyala"
+          },
+          {
+            "id": "bhojan-samarambh",
+            "title": "|| Bhojan Samarambh ||",
+            "shortName": "Bhojan Samarambh",
+            "tithiDay": "Posh Vad Pancham, Tuesday",
+            "date": "26/01/2027",
+            "time": "12:00 PM to 02:30 PM",
+            "venue": "Kapadiya Wedding Pavilion, Araniyala"
+          },
+          {
+            "id": "dandiya-ras",
+            "title": "|| Dandiya Ras ||",
+            "shortName": "Dandiya Ras",
+            "tithiDay": "Posh Vad Choth, Monday",
+            "date": "25/01/2027",
+            "time": "08:30 PM Onwards",
+            "venue": "Araniyala Celebration Courtyard"
+          },
+          {
+            "id": "hast-medap",
+            "title": "|| Hast Medap ||",
+            "shortName": "Hast Medap",
+            "tithiDay": "Posh Vad Pancham, Tuesday",
+            "date": "26/01/2027",
+            "time": "06:16 PM (Muhurat)",
+            "venue": "Kharawad Plot, Araniyala (Ta. Mendarda)"
+          }
+        ]
+      },
       "rsvp": {
         "wishesPlaceholder": "Share your prayers, love, or blessings for Apexa & Amit..."
       },
@@ -1089,6 +1280,68 @@
             "બહેન ૧", "બહેન ૨", "બહેન ૩"
           ]
         }
+      },
+      "ceremonyHexagons": {
+        "sectionTitle": "|| માંગલિક પ્રસંગ ||",
+        "sectionSubtitle": "કન્યા પક્ષ • મંગલ લગ્ન પ્રસંગો",
+        "sideLabel": "કન્યા પક્ષ",
+        "ceremonies": [
+          {
+            "id": "engagement",
+            "onlySelectedGuest": true,
+            "title": "|| સગાઈ પ્રસંગ ||",
+            "shortName": "સગાઈ પ્રસંગ",
+            "tithiDay": "પોષ વદ બીજ રવિવારે",
+            "date": "તા. ૨૪/૦૧/૨૦૨૭",
+            "time": "સવારે ૧૦:૦૦ કલાકે",
+            "venue": "ખાસ આમંત્રિત સ્નેહીજનો માટે • કન્યા પક્ષ"
+          },
+          {
+            "id": "sanjina-geet",
+            "title": "|| સાંજીના ગીત ||",
+            "shortName": "સાંજીના ગીત",
+            "tithiDay": "પોષ વદ બીજ રવિવારે",
+            "date": "તા. ૨૪/૦૧/૨૦૨૭",
+            "time": "રાત્રે ૮:૦૦ કલાકે",
+            "venue": "કાપડીયા નિવાસ, અરણિયાળા"
+          },
+          {
+            "id": "mandap-ropan",
+            "title": "|| મંડપ રોપણ ||",
+            "shortName": "મંડપ રોપણ",
+            "tithiDay": "પોષ વદ ચોથ સોમવારે",
+            "date": "તા. ૨૫/૦૧/૨૦૨૭",
+            "time": "સવારે ૮:૪૫ થી ૧૦:૧૫ કલાકે",
+            "venue": "કાપડીયા નિવાસ, અરણિયાળા"
+          },
+          {
+            "id": "bhojan-samarambh",
+            "title": "|| ભોજન સમારંભ ||",
+            "shortName": "ભોજન સમારંભ",
+            "tithiDay": "પોષ વદ પાંચમ મંગળવારે",
+            "date": "તા. ૨૬/૦૧/૨૦૨૭",
+            "time": "બપોરે ૧૨:૦૦ થી ૨:૩૦ કલાકે",
+            "venue": "શુભ મંડપ સ્થળ, અરણિયાળા"
+          },
+          {
+            "id": "dandiya-ras",
+            "title": "|| દાંડિયા રાસ ||",
+            "shortName": "દાંડિયા રાસ",
+            "tithiDay": "પોષ વદ ચોથ સોમવારે",
+            "date": "તા. ૨૫/૦૧/૨૦૨૭",
+            "time": "રાત્રે ૮:૩૦ કલાકે",
+            "venue": "અરણિયાળા ઉત્સવ પરિસર"
+          },
+          {
+            "id": "hast-medap",
+            "title": "|| હસ્તમેળાપ ||",
+            "shortName": "હસ્તમેળાપ",
+            "tithiDay": "પોષ વદ પાંચમ મંગળવારે",
+            "date": "તા. ૨૬/૦૧/૨૦૨૭",
+            "time": "સાંજે ૬:૧૬ કલાકે",
+            "venue": "ખરાવાડ પ્લોટ, અરણિયાળા (તા. મેંદરડા)"
+          }
+        ]
       },
       "rsvp": {
         "wishesPlaceholder": "અપેક્ષા અને અમિત માટે આપના સ્નેહભર્યા આશીર્વાદ અહીં લખો..."

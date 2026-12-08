@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react'
 import weddingData from '../data/weddingContent.json'
-import { getSiteContextFromLocation } from '../utils/guestName'
+import { getSiteContextFromLocation, isGuestSelectedForEngagement } from '../utils/guestName'
 import { transliterateToGujarati } from '../utils/transliterateGujarati'
 
 const LanguageContext = createContext(null)
@@ -68,7 +68,15 @@ export const LanguageProvider = ({ children }) => {
     document.documentElement.lang = language === 'gu' ? 'gu' : 'en'
   }, [language])
 
-  const { side, isBrideSide, guestName: rawGuestName } = siteContext
+  const { side, isBrideSide, hasEngagementFlag, guestName: rawGuestName } = siteContext
+
+  const isSelectedForEngagement = useMemo(() => {
+    return isGuestSelectedForEngagement({
+      hasEngagementFlag,
+      rawGuestName,
+      selectedGuests: weddingData.meta?.engagementSelectedGuests || []
+    })
+  }, [hasEngagementFlag, rawGuestName])
 
   const guestName = useMemo(() => {
     if (!rawGuestName) return null
@@ -128,6 +136,7 @@ export const LanguageProvider = ({ children }) => {
     isGujarati: language === 'gu',
     side,
     isBrideSide,
+    isSelectedForEngagement,
     guestName,
     rawGuestName
   }

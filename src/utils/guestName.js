@@ -46,23 +46,27 @@ export function formatGuestName(raw) {
     .join(' ')
 }
 
+const ENGAGEMENT_TOKENS = new Set(['engagement', 'vip', 'sagai'])
+
+function isTruthyQueryFlag(params, key) {
+  if (!params.has(key)) return false
+  const val = (params.get(key) || '').trim().toLowerCase()
+  return val !== '0' && val !== 'false' && val !== 'no'
+}
+
 /**
  * Extracts active wedding side ('groom' | 'bride'), optional URL-specified language
- * ('en' | 'gu' | null), and optional personalized guest name from the URL.
+ * ('en' | 'gu' | null), optional engagement unlock flag, and optional guest name.
  *
  * Examples:
- * - /                           -> { side: 'groom', isBrideSide: false, lang: null, guestName: null }
- * - /ramnikbhai                 -> { side: 'groom', isBrideSide: false, lang: null, guestName: 'Ramnikbhai' }
- * - /gu/ramnikbhai              -> { side: 'groom', isBrideSide: false, lang: 'gu', guestName: 'Ramnikbhai' }
- * - /en/ramnikbhai              -> { side: 'groom', isBrideSide: false, lang: 'en', guestName: 'Ramnikbhai' }
- * - /bride/gu/ramnikbhai        -> { side: 'bride', isBrideSide: true,  lang: 'gu', guestName: 'Ramnikbhai' }
- * - /gu/bride/ramnikbhai        -> { side: 'bride', isBrideSide: true,  lang: 'gu', guestName: 'Ramnikbhai' }
- * - /bride/ramnikbhai?lang=en   -> { side: 'bride', isBrideSide: true,  lang: 'en', guestName: 'Ramnikbhai' }
- * - /groom/thaltejbhai?lang=en  -> { side: 'groom', isBrideSide: false, lang: 'en', guestName: 'Thaltejbhai' }
+ * - /                           -> { side: 'groom', isBrideSide: false, lang: null, hasEngagementFlag: false, guestName: null }
+ * - /ramnikbhai                 -> { side: 'groom', isBrideSide: false, lang: null, hasEngagementFlag: false, guestName: 'Ramnikbhai' }
+ * - /groom/engagement/en/guest  -> { side: 'groom', isBrideSide: false, lang: 'en', hasEngagementFlag: true,  guestName: 'Guest' }
+ * - /bride/gu/guest?engagement=1-> { side: 'bride', isBrideSide: true,  lang: 'gu', hasEngagementFlag: true,  guestName: 'Guest' }
  */
 export function getSiteContextFromLocation(loc = typeof window !== 'undefined' ? window.location : null) {
   if (!loc) {
-    return { side: 'groom', isBrideSide: false, lang: null, guestName: null }
+    return { side: 'groom', isBrideSide: false, lang: null, hasEngagementFlag: false, guestName: null }
   }
 
   const params = new URLSearchParams(loc.search || '')
@@ -75,10 +79,15 @@ export function getSiteContextFromLocation(loc = typeof window !== 'undefined' ?
     else if (params.has('en') || params.has('english')) lang = 'en'
   }
 
+  let hasEngagementFlag =
+    isTruthyQueryFlag(params, 'engagement') ||
+    isTruthyQueryFlag(params, 'vip') ||
+    isTruthyQueryFlag(params, 'sagai')
+
   const pathname = (loc.pathname || '').replace(/^\/+|\/+$/g, '')
   const segments = pathname ? pathname.split('/').filter(Boolean) : []
 
-  // Consume leading side/lang tokens in any order (e.g. /bride/gu/name or /gu/bride/name)
+  // Consume leading side/lang/engagement tokens in any order
   let startIdx = 0
   while (startIdx < segments.length) {
     const token = segments[startIdx].toLowerCase()
@@ -87,6 +96,9 @@ export function getSiteContextFromLocation(loc = typeof window !== 'undefined' ?
       startIdx++
     } else if (token === 'groom') {
       if (sideParam !== 'bride') side = 'groom'
+      startIdx++
+    } else if (ENGAGEMENT_TOKENS.has(token)) {
+      hasEngagementFlag = true
       startIdx++
     } else {
       const matchedLang = parseLangValue(token)
@@ -100,12 +112,18 @@ export function getSiteContextFromLocation(loc = typeof window !== 'undefined' ?
   }
 
   let endIdx = segments.length
-  // Also allow trailing lang token when guest name comes before it (e.g. /ramnikbhai/gu)
-  if (endIdx - startIdx >= 2) {
-    const trailingLang = parseLangValue(segments[endIdx - 1])
+  // Consume trailing lang or engagement tokens (e.g. /ramnikbhai/gu or /ramnikbhai/engagement)
+  while (endIdx > startIdx) {
+    const tail = segments[endIdx - 1].toLowerCase()
+    const trailingLang = parseLangValue(tail)
     if (trailingLang) {
       if (!lang) lang = trailingLang
       endIdx--
+    } else if (ENGAGEMENT_TOKENS.has(tail)) {
+      hasEngagementFlag = true
+      endIdx--
+    } else {
+      break
     }
   }
 
@@ -126,8 +144,25 @@ export function getSiteContextFromLocation(loc = typeof window !== 'undefined' ?
     side,
     isBrideSide: side === 'bride',
     lang,
+    hasEngagementFlag,
     guestName
   }
+}
+
+function normalizeGuestKey(val) {
+  return String(val || '')
+    .toLowerCase()
+    .replace(/[-_+]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export function isGuestSelectedForEngagement({ hasEngagementFlag, rawGuestName, selectedGuests = [] }) {
+  if (hasEngagementFlag) return true
+  if (!rawGuestName || !Array.isArray(selectedGuests) || selectedGuests.length === 0) return false
+  const normalizedGuest = normalizeGuestKey(rawGuestName)
+  if (!normalizedGuest) return false
+  return selectedGuests.some((entry) => normalizeGuestKey(entry) === normalizedGuest)
 }
 
 export function getGuestNameFromLocation(loc) {
