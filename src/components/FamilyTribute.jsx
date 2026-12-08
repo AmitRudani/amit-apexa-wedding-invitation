@@ -75,47 +75,142 @@ export const FamilyTribute = () => {
   const darshanabhilashi = tribute.darshanabhilashi || {}
   const mosaal = tribute.mosaal || {}
   const bhanej = tribute.bhanej || {}
+  const jamai = tribute.jamai || {}
 
-  const pairs = snehadhin.pairs || []
-  const darshanaMembers = darshanabhilashi.members || []
-  const mosaalMembers = mosaal.members || []
-  const bhanejMembers = bhanej.members || []
-
-  const snehadhinCount = pairs.length
-  const darshanaCount = darshanaMembers.length
-  const mosaalCount = mosaalMembers.length
-  const bhanejCount = bhanejMembers.length
-  const totalCount = snehadhinCount + darshanaCount + mosaalCount + bhanejCount
-
-  const tabOptions = [
-    { id: 'all', label: isGujarati ? 'સર્વ સ્વજનો' : 'All Family', count: totalCount },
-    { id: 'snehadhin', label: snehadhin.badge || (isGujarati ? 'સ્નેહાધીન' : 'Snehadhin'), count: snehadhinCount },
-    { id: 'darshanabhilashi', label: darshanabhilashi.badge || (isGujarati ? 'દર્શનાભિલાષી' : 'Darshanabhilashi'), count: darshanaCount },
-    { id: 'mosaal', label: mosaal.badge || (isGujarati ? 'મોસાળ પક્ષ' : 'Mosaal Paksh'), count: mosaalCount },
-    { id: 'bhanej', label: bhanej.badge || (isGujarati ? 'ભાણેજ પક્ષ' : 'Bhanej Paksh'), count: bhanejCount },
-  ]
+  // Capitalize every English word cleanly for the 5 Paksh sections only (leaving Gujarati text untouched)
+  const formatPakshName = (value) => {
+    if (isGujarati || typeof value !== 'string') return value || ''
+    return value.replace(/[a-zA-Z]+/g, (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+  }
 
   const normalizeMember = (item) => {
     if (typeof item === 'string') {
-      return { name: item, village: '' }
+      return { name: formatPakshName(item.trim()), village: '', isLate: false }
     }
     return {
-      name: item?.name || item?.title || '',
-      village: item?.village || item?.city || item?.location || ''
+      name: formatPakshName((item?.name || item?.title || '').trim()),
+      village: formatPakshName((item?.village || item?.city || item?.location || '').trim()),
+      isLate: Boolean(item?.isLate)
     }
   }
 
   const normalizePair = (pair) => {
     if (typeof pair === 'string') {
-      return { male: pair, female: '', isLateMale: false, isLateFemale: false }
+      return { male: formatPakshName(pair.trim()), female: '', isLateMale: false, isLateFemale: false }
     }
     return {
-      male: pair.male || pair.husband || pair.name || '',
-      female: pair.female || pair.wife || '',
-      isLateMale: Boolean(pair.isLateMale || pair.isLate),
-      isLateFemale: Boolean(pair.isLateFemale || pair.isLate)
+      male: formatPakshName((pair?.male || pair?.husband || pair?.name || '').trim()),
+      female: formatPakshName((pair?.female || pair?.wife || '').trim()),
+      isLateMale: Boolean(pair?.isLateMale || pair?.isLate),
+      isLateFemale: Boolean(pair?.isLateFemale || pair?.isLate)
     }
   }
+
+  const filterNonEmptyMembers = (list) =>
+    (Array.isArray(list) ? list : [])
+      .map(normalizeMember)
+      .filter((m) => m.name.length > 0)
+
+  const pairs = (Array.isArray(snehadhin.pairs) ? snehadhin.pairs : [])
+    .map(normalizePair)
+    .filter((p) => p.male.length > 0 || p.female.length > 0)
+  const individualSnehadhin = filterNonEmptyMembers(snehadhin.members)
+  const useIndividualSnehadhin = individualSnehadhin.length > 0
+
+  const darshanaMembers = filterNonEmptyMembers(darshanabhilashi.members)
+  const mosaalMembers = filterNonEmptyMembers(mosaal.members)
+  const bhanejMembers = filterNonEmptyMembers(bhanej.members)
+  const jamaiMembers = filterNonEmptyMembers(jamai.members)
+
+  const snehadhinCount = useIndividualSnehadhin ? individualSnehadhin.length : pairs.length
+
+  const supportingSections = [
+    {
+      id: 'darshanabhilashi',
+      data: darshanabhilashi,
+      members: darshanaMembers,
+      defaultBadge: isGujarati ? 'આગમન પ્રતીક્ષક' : 'Well-Wishers',
+      defaultTitle: isGujarati ? 'દર્શનાભિલાષી' : 'દર્શનાભિલાષી (Darshanabhilashi)',
+      defaultSubtitle: isGujarati ? 'સ્નેહાળ સ્વજનો અને યુવા વર્ગ' : 'Seekers of Your Gracious Presence',
+      defaultFooter: isGujarati ? 'આપના શુભ આગમનની મીઠી પ્રતીક્ષામાં...' : 'Warmly looking forward to welcoming you...',
+      fallbackMemberBadge: isGujarati ? 'શુભેચ્છક' : 'Well-Wisher',
+      useLocationIcon: false,
+      delay: 0.05
+    },
+    {
+      id: 'mosaal',
+      data: mosaal,
+      members: mosaalMembers,
+      defaultBadge: isGujarati ? 'માતૃ પક્ષ' : 'Maternal Side',
+      defaultTitle: isGujarati ? 'મોસાળ પક્ષ' : 'મોસાળ પક્ષ (Mosaal Paksh)',
+      defaultSubtitle: isGujarati ? 'માતૃપક્ષના આદરણીય સ્વજનો' : 'Maternal Family Relations',
+      defaultFooter: isGujarati ? 'મોસાળ પક્ષ તરફથી વ્હાલભરી શુભકામનાઓ' : 'With warm wishes from Mosaal family',
+      fallbackMemberBadge: '',
+      useLocationIcon: true,
+      delay: 0.1
+    },
+    {
+      id: 'bhanej',
+      data: bhanej,
+      members: bhanejMembers,
+      defaultBadge: isGujarati ? 'ભાણેજ પરિવાર' : 'Extended Kin',
+      defaultTitle: isGujarati ? 'ભાણેજ પક્ષ' : 'ભાણેજ પક્ષ (Bhanej Paksh)',
+      defaultSubtitle: isGujarati ? 'ભાણેજ અને પરિવારજનો' : "Sister's Family & Extended Relations",
+      defaultFooter: isGujarati ? 'ભાણેજ પરિવારજનોનો વ્હાલભર્યો સ્નેહાળ સંગાથ' : 'Warm greetings from extended families',
+      fallbackMemberBadge: '',
+      useLocationIcon: true,
+      delay: 0.15
+    },
+    {
+      id: 'jamai',
+      data: jamai,
+      members: jamaiMembers,
+      defaultBadge: isGujarati ? 'જમાઈ પરિવાર' : 'Sons-in-Law',
+      defaultTitle: isGujarati ? 'જમાઈ પક્ષ' : 'જમાઈ પક્ષ (Jamai Paksh)',
+      defaultSubtitle: isGujarati ? 'આદરણીય જમાઈરાજ અને પરિવારજનો' : "Respected Sons-in-Law & Beloved Sisters' Families",
+      defaultFooter: isGujarati ? 'જમાઈ પક્ષ તરફથી હાર્દિક શુભેચ્છાઓ અને સ્નેહ' : 'With warm blessings and love from Jamai family',
+      fallbackMemberBadge: '',
+      useLocationIcon: true,
+      delay: 0.2
+    }
+  ]
+
+  const visibleSupportingSections = supportingSections.filter((sec) => sec.members.length > 0)
+
+  const pakshTabs = [
+    {
+      id: 'snehadhin',
+      label: tribute.categories?.snehadhin || snehadhin.badge || (isGujarati ? 'સ્નેહાધીન' : 'Snehadhin'),
+      count: snehadhinCount
+    },
+    ...visibleSupportingSections.map((sec) => ({
+      id: sec.id,
+      label: tribute.categories?.[sec.id] || sec.data.badge || sec.defaultBadge,
+      count: sec.members.length
+    }))
+  ].filter((tab) => tab.count > 0)
+
+  const totalCount = pakshTabs.reduce((sum, t) => sum + t.count, 0)
+
+  if (totalCount === 0) {
+    return null
+  }
+
+  const tabOptions = [
+    ...(pakshTabs.length > 1
+      ? [{ id: 'all', label: tribute.categories?.all || (isGujarati ? 'સર્વ સ્વજનો' : 'All Family'), count: totalCount }]
+      : []),
+    ...pakshTabs
+  ]
+
+  const currentTab = tabOptions.some((t) => t.id === activeTab) ? activeTab : tabOptions[0].id
+
+  const supportingGridClass =
+    currentTab !== 'all' || visibleSupportingSections.length === 1
+      ? 'grid grid-cols-1 max-w-2xl mx-auto gap-6 sm:gap-8'
+      : visibleSupportingSections.length === 2 || visibleSupportingSections.length === 4
+        ? 'grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch'
+        : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch'
 
   return (
     <section
@@ -159,33 +254,35 @@ export const FamilyTribute = () => {
         </div>
 
         {/* ================= 2. INTERACTIVE DYNAMIC CATEGORY TABS ================= */}
-        <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 flex-wrap mb-8 sm:mb-12 px-1">
-          {tabOptions.map((tab) => {
-            const isActive = activeTab === tab.id
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm transition-all duration-300 cursor-pointer flex items-center gap-2 shadow-sm ${
-                  isActive
-                    ? 'bg-gradient-to-r from-[#E0C58F] via-[#F5F0E9] to-[#E0C58F] text-[#0B1839] font-bold font-sans-refined tracking-wider shadow-[0_4px_18px_rgba(224,197,143,0.35)] scale-[1.03]'
-                    : 'bg-[#11224D]/85 border border-[#E0C58F]/30 text-[#F5F0E9]/85 hover:border-[#E0C58F]/70 hover:text-[#FFFFFF] backdrop-blur-sm'
-                }`}
-              >
-                <span>{tab.label}</span>
-                <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                  isActive ? 'bg-[#0B1839]/15 text-[#0B1839]' : 'bg-[#3C5070] text-[#E0C58F]'
-                }`}>
-                  {tab.count}
-                </span>
-              </button>
-            )
-          })}
-        </div>
+        {tabOptions.length > 1 && (
+          <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 flex-wrap mb-8 sm:mb-12 px-1">
+            {tabOptions.map((tab) => {
+              const isActive = currentTab === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm transition-all duration-300 cursor-pointer flex items-center gap-2 shadow-sm ${
+                    isActive
+                      ? 'bg-gradient-to-r from-[#E0C58F] via-[#F5F0E9] to-[#E0C58F] text-[#0B1839] font-bold font-sans-refined tracking-wider shadow-[0_4px_18px_rgba(224,197,143,0.35)] scale-[1.03]'
+                      : 'bg-[#11224D]/85 border border-[#E0C58F]/30 text-[#F5F0E9]/85 hover:border-[#E0C58F]/70 hover:text-[#FFFFFF] backdrop-blur-sm'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
+                    isActive ? 'bg-[#0B1839]/15 text-[#0B1839]' : 'bg-[#3C5070] text-[#E0C58F]'
+                  }`}>
+                    {tab.count}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        )}
 
-        {/* ================= 3. SNEHADHIN MASTER FOLIO (COUPLE PAIRS) ================= */}
+        {/* ================= 3. SNEHADHIN MASTER FOLIO (COUPLE PAIRS OR INDIVIDUAL ELDERS) ================= */}
         <AnimatePresence mode="wait">
-          {(activeTab === 'all' || activeTab === 'snehadhin') && pairs.length > 0 && (
+          {(currentTab === 'all' || currentTab === 'snehadhin') && snehadhinCount > 0 && (
             <motion.div
               key="snehadhin-section"
               initial={{ opacity: 0, y: 25 }}
@@ -209,7 +306,11 @@ export const FamilyTribute = () => {
                 {/* Card Title Banner */}
                 <div className="text-center mb-6 sm:mb-8 relative z-10">
                   <span className="text-[10px] sm:text-xs font-serif-luxury tracking-[0.3em] uppercase text-[#E0C58F]">
-                    {isGujarati ? '— પૂજ્ય વડીલોના પાવન આશીર્વાદ —' : '— REVERED ELDERS & COUPLES —'}
+                    {isGujarati
+                      ? '— પૂજ્ય વડીલોના પાવન આશીર્વાદ —'
+                      : useIndividualSnehadhin
+                        ? '— REVERED FAMILY ELDERS —'
+                        : '— REVERED ELDERS & COUPLES —'}
                   </span>
                   <h3 className={`text-xl sm:text-3xl font-royal text-[#FFFFFF] tracking-wider mt-1 ${
                     isGujarati ? 'font-gujarati font-bold text-2xl sm:text-3xl' : ''
@@ -221,10 +322,22 @@ export const FamilyTribute = () => {
                   </p>
                 </div>
 
-                {/* Dynamic Coupled Nameplates */}
-                <div className="space-y-3 sm:space-y-3.5 relative z-10 max-w-4xl mx-auto">
-                  {pairs.map((rawPair, idx) => {
-                    const pair = normalizePair(rawPair)
+                {useIndividualSnehadhin ? (
+                  /* Individual Elder Nameplates (Bride side — no male/female pair split) */
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 relative z-10 max-w-4xl mx-auto">
+                    {individualSnehadhin.map((member, idx) => (
+                      <SapphireNameplate key={idx} direction={idx % 2 === 0 ? 'ltr' : 'rtl'}>
+                        <MemberPlaqueContent
+                          name={member.name}
+                          badge={member.isLate ? (isGujarati ? 'સ્વર્ગસ્થ' : 'Late') : null}
+                        />
+                      </SapphireNameplate>
+                    ))}
+                  </div>
+                ) : (
+                  /* Dynamic Coupled Nameplates (Groom side — male & female pairs) */
+                  <div className="space-y-3 sm:space-y-3.5 relative z-10 max-w-4xl mx-auto">
+                  {pairs.map((pair, idx) => {
 
                     return (
                       <SapphireNameplate key={idx} direction={idx % 2 === 0 ? 'ltr' : 'rtl'}>
@@ -320,7 +433,8 @@ export const FamilyTribute = () => {
                       </SapphireNameplate>
                     )
                   })}
-                </div>
+                  </div>
+                )}
 
                 {/* Bottom Respectful Notation */}
                 <div className="text-center mt-6 pt-4 border-t border-[#E0C58F]/20 relative z-10">
@@ -335,184 +449,67 @@ export const FamilyTribute = () => {
           )}
         </AnimatePresence>
 
-        {/* ================= 4. THREE SUPPORTING CARDS GRID ================= */}
-        {/* Darshanabhilashi + Mosaal Paksh + Bhanej Paksh */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+        {/* ================= 4. SUPPORTING PAKSH CARDS GRID ================= */}
+        {/* Darshanabhilashi + Mosaal Paksh + Bhanej Paksh + Jamai Paksh (non-empty only) */}
+        {visibleSupportingSections.length > 0 && (
+          <div className={supportingGridClass}>
+            {visibleSupportingSections.map((section) => {
+              if (currentTab !== 'all' && currentTab !== section.id) return null
+              const { data, members, defaultBadge, defaultTitle, defaultSubtitle, defaultFooter, fallbackMemberBadge, useLocationIcon, delay } = section
+              return (
+                <AnimatePresence mode="wait" key={section.id}>
+                  <motion.div
+                    key={`${section.id}-card`}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -15 }}
+                    transition={{ duration: 0.5, delay }}
+                    className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#132654]/95 via-[#0B1839]/98 to-[#10214B]/95 border-2 border-[#E0C58F]/45 p-5 sm:p-7 shadow-[0_24px_56px_rgba(0,0,0,0.88)] flex flex-col justify-between overflow-hidden backdrop-blur-md w-full"
+                  >
+                    {/* Inner Border Frame */}
+                    <div className="absolute inset-2 border border-[#E0C58F]/20 rounded-xl sm:rounded-2xl pointer-events-none" />
 
-          {/* CARD A: દર્શનાભિલાષી (Darshanabhilashi) */}
-          <AnimatePresence mode="wait">
-            {(activeTab === 'all' || activeTab === 'darshanabhilashi') && darshanaMembers.length > 0 && (
-              <motion.div
-                key="darshanabhilashi-card"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.5, delay: 0.05 }}
-                className={`relative rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#132654]/95 via-[#0B1839]/98 to-[#10214B]/95 border-2 border-[#E0C58F]/45 p-5 sm:p-7 shadow-[0_24px_56px_rgba(0,0,0,0.88)] flex flex-col justify-between overflow-hidden backdrop-blur-md ${
-                  activeTab === 'darshanabhilashi' ? 'md:col-span-2 lg:col-span-3 max-w-2xl mx-auto w-full' : ''
-                }`}
-              >
-                {/* Inner Border Frame */}
-                <div className="absolute inset-2 border border-[#E0C58F]/20 rounded-xl sm:rounded-2xl pointer-events-none" />
+                    <div className="relative z-10">
+                      {/* Header Badge */}
+                      <div className="text-center mb-5">
+                        <span className="text-[9px] sm:text-[10px] font-sans-refined uppercase tracking-[0.25em] text-[#E0C58F] px-2.5 py-0.5 rounded-full bg-[#3C5070]/60 border border-[#E0C58F]/35 inline-block mb-1.5">
+                          {data.badge || defaultBadge}
+                        </span>
+                        <h3 className={`text-xl sm:text-2xl font-royal text-[#FFFFFF] tracking-wider ${
+                          isGujarati ? 'font-gujarati font-bold text-2xl' : ''
+                        }`}>
+                          :: {data.title || defaultTitle} ::
+                        </h3>
+                        <p className="text-xs text-[#D9CBC2]/85 font-serif-luxury italic mt-1">
+                          {data.subtitle || defaultSubtitle}
+                        </p>
+                      </div>
 
-                <div className="relative z-10">
-                  {/* Header Badge */}
-                  <div className="text-center mb-5">
-                    <span className="text-[9px] sm:text-[10px] font-sans-refined uppercase tracking-[0.25em] text-[#E0C58F] px-2.5 py-0.5 rounded-full bg-[#3C5070]/60 border border-[#E0C58F]/35 inline-block mb-1.5">
-                      {darshanabhilashi.badge || (isGujarati ? 'આગમન પ્રતીક્ષક' : 'Well-Wishers')}
-                    </span>
-                    <h3 className={`text-xl sm:text-2xl font-royal text-[#FFFFFF] tracking-wider ${
-                      isGujarati ? 'font-gujarati font-bold text-2xl' : ''
-                    }`}>
-                      :: {darshanabhilashi.title || (isGujarati ? 'દર્શનાભિલાષી' : 'દર્શનાભિલાષી (Darshanabhilashi)')} ::
-                    </h3>
-                    <p className="text-xs text-[#D9CBC2]/85 font-serif-luxury italic mt-1">
-                      {darshanabhilashi.subtitle || (isGujarati ? 'સ્નેહાળ સ્વજનો અને યુવા વર્ગ' : 'Seekers of Your Gracious Presence')}
-                    </p>
-                  </div>
+                      {/* Dynamic Members List using Royal Sapphire Plaque */}
+                      <div className="space-y-3">
+                        {members.map((member, i) => (
+                          <SapphireNameplate key={i} direction={i % 2 === 0 ? 'ltr' : 'rtl'}>
+                            <MemberPlaqueContent
+                              name={member.name}
+                              badge={member.village || fallbackMemberBadge}
+                              icon={useLocationIcon && member.village ? <MapPin className="w-2.5 h-2.5 text-[#E0C58F] shrink-0" /> : null}
+                            />
+                          </SapphireNameplate>
+                        ))}
+                      </div>
+                    </div>
 
-                  {/* Dynamic Members List using Royal Sapphire Plaque */}
-                  <div className="space-y-3">
-                    {darshanaMembers.map((rawMember, i) => {
-                      const member = normalizeMember(rawMember)
-                      return (
-                        <SapphireNameplate key={i} direction={i % 2 === 0 ? 'ltr' : 'rtl'}>
-                          <MemberPlaqueContent
-                            name={member.name}
-                            badge={isGujarati ? 'શુભેચ્છક' : 'Well-Wisher'}
-                          />
-                        </SapphireNameplate>
-                      )
-                    })}
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-3 border-t border-[#E0C58F]/20 text-center relative z-10">
-                  <span className="text-[10px] font-serif-luxury italic text-[#D9CBC2]/75">
-                    {isGujarati ? 'આપના શુભ આગમનની મીઠી પ્રતીક્ષામાં...' : 'Warmly looking forward to welcoming you...'}
-                  </span>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* CARD B: મોસાળ પક્ષ (Mosaal Paksh) */}
-          <AnimatePresence mode="wait">
-            {(activeTab === 'all' || activeTab === 'mosaal') && mosaalMembers.length > 0 && (
-              <motion.div
-                key="mosaal-card"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className={`relative rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#132654]/95 via-[#0B1839]/98 to-[#10214B]/95 border-2 border-[#E0C58F]/45 p-5 sm:p-7 shadow-[0_24px_56px_rgba(0,0,0,0.88)] flex flex-col justify-between overflow-hidden backdrop-blur-md ${
-                  activeTab === 'mosaal' ? 'md:col-span-2 lg:col-span-3 max-w-2xl mx-auto w-full' : ''
-                }`}
-              >
-                {/* Inner Border Frame */}
-                <div className="absolute inset-2 border border-[#E0C58F]/20 rounded-xl sm:rounded-2xl pointer-events-none" />
-
-                <div className="relative z-10">
-                  {/* Header Badge */}
-                  <div className="text-center mb-5">
-                    <span className="text-[9px] sm:text-[10px] font-sans-refined uppercase tracking-[0.25em] text-[#E0C58F] px-2.5 py-0.5 rounded-full bg-[#3C5070]/60 border border-[#E0C58F]/35 inline-block mb-1.5">
-                      {mosaal.badge || (isGujarati ? 'માતૃ પક્ષ' : 'Maternal Side')}
-                    </span>
-                    <h3 className={`text-xl sm:text-2xl font-royal text-[#FFFFFF] tracking-wider ${
-                      isGujarati ? 'font-gujarati font-bold text-2xl' : ''
-                    }`}>
-                      :: {mosaal.title || (isGujarati ? 'મોસાળ પક્ષ' : 'મોસાળ પક્ષ (Mosaal Paksh)')} ::
-                    </h3>
-                    <p className="text-xs text-[#D9CBC2]/85 font-serif-luxury italic mt-1">
-                      {mosaal.subtitle || (isGujarati ? 'માતૃપક્ષના આદરણીય સ્વજનો' : 'Maternal Family Relations')}
-                    </p>
-                  </div>
-
-                  {/* Dynamic Mosaal Members */}
-                  <div className="space-y-3">
-                    {mosaalMembers.map((rawItem, i) => {
-                      const item = normalizeMember(rawItem)
-                      return (
-                        <SapphireNameplate key={i} direction={i % 2 === 0 ? 'ltr' : 'rtl'}>
-                          <MemberPlaqueContent
-                            name={item.name}
-                            badge={item.village}
-                            icon={<MapPin className="w-2.5 h-2.5 text-[#E0C58F] shrink-0" />}
-                          />
-                        </SapphireNameplate>
-                      )
-                    })}
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-3 border-t border-[#E0C58F]/20 text-center relative z-10">
-                  <span className="text-[10px] font-serif-luxury italic text-[#D9CBC2]/75">
-                    {isGujarati ? 'મોસાળ પક્ષ તરફથી વ્હાલભરી શુભકામનાઓ' : 'With warm wishes from Mosaal family'}
-                  </span>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* CARD C: ભાણેજ પક્ષ (Bhanej Paksh) */}
-          <AnimatePresence mode="wait">
-            {(activeTab === 'all' || activeTab === 'bhanej') && bhanejMembers.length > 0 && (
-              <motion.div
-                key="bhanej-card"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.5, delay: 0.15 }}
-                className={`relative rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#132654]/95 via-[#0B1839]/98 to-[#10214B]/95 border-2 border-[#E0C58F]/45 p-5 sm:p-7 shadow-[0_24px_56px_rgba(0,0,0,0.88)] flex flex-col justify-between overflow-hidden backdrop-blur-md ${
-                  activeTab === 'bhanej' ? 'md:col-span-2 lg:col-span-3 max-w-2xl mx-auto w-full' : ''
-                }`}
-              >
-                {/* Inner Border Frame */}
-                <div className="absolute inset-2 border border-[#E0C58F]/20 rounded-xl sm:rounded-2xl pointer-events-none" />
-
-                <div className="relative z-10">
-                  {/* Header Badge */}
-                  <div className="text-center mb-5">
-                    <span className="text-[9px] sm:text-[10px] font-sans-refined uppercase tracking-[0.25em] text-[#E0C58F] px-2.5 py-0.5 rounded-full bg-[#3C5070]/60 border border-[#E0C58F]/35 inline-block mb-1.5">
-                      {bhanej.badge || (isGujarati ? 'ભાણેજ પરિવાર' : 'Extended Kin')}
-                    </span>
-                    <h3 className={`text-xl sm:text-2xl font-royal text-[#FFFFFF] tracking-wider ${
-                      isGujarati ? 'font-gujarati font-bold text-2xl' : ''
-                    }`}>
-                      :: {bhanej.title || (isGujarati ? 'ભાણેજ પક્ષ' : 'ભાણેજ પક્ષ (Bhanej Paksh)')} ::
-                    </h3>
-                    <p className="text-xs text-[#D9CBC2]/85 font-serif-luxury italic mt-1">
-                      {bhanej.subtitle || (isGujarati ? 'ભાણેજ અને પરિવારજનો' : "Sister's Family & Extended Relations")}
-                    </p>
-                  </div>
-
-                  {/* Dynamic Bhanej Members */}
-                  <div className="space-y-3">
-                    {bhanejMembers.map((rawItem, i) => {
-                      const item = normalizeMember(rawItem)
-                      return (
-                        <SapphireNameplate key={i} direction={i % 2 === 0 ? 'ltr' : 'rtl'}>
-                          <MemberPlaqueContent
-                            name={item.name}
-                            badge={item.village}
-                            icon={<MapPin className="w-2.5 h-2.5 text-[#E0C58F] shrink-0" />}
-                          />
-                        </SapphireNameplate>
-                      )
-                    })}
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-3 border-t border-[#E0C58F]/20 text-center relative z-10">
-                  <span className="text-[10px] font-serif-luxury italic text-[#D9CBC2]/75">
-                    {isGujarati ? 'ભાણેજ પરિવારજનોનો વ્હાલભર્યો સ્નેહાળ સંગાથ' : 'Warm greetings from extended families'}
-                  </span>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-        </div>
+                    <div className="mt-6 pt-3 border-t border-[#E0C58F]/20 text-center relative z-10">
+                      <span className="text-[10px] font-serif-luxury italic text-[#D9CBC2]/75">
+                        {data.footer || defaultFooter}
+                      </span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              )
+            })}
+          </div>
+        )}
 
       </div>
     </section>

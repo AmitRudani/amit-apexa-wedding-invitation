@@ -48,30 +48,20 @@ export const VenueSection = () => {
     address: 'પ્લોટ વિસ્તાર, મજેવડી',
     landmark: 'શ્રી રામ મંદિર પરિસર, મજેવડી',
     mapLink: 'https://www.google.com/maps/search/?api=1&query=Shri+Ram+Mandir+ni+Vadi+Majevadi',
-    embedUrl: 'https://maps.google.com/maps?q=Shri+Ram+Mandir+ni+Vadi+Majevadi&t=&z=14&ie=UTF8&iwloc=&output=embed',
-    features: [
-      'શુદ્ધ સાત્વિક, જૈન અને સ્વામિનારાયણ ભોજન',
-      'વિશાળ વાહન પાર્કિંગ વ્યવસ્થા',
-      'પરંપરાગત સ્વાગત શરબત & મુખવાસ'
-    ]
+    embedUrl: 'https://maps.google.com/maps?q=Shri+Ram+Mandir+ni+Vadi+Majevadi&t=&z=14&ie=UTF8&iwloc=&output=embed'
   }
 
   const lagna = venueData.shubhLagnaSthal || {
     badge: 'પાવન મંડપ & ફેરા',
     tag: ':: શુભ લગ્ન સ્થળ ::',
-    title: 'શ્રી સુરેશભાઈ છગનભાઈ રાખોલીયા',
+    title: 'શ્રી ગીરીશભાઈ કલ્યાણભાઈ કાપડિયા',
     subtitle: 'શુભ નિવાસસ્થાન અને પવિત્ર લગ્ન મંડપ',
-    addressLine1: 'ખરાવાડ પ્લોટ,',
-    addressLine2: 'શ્યામ એગ્રો પાછળ, અરણિયાળા',
+    addressLine1: 'રેલવે સ્ટેશન રોળ',
+    addressLine2: 'વડાલ',
     taluka: 'તા. મેંદરડા',
-    fullAddress: 'ખરાવાડ પ્લોટ, શ્યામ એગ્રો પાછળ, અરણિયાળા (તા. મેંદરડા)',
-    mapLink: 'https://www.google.com/maps/search/?api=1&query=Shyam+Agro+Araniyala+Mendarda',
-    embedUrl: 'https://maps.google.com/maps?q=Araniyala+Mendarda+Gujarat&t=&z=14&ie=UTF8&iwloc=&output=embed',
-    features: [
-      'પવિત્ર હસ્તમેળાપ અને મંગલ સપ્તપદી ફેરા',
-      'ભવ્ય જાન આગમન અને પરંપરાગત સામૈયું',
-      'વડીલોના મંગલ આશીર્વાદ અને કન્યા વિદાય'
-    ]
+    fullAddress: 'જેઠારામ પટોળીયાવાળી રેલવે સ્ટેશન રોળ, વડાલ',
+    mapLink: 'https://maps.app.goo.gl/5U9pfWopgNnqGXuA7',
+    embedUrl: 'https://maps.app.goo.gl/5U9pfWopgNnqGXuA7'
   }
 
   const handleCopyAddress = (venueKey, text) => {
@@ -447,15 +437,15 @@ export const VenueSection = () => {
               {/* Embedded Live Map Preview */}
               <div className="relative rounded-2xl overflow-hidden border border-[#D8C4AC]/40 my-4 h-48 sm:h-52 bg-[#1A0306] shadow-inner">
                 <iframe
-                  title="Araniyala Lagna Sthal Map"
-                  src={lagna.embedUrl || 'https://maps.google.com/maps?q=Araniyala+Mendarda+Gujarat&t=&z=14&ie=UTF8&iwloc=&output=embed'}
+                  title="Jetharam Patodiyavadi, Railway station road, Vadal"
+                  src={lagna.embedUrl || 'https://maps.app.goo.gl/5U9pfWopgNnqGXuA7'}
                   className="w-full h-full border-0 filter contrast-[1.05] opacity-90 hover:opacity-100 transition-opacity"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
                 <div className="absolute top-2 left-2 px-2.5 py-1 rounded-md bg-[#1F0306]/90 border border-[#D8C4AC]/40 backdrop-blur-sm pointer-events-none">
                   <span className="text-[10px] font-sans-refined uppercase tracking-wider text-[#F4E2BB] font-semibold">
-                    📍 Araniyala (Mendarda) • અરણિયાળા
+                    📍 Vadal
                   </span>
                 </div>
               </div>
@@ -466,7 +456,7 @@ export const VenueSection = () => {
             <div className="relative z-10 mt-4 pt-4 border-t border-[#D8C4AC]/25 flex flex-col sm:flex-row gap-2.5 items-center">
               {/* Primary Direction Button */}
               <button
-                onClick={() => window.open(lagna.mapLink || 'https://www.google.com/maps/search/?api=1&query=Shyam+Agro+Araniyala+Mendarda', '_blank')}
+                onClick={() => window.open(lagna.mapLink || 'https://maps.app.goo.gl/5U9pfWopgNnqGXuA7', '_blank')}
                 className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#D8C4AC] via-[#F4E2BB] to-[#C8A49F] text-[#1A0306] font-bold text-xs sm:text-sm font-sans-refined uppercase tracking-wider hover:opacity-95 hover:scale-[1.02] transition-all shadow-[0_4px_16px_rgba(200,164,159,0.4)] flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Navigation className="w-4 h-4 text-[#1A0306]" />

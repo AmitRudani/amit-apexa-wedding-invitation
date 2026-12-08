@@ -167,7 +167,8 @@
         "snehadhin": "Snehadhin",
         "darshanabhilashi": "Darshanabhilashi",
         "mosaal": "Mosaal Paksh",
-        "bhanej": "Bhanej Paksh"
+        "bhanej": "Bhanej Paksh",
+        "jamai": "Jamai Paksh"
       },
       "snehadhin": {
         "title": "Snehadhin (સ્નેહાધીન)",
@@ -252,12 +253,23 @@
             "village": "Mendpara"
           },
           {
-            "name": "Smt Arjuben Jentibhai Satani",
+            "name": "Ku. Arjuben Jentibhai Satani",
             "village": "Khirasra"
           },
           {
-            "name": "Smt Nehaben Jentibhai Satani",
+            "name": "Ku. Nehaben Jentibhai Satani",
             "village": "Khirasra"
+          }
+        ]
+      },
+      "jamai": {
+        "title": "Jamai Paksh (જમાઈ પક્ષ)",
+        "subtitle": "Respected Sons-in-Law & Beloved Sisters' Families",
+        "badge": "Sons-in-Law",
+        "members": [
+          {
+            "name": "Shri Yogeshbhai Pachabhai Ramani",
+            "village": "Junagadh"
           }
         ]
       }
@@ -372,7 +384,7 @@
           "tithiDay": "Posh Vad Pancham, Tuesday",
           "date": "26/01/2027",
           "time": "02:30 PM Onwards",
-          "venue": "Departure from Majevadi to Araniyala"
+          "venue": "Departure from Majevadi to Vadal"
         },
         {
           "id": "hast-medap",
@@ -380,8 +392,8 @@
           "shortName": "Hast Medap",
           "tithiDay": "Posh Vad Pancham, Tuesday",
           "date": "26/01/2027",
-          "time": "06:16 PM (Muhurat)",
-          "venue": "Araniyala (Ta. Mendarda)"
+          "time": "11:00 AM (Muhurat)",
+          "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
         }
       ]
     },
@@ -393,34 +405,24 @@
       "bhojanSthal": {
         "badge": "Grand Feast",
         "tag": ":: ભોજન સ્થળ ::",
-        "title": "Shri Ram Mandir ni Vadi",
+        "title": "Dholariya Samaj Majevadi",
         "subtitle": "Grand Wedding Feast & Traditional Banquet Hall",
-        "address": "Plot Vistar, Majevadi",
-        "landmark": "Near Ram Mandir Enclave, Majevadi",
+        "address": "Kumbharvado, Majevadi",
+        "landmark": "Near Senetory, Majevadi",
         "mapLink": "https://www.google.com/maps/search/?api=1&query=Shri+Ram+Mandir+ni+Vadi+Majevadi",
-        "embedUrl": "https://maps.google.com/maps?q=Shri+Ram+Mandir+ni+Vadi+Majevadi&t=&z=14&ie=UTF8&iwloc=&output=embed",
-        "features": [
-          "Pure Vegetarian & Jain Hospitality",
-          "Dedicated Guest Parking Space",
-          "Traditional Welcome Drinks & Refreshments"
-        ]
+        "embedUrl": "https://maps.google.com/maps?q=Shri+Ram+Mandir+ni+Vadi+Majevadi&t=&z=14&ie=UTF8&iwloc=&output=embed"
       },
       "shubhLagnaSthal": {
         "badge": "Sacred Mandap",
         "tag": ":: શુભ લગ્ન સ્થળ ::",
-        "title": "Shri Sureshbhai Chhaganbhai Kapadiya",
+        "title": "Shri Girishbhai Kalyanbhai Kapadiya",
         "subtitle": "Auspicious Family Residence & Mandap Pavilion",
-        "addressLine1": "Kharawad Plot,",
-        "addressLine2": "Behind Shyam Agro, Araniyala",
-        "taluka": "Ta. Mendarda",
-        "fullAddress": "Kharawad Plot, Behind Shyam Agro, Araniyala (Ta. Mendarda)",
-        "mapLink": "https://www.google.com/maps/search/?api=1&query=Shyam+Agro+Araniyala+Mendarda",
-        "embedUrl": "https://maps.google.com/maps?q=Araniyala+Mendarda+Gujarat&t=&z=14&ie=UTF8&iwloc=&output=embed",
-        "features": [
-          "Sacred Seven Pheras & Saptapadi Ceremony",
-          "Traditional Gujarati Barat Welcome (Samaiyu)",
-          "Divine Hastmelap Rites & Elders' Blessings"
-        ]
+        "addressLine1": "Railway station road",
+        "addressLine2": "Vadal",
+        "taluka": "Ta. Junagadh",
+        "fullAddress": "Jetharam Patodiyavadi, Railway station road, Vadal",
+        "mapLink": "https://maps.app.goo.gl/5U9pfWopgNnqGXuA7",
+        "embedUrl": "https://maps.app.goo.gl/5U9pfWopgNnqGXuA7"
       }
     },
 
@@ -593,7 +595,7 @@
     "archedCard": {
       "shloka": "॥ ૐ શ્રી ગણેશાય નમઃ ॥",
       "eyebrow": "શાહી મંગલ આમંત્રણ",
-      "title": "અમિત અને અદિતિ",
+      "title": "અમિત અને અપેક્ષા",
       "subtitle": "સમસ્ત પરિવારજનો સાથે",
       "description": "સ્નેહ, સંસ્કાર અને સમર્પણની પવિત્ર ગાંઠે બંધાઈને દિવ્ય જીવનયાત્રાના શુભારંભ પ્રસંગે આપનું હાર્દિક સ્વાગત કરે છે.",
       "date": "રવિવાર, ૨૫ મે, ૨૦૨૫",
@@ -671,7 +673,8 @@
         "snehadhin": "સ્નેહાધીન",
         "darshanabhilashi": "દર્શનાભિલાષી",
         "mosaal": "મોસાળ પક્ષ",
-        "bhanej": "ભાણેજ પક્ષ"
+        "bhanej": "ભાણેજ પક્ષ",
+        "jamai": "જમાઈ પક્ષ"
       },
       "snehadhin": {
         "title": "સ્નેહાધીન",
@@ -758,6 +761,17 @@
           {
             "name": "કુ. નેહાબેન જેન્તીભાઈ સતાણી",
             "village": "ખીરસરા"
+          }
+        ]
+      },
+      "jamai": {
+        "title": "જમાઈ પક્ષ",
+        "subtitle": "આદરણીય જમાઈરાજ અને પરિવારજનો",
+        "badge": "જમાઈ પરિવાર",
+        "members": [
+          {
+            "name": "શ્રી યોગેશભાઈ પાચાભાઈ રામાણી",
+            "village": "જૂનાગઢ"
           }
         ]
       }
@@ -906,8 +920,8 @@
         "addressLine2": "શ્યામ એગ્રો પાછળ, અરણિયાળા",
         "taluka": "તા. મેંદરડા",
         "fullAddress": "ખરાવાડ પ્લોટ, શ્યામ એગ્રો પાછળ, અરણિયાળા (તા. મેંદરડા)",
-        "mapLink": "https://www.google.com/maps/search/?api=1&query=Shyam+Agro+Araniyala+Mendarda",
-        "embedUrl": "https://maps.google.com/maps?q=Araniyala+Mendarda+Gujarat&t=&z=14&ie=UTF8&iwloc=&output=embed",
+        "mapLink": "https://maps.app.goo.gl/5U9pfWopgNnqGXuA7",
+        "embedUrl": "https://maps.app.goo.gl/5U9pfWopgNnqGXuA7",
         "features": [
           "પવિત્ર હસ્તમેળાપ અને મંગલ સપ્તપદી ફેરા",
           "ભવ્ય જાન આગમન અને પરંપરાગત સામૈયું",
@@ -1017,7 +1031,7 @@
       "archedCard": {
         "title": "Apexa & Amit",
         "subtitle": "Together with the Kapadiya & Rudani families",
-        "venue": "Kharawad Plot, Araniyala (Ta. Mendarda)"
+        "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
       },
       "familyTribute": {
         "sectionBadge": "— ✦ BRIDE SIDE • SACRED BONDS ✦ —",
@@ -1025,22 +1039,69 @@
         "sectionSubtitle": "Cherishing the sacred blessings of the Kapadiya family elders and the warmth of beloved kin",
         "snehadhin": {
           "title": "Snehadhin (સ્નેહાધીન)",
-          "subtitle": "Revered Elders & Couples — Kapadiya Family",
+          "subtitle": "Revered Family Elders — Kapadiya Family",
           "badge": "Elder Blessings",
-          "pairs": [
+          "pairs": [],
+          "members": [
             {
-              "male": "Late Kalyanbhai Kapadiya",
-              "female": "Late Elder Matriarch Kapadiya",
-              "isLateMale": true,
-              "isLateFemale": true
+              "name": "Late Kalyanbhai Kapadiya",
+              "isLate": true
             },
             {
-              "male": "Shri Sureshbhai Chhaganbhai Kapadiya",
-              "female": "Smt. Bride's Mother Kapadiya"
+              "name": "Late kanjibhai laljibhai kapadiya",
+              "isLate": true
             },
             {
-              "male": "Shri Elder Uncle Kapadiya",
-              "female": "Smt. Elder Aunt Kapadiya"
+              "name": "Late Jadavbhai laljibhai kapadiya",
+              "isLate": true
+            },
+            {
+              "name": "Late kalyanbhai laljibhai kapadiya",
+              "isLate": true
+            },
+            {
+              "name": "Late vashrambhai laljibhai kapadiya",
+              "isLate": true
+            },
+            {
+              "name": "Shri chandrkantbhai kanjibhai kapadiya"
+            },
+            {
+              "name": "Shri narendbhai kalyanjibhai kapadiya"
+            },
+            {
+              "name": "Late anilbhai kanjibhai kapadiya",
+              "isLate": true
+            },
+            {
+              "name": "Shri Dilsukhbhai Kalyanjibhai Kapadiya"
+            },
+            {
+              "name": "Shri Girishbhai Kalyanjibhai Kapadiya"
+            },
+            {
+              "name": "Shri Ashokbhai kalyanjibhai kapadiya"
+            },
+            {
+              "name": "Shri Madhusudanbhai vashrambhai kapadiya"
+            },
+            {
+              "name": "Shri nareshbhai vashrambhai kapadiya"
+            },
+            {
+              "name": "Shri Bharatbhai dilsukhbhai kapadiya"
+            },
+            {
+              "name": "Shri milanbhai girishbhai kapadiya"
+            },
+            {
+              "name": "Shri antariksh narendrbhai kapadiya"
+            },
+            {
+              "name": "Shri kirtan narendrbhai kapadiya"
+            },
+            {
+              "name": "Shri Girishbhai Kalyanbhai Kapadiya"
             }
           ]
         },
@@ -1049,9 +1110,12 @@
           "subtitle": "Eagerly Awaiting Your Gracious Presence — Bride's Kin",
           "badge": "Well-Wishers",
           "members": [
-            "Shri Brother Kapadiya",
-            "Shri Cousin Brother Kapadiya",
-            "All Kapadiya Family Members"
+            "Shri nirav ashokbhai kapadiya",
+            "Shri shreyash madhusudanbhai kapadiya",
+            "Shri Rishikesh nareshbhai kapadiya",
+            "Ku. tanvi nareshbhai kapadiya",
+            "Ku. Trushti hirenbhai rupavatiya",
+            "Ku. Manshi ashokbhai kapadiya"
           ]
         },
         "mosaal": {
@@ -1060,8 +1124,16 @@
           "badge": "Maternal Side",
           "members": [
             {
-              "name": "Shri Maternal Uncle (Mama)",
-              "village": "Araniyala"
+              "name": "Shri Vajubhai Popatbhai Karkar",
+              "village": "Balagam"
+            },
+            {
+              "name": "Shri Babubhai Popatbhai Karkar",
+              "village": "Balagam"
+            },
+            {
+              "name": "Shri Devshibhai Popatbhai Karkar",
+              "village": "Balagam"
             }
           ]
         },
@@ -1070,9 +1142,20 @@
           "subtitle": "Bride's Nephews & Extended Family",
           "badge": "Extended Family",
           "members": [
+          ]
+        },
+        "jamai": {
+          "title": "Jamai Paksh (જમાઈ પક્ષ)",
+          "subtitle": "Respected Sons-in-Law & Beloved Sisters' Families",
+          "badge": "Sons-in-Law",
+          "members": [
             {
-              "name": "Shri Extended Kin Family",
-              "village": "Mendarda"
+              "name": "Shri Hirenbhai Ratibhai Rupavatiya",
+              "village": "Jetalsar"
+            },
+            {
+              "name": "Shri Jigneshbhai Laljibhai Movliya",
+              "village": "Nani Parabadi"
             }
           ]
         }
@@ -1127,8 +1210,8 @@
             "shortName": "Engagement",
             "tithiDay": "Posh Vad Bij, Sunday",
             "date": "24/01/2027",
-            "time": "10:00 AM Onwards",
-            "venue": "Special Invitation • Bride Side"
+            "time": "09:00 AM Onwards",
+            "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
           },
           {
             "id": "sanjina-geet",
@@ -1136,8 +1219,8 @@
             "shortName": "Sanjina Geet",
             "tithiDay": "Posh Vad Bij, Sunday",
             "date": "24/01/2027",
-            "time": "08:00 PM Onwards",
-            "venue": "Kapadiya Residence, Araniyala"
+            "time": "04:00 PM Onwards",
+            "venue": "Kapadiya Residence"
           },
           {
             "id": "mandap-ropan",
@@ -1145,8 +1228,8 @@
             "shortName": "Mandap Ropan",
             "tithiDay": "Posh Vad Choth, Monday",
             "date": "25/01/2027",
-            "time": "08:45 AM to 10:15 AM",
-            "venue": "Kapadiya Residence, Araniyala"
+            "time": "07:00 AM",
+            "venue": "Kapadiya Residence, Vadal"
           },
           {
             "id": "bhojan-samarambh",
@@ -1154,8 +1237,8 @@
             "shortName": "Bhojan Samarambh",
             "tithiDay": "Posh Vad Pancham, Tuesday",
             "date": "26/01/2027",
-            "time": "12:00 PM to 02:30 PM",
-            "venue": "Kapadiya Wedding Pavilion, Araniyala"
+            "time": "11:00 AM to 01:00 PM",
+            "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
           },
           {
             "id": "dandiya-ras",
@@ -1163,8 +1246,17 @@
             "shortName": "Dandiya Ras",
             "tithiDay": "Posh Vad Choth, Monday",
             "date": "25/01/2027",
-            "time": "08:30 PM Onwards",
-            "venue": "Araniyala Celebration Courtyard"
+            "time": "08:00 PM Onwards",
+            "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
+          },
+          {
+            "id": "jaan-aagman",
+            "title": "|| Jan Aagman ||",
+            "shortName": "Jan Aagman",
+            "tithiDay": "Posh Vad Pancham, Tuesday",
+            "date": "26/01/2027",
+            "time": "07:30 AM Onwards",
+            "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
           },
           {
             "id": "hast-medap",
@@ -1172,8 +1264,8 @@
             "shortName": "Hast Medap",
             "tithiDay": "Posh Vad Pancham, Tuesday",
             "date": "26/01/2027",
-            "time": "06:16 PM (Muhurat)",
-            "venue": "Kharawad Plot, Araniyala (Ta. Mendarda)"
+            "time": "11:00 AM (Muhurat)",
+            "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
           }
         ]
       },
@@ -1190,7 +1282,7 @@
         "monogram": "અ અ"
       },
       "archedCard": {
-        "title": "અદિતિ અને અમિત",
+        "title": "અપેક્ષા અને અમિત",
         "subtitle": "રાખોલીયા અને પોંકિયા પરિવારજનો સાથે",
         "venue": "ખરાવાડ પ્લોટ, અરણિયાળા (તા. મેંદરડા)"
       },
@@ -1200,22 +1292,58 @@
         "sectionSubtitle": "રાખોલીયા પરિવારના વડીલોના પાવન આશીર્વાદ અને સ્વજનોનો સ્નેહાળ સંગાથ",
         "snehadhin": {
           "title": "સ્નેહાધીન",
-          "subtitle": "રાખોલીયા પરિવારના આદરણીય વડીલો અને દંપતીઓ",
+          "subtitle": "કન્યા પક્ષના આદરણીય વડીલો",
           "badge": "વડીલોના આશીર્વાદ",
-          "pairs": [
+          "pairs": [],
+          "members": [
             {
-              "male": "સ્વ. છગનભાઈ રાખોલીયા",
-              "female": "સ્વ. વડીલ માતૃશ્રી રાખોલીયા",
-              "isLateMale": true,
-              "isLateFemale": true
+              "name": "સ્વ. જાદવભાઈ લાલજીભાઈ કાપડીયા",
+              "isLate": true
             },
-            {
-              "male": "શ્રી સુરેશભાઈ છગનભાઈ રાખોલીયા",
-              "female": "અ.સૌ. માતૃશ્રી રાખોલીયા"
+              {
+              "name": "સ્વ. કલ્યાણભાઈ લાલજીભાઈ કાપડીયા",
+              "isLate": true
             },
-            {
-              "male": "શ્રી વડીલ કાકા રાખોલીયા",
-              "female": "અ.સૌ. વડીલ કાકી રાખોલીયા"
+              {
+              "name": "સ્વ. વશરામભાઈ લાલજીભાઈ કાપડીયા",
+              "isLate": true
+            },
+              {
+              "name": "શ્રી ચંદ્રકાન્તભાઈ કાનજીભાઈ કાપડીયા"
+            },
+              {
+              "name": "શ્રી નરેન્દ્રભાઈ કલ્યાણજીભાઈ કાપડીયા"
+            },
+              {
+              "name": "સ્વ. અનિલભાઈ કાનજીભાઈ કાપડિયા",
+              "isLate": true
+            },
+              {
+              "name": "શ્રી દિલસુખભાઈ કલ્યાણજીભાઈ કાપડીયા"
+            },
+              {
+              "name": "શ્રી ગીરીશભાઈ કલ્યાણજીભાઈ કાપડીયા"
+            },
+              {
+              "name": "શ્રી અશોકભાઈ કલ્યાણજીભાઈ કાપડીયા"
+            },
+              {
+              "name": "શ્રી મધુસુદનભાઈ વશરામભાઈ કાપડીયા"
+            },
+              {
+              "name": "શ્રી નરેશભાઈ વશરામભાઈ કાપડીયા"
+            },
+              {
+              "name": "શ્રી ભરતભાઈ દીલસુખભાઈ કાપડીયા"
+            },
+              {
+              "name": "શ્રી મિલનભાઈ ગીરીશભાઈ કાપડીયા"
+            },
+              {
+              "name": "શ્રી અંતરીક્ષ નરેન્દ્રભાઈ કાપડીયા"
+            },
+              {
+              "name": "શ્રી કીર્તન નરેન્દ્રભાઈ કાપડીયા"
             }
           ]
         },
@@ -1224,8 +1352,12 @@
           "subtitle": "આપના આગમનની પ્રતીક્ષામાં ઉત્સુક કન્યા પક્ષના સ્નેહીજનો",
           "badge": "શુભેચ્છકો",
           "members": [
-            "ભાઈશ્રી રાખોલીયા પરિવાર",
-            "સમસ્ત રાખોલીયા પરિવાર"
+            "શ્રી નીરવ અશોકભાઈ કાપડિયા",
+            "શ્રી શ્રેયશ મધુસુદનભાઈ કાપડિયા",
+            "શ્રી ઋષિકેશ નરેશભાઈ કાપડીયા",
+            "કુ. તન્વી નરેશભાઈ કાપડિયા",
+            "કુ. તૃષ્ટિ હિરેનભાઈ રૂપાવટીયા",
+            "કુ. માનશી અશોકભાઈ કાપડીયા"
           ]
         },
         "mosaal": {
@@ -1234,8 +1366,16 @@
           "badge": "મોસાળ",
           "members": [
             {
-              "name": "શ્રી મામાશ્રી પરિવાર",
-              "village": "અરણિયાળા"
+              "name" : "શ્રી વજુભાઈ પોપટભાઈ કરકર",
+              "village": "બાલાગામ"
+            },
+            { 
+             "name": "શ્રી બાબુભાઈ પોપટભાઈ કરકર",
+              "village": "બાલાગામ"
+            },
+            {
+              "name": "શ્રી દેવશીભાઈ પોપટભાઈ કરકર",
+              "village": "બાલાગામ"
             }
           ]
         },
@@ -1244,9 +1384,20 @@
           "subtitle": "કન્યા પક્ષના લાડકવાયા ભાણેજ અને પરિવારજનો",
           "badge": "ભાણેજ પરિવાર",
           "members": [
+          ]
+        },
+        "jamai": {
+          "title": "જમાઈ પક્ષ",
+          "subtitle": "કન્યા પક્ષના આદરણીય જમાઈરાજ અને પરિવારજનો",
+          "badge": "જમાઈ પરિવાર",
+          "members": [
+            { 
+             "name": "શ્રી હિરેનભાઈ રતિભાઈ રૂપાવટીયા",
+              "village": "નાની પરબડી"
+            },
             {
-              "name": "શ્રી ભાણેજ પરિવાર",
-              "village": "મેંદરડા"
+              "name": "શ્રી જીજ્ઞેશભાઈ લાલજીભાઈ મોવલીયા",
+              "village": "જેતલસર"
             }
           ]
         }
@@ -1289,57 +1440,66 @@
           {
             "id": "engagement",
             "onlySelectedGuest": true,
-            "title": "|| સગાઈ પ્રસંગ ||",
-            "shortName": "સગાઈ પ્રસંગ",
-            "tithiDay": "પોષ વદ બીજ રવિવારે",
-            "date": "તા. ૨૪/૦૧/૨૦૨૭",
-            "time": "સવારે ૧૦:૦૦ કલાકે",
-            "venue": "ખાસ આમંત્રિત સ્નેહીજનો માટે • કન્યા પક્ષ"
+            "title": "|| સગાઈ ||",
+            "shortName": "સગાઈ",
+            "tithiDay": "પોષ વદ બીજ, રવિવાર",
+            "date": "૨૪/૦૧/૨૦૨૭",
+            "time": "સવારે ૦૯:૦૦ વાગ્યાથી",
+            "venue": "જેઠારામ પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
           },
           {
             "id": "sanjina-geet",
             "title": "|| સાંજીના ગીત ||",
             "shortName": "સાંજીના ગીત",
-            "tithiDay": "પોષ વદ બીજ રવિવારે",
-            "date": "તા. ૨૪/૦૧/૨૦૨૭",
-            "time": "રાત્રે ૮:૦૦ કલાકે",
-            "venue": "કાપડીયા નિવાસ, અરણિયાળા"
+            "tithiDay": "પોષ વદ બીજ, રવિવાર",
+            "date": "૨૪/૦૧/૨૦૨૭",
+            "time": "સાંજે ૦૪:૦૦ વાગ્યાથી",
+            "venue": "કાપડિયા નિવાસ, વડાલ"
           },
           {
             "id": "mandap-ropan",
-            "title": "|| મંડપ રોપણ ||",
-            "shortName": "મંડપ રોપણ",
-            "tithiDay": "પોષ વદ ચોથ સોમવારે",
-            "date": "તા. ૨૫/૦૧/૨૦૨૭",
-            "time": "સવારે ૮:૪૫ થી ૧૦:૧૫ કલાકે",
-            "venue": "કાપડીયા નિવાસ, અરણિયાળા"
+            "title": "|| માંડવા રોપણ ||",
+            "shortName": "માંડવા રોપણ",
+            "tithiDay": "પોષ વદ ચોથ, સોમવાર",
+            "date": "૨૫/૦૧/૨૦૨૭",
+            "time": "સવારે ૦૭:૦૦ વાગ્યે",
+            "venue": "કાપડિયા નિવાસ, વડાલ"
           },
           {
             "id": "bhojan-samarambh",
             "title": "|| ભોજન સમારંભ ||",
             "shortName": "ભોજન સમારંભ",
-            "tithiDay": "પોષ વદ પાંચમ મંગળવારે",
-            "date": "તા. ૨૬/૦૧/૨૦૨૭",
-            "time": "બપોરે ૧૨:૦૦ થી ૨:૩૦ કલાકે",
-            "venue": "શુભ મંડપ સ્થળ, અરણિયાળા"
+            "tithiDay": "પોષ વદ પાંચમ, મંગળવાર",
+            "date": "૨૬/૦૧/૨૦૨૭",
+            "time": "સવારે ૧૧:૦૦ થી બપોરે ૦૧:૦૦ વાગ્યા સુધી",
+            "venue": "જેઠારામ પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
           },
           {
             "id": "dandiya-ras",
             "title": "|| દાંડિયા રાસ ||",
             "shortName": "દાંડિયા રાસ",
-            "tithiDay": "પોષ વદ ચોથ સોમવારે",
-            "date": "તા. ૨૫/૦૧/૨૦૨૭",
-            "time": "રાત્રે ૮:૩૦ કલાકે",
-            "venue": "અરણિયાળા ઉત્સવ પરિસર"
+            "tithiDay": "પોષ વદ ચોથ, સોમવાર",
+            "date": "૨૫/૦૧/૨૦૨૭",
+            "time": "રાત્રે ૦૮:૦૦ વાગ્યાથી",
+            "venue": "જેઠારામ પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
+          },
+          {
+            "id": "jaan-aagman",
+            "title": "|| જાન આગમન ||",
+            "shortName": "જાન આગમન",
+            "tithiDay": "પોષ વદ પાંચમ, મંગળવાર",
+            "date": "૨૬/૦૧/૨૦૨૭",
+            "time": "સવારે ૦૭:૩૦ વાગ્યાથી",
+            "venue": "જેઠારામ પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
           },
           {
             "id": "hast-medap",
-            "title": "|| હસ્તમેળાપ ||",
-            "shortName": "હસ્તમેળાપ",
-            "tithiDay": "પોષ વદ પાંચમ મંગળવારે",
-            "date": "તા. ૨૬/૦૧/૨૦૨૭",
-            "time": "સાંજે ૬:૧૬ કલાકે",
-            "venue": "ખરાવાડ પ્લોટ, અરણિયાળા (તા. મેંદરડા)"
+            "title": "|| હસ્ત મેળાપ ||",
+            "shortName": "હસ્ત મેળાપ",
+            "tithiDay": "પોષ વદ પાંચમ, મંગળવાર",
+            "date": "૨૬/૦૧/૨૦૨૭",
+            "time": "સવારે ૧૧:૦૦ વાગ્યે (શુભ મુહૂર્ત)",
+            "venue": "જેઠારામ પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
           }
         ]
       },

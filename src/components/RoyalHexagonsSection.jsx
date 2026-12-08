@@ -3,10 +3,24 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '../context/LanguageContext'
 import '../styles/hexagons.css'
 
-const MAX_SLOTS = 7
-
-// Balanced orbital slots in viewport percentage coordinates (vw, vh); index 0 is Center Stage
+// Hand-tuned balanced orbital slots for 5, 6, 7 hexagons; dynamic elliptical ring for any other count
 const SLOTS_BY_COUNT = {
+  1: [{ x: 0, y: 0, scale: 1.25, opacity: 1.0, z: 50 }],
+  2: [
+    { x: 0,  y: 0,   scale: 1.25, opacity: 1.0,  z: 50 },
+    { x: 25, y: -12, scale: 0.85, opacity: 0.90, z: 20 }
+  ],
+  3: [
+    { x: 0,   y: 0,   scale: 1.25, opacity: 1.0,  z: 50 },
+    { x: -24, y: 16,  scale: 0.85, opacity: 0.90, z: 22 },
+    { x: 24,  y: -16, scale: 0.88, opacity: 0.90, z: 20 }
+  ],
+  4: [
+    { x: 0,   y: 0,   scale: 1.25, opacity: 1.0,  z: 50 },
+    { x: -23, y: 19,  scale: 0.86, opacity: 0.92, z: 25 },
+    { x: -24, y: -19, scale: 0.78, opacity: 0.88, z: 18 },
+    { x: 24,  y: -17, scale: 0.88, opacity: 0.90, z: 20 }
+  ],
   5: [
     { x: 0,   y: 0,   scale: 1.25, opacity: 1.0,  z: 50 },
     { x: -22, y: 20,  scale: 0.86, opacity: 0.92, z: 25 },
@@ -72,13 +86,26 @@ function getSlotIndex(hexIndex, centerIndex, total) {
 }
 
 function getSlotsForCount(count) {
-  return SLOTS_BY_COUNT[count] || SLOTS_BY_COUNT[7]
+  if (SLOTS_BY_COUNT[count]) return SLOTS_BY_COUNT[count]
+  const slots = [{ x: 0, y: 0, scale: 1.25, opacity: 1.0, z: 50 }]
+  const orbitCount = Math.max(0, count - 1)
+  for (let i = 0; i < orbitCount; i++) {
+    const angle = (i / orbitCount) * Math.PI * 2 - Math.PI / 2
+    slots.push({
+      x: Math.round(Math.cos(angle) * 28),
+      y: Math.round(Math.sin(angle) * 23),
+      scale: i % 2 === 0 ? 0.84 : 0.72,
+      opacity: i < 6 ? 0.88 : 0.65,
+      z: Math.max(8, 26 - i * 2)
+    })
+  }
+  return slots
 }
 
 /**
  * Renders the styled SVG shell matching each ceremony's visual variant.
  */
-const HexagonSvgShell = ({ variantId }) => {
+const HexagonSvgShell = ({ variantId, clipId }) => {
   switch (variantId) {
     case 'engagement':
       return (
@@ -97,12 +124,12 @@ const HexagonSvgShell = ({ variantId }) => {
       return (
         <svg viewBox="0 0 300 260" aria-hidden="true">
           <defs>
-            <clipPath id="hexWavyClip">
+            <clipPath id={clipId}>
               <path d={OUTER_HEX_PATH} />
             </clipPath>
           </defs>
           <path d={OUTER_HEX_PATH} fill="#112246" stroke="rgba(212, 175, 55, 0.4)" strokeWidth="1.5" />
-          <g clipPath="url(#hexWavyClip)" filter="url(#ridgeShadow)">
+          <g clipPath={`url(#${clipId})`} filter="url(#ridgeShadow)">
             {WAVY_RIBBONS.map((r, i) => (
               <path key={i} d={r.d} fill="none" stroke="url(#goldMetallic)" strokeWidth={r.width} />
             ))}
@@ -160,19 +187,20 @@ export const RoyalHexagonsSection = () => {
   const ceremonies = useMemo(() => {
     const rawList = Array.isArray(hexData.ceremonies) ? hexData.ceremonies : []
     return rawList.filter((item) => {
+      if (!item || !item.title) return false
       if (item.onlySelectedGuest && !isSelectedForEngagement) return false
       if (item.brideExcluded && isBrideSide) return false
       return true
     })
   }, [hexData.ceremonies, isSelectedForEngagement, isBrideSide])
 
-  const totalHexagons = ceremonies.length || 1
+  const totalHexagons = ceremonies.length
   const totalRef = useRef(totalHexagons)
   totalRef.current = totalHexagons
 
   const [activeCenter, setActiveCenter] = useState(0)
 
-  // Physics animation mutable states (allocated up to MAX_SLOTS to avoid reallocating on count changes)
+  // Physics animation mutable states dynamically matched to any array length
   const currentCenterRef = useRef(0)
   const previousCenterRef = useRef(0)
 
@@ -181,32 +209,24 @@ export const RoyalHexagonsSection = () => {
   const isTouchActiveRef = useRef(false)
   const touchActiveTimerRef = useRef(null)
 
-  const initialSlots = getSlotsForCount(totalHexagons)
-  const hexStatesRef = useRef(
-    Array.from({ length: MAX_SLOTS }, (_, i) => {
-      const slot = initialSlots[i % initialSlots.length]
-      return { x: slot.x, y: slot.y, scale: slot.scale, opacity: slot.opacity, z: slot.z }
-    })
-  )
+  const initialSlots = getSlotsForCount(Math.max(1, totalHexagons))
+  const hexStatesRef = useRef(initialSlots.map((slot) => ({ ...slot })))
+  const hexTargetsRef = useRef(initialSlots.map((slot) => ({ ...slot })))
 
-  const hexTargetsRef = useRef(
-    Array.from({ length: MAX_SLOTS }, (_, i) => {
-      const slot = initialSlots[i % initialSlots.length]
-      return { x: slot.x, y: slot.y, scale: slot.scale, opacity: slot.opacity, z: slot.z }
-    })
-  )
-
-  // Re-sync orbital targets whenever visible ceremony count changes (e.g. bride/groom or engagement selection)
+  // Re-sync orbital arrays & clamped active index whenever ceremony list changes
   useEffect(() => {
+    if (totalHexagons <= 0) return
     const clampedCenter = Math.min(currentCenterRef.current, totalHexagons - 1)
     currentCenterRef.current = clampedCenter
     setActiveCenter(clampedCenter)
     const slots = getSlotsForCount(totalHexagons)
-    for (let i = 0; i < totalHexagons; i++) {
-      const slot = slots[getSlotIndex(i, clampedCenter, totalHexagons)]
-      hexTargetsRef.current[i] = { ...slot }
-      hexStatesRef.current[i] = { ...slot }
-    }
+    hexTargetsRef.current = Array.from({ length: totalHexagons }, (_, i) => ({
+      ...slots[getSlotIndex(i, clampedCenter, totalHexagons)]
+    }))
+    hexStatesRef.current = Array.from({ length: totalHexagons }, (_, i) => ({
+      ...slots[getSlotIndex(i, clampedCenter, totalHexagons)]
+    }))
+    hexRefs.current.length = totalHexagons
   }, [totalHexagons])
 
   // Transition to specific hexagon (strictly clamped within 0 .. totalHexagons - 1)
@@ -610,13 +630,18 @@ export const RoyalHexagonsSection = () => {
     return () => cancelAnimationFrame(rafId)
   }, [])
 
+  if (totalHexagons === 0) {
+    return null
+  }
+
   const currentCeremony = ceremonies[activeCenter] || ceremonies[0]
 
   return (
     <section
       ref={sectionRef}
       id="celebrations-stack"
-      className="relative w-full h-[460svh] sm:h-[520vh] bg-transparent"
+      className="relative w-full bg-transparent"
+      style={{ height: totalHexagons <= 1 ? '100svh' : `${Math.max(180, totalHexagons * 72)}svh` }}
       aria-label="Royal Navy & Gold Hexagons Celebrations Orbit"
     >
       {/* Sticky Full-Viewport Stage */}
@@ -730,14 +755,14 @@ export const RoyalHexagonsSection = () => {
             const variant = getVariantForCeremony(ceremony.id, idx)
             return (
               <div
-                key={ceremony.id}
+                key={ceremony.id || idx}
                 ref={(el) => (hexRefs.current[idx] = el)}
                 className={`hexagon-item ${variant.className}`}
-                id={`hex-${ceremony.id}`}
+                id={`hex-${ceremony.id || idx}`}
                 onClick={() => jumpTo(idx)}
                 title={ceremony.shortName || ceremony.title}
               >
-                <HexagonSvgShell variantId={variant.id} />
+                <HexagonSvgShell variantId={variant.id} clipId={`hexWavyClip-${ceremony.id || idx}`} />
                 <div className={`hex-ceremony-content ${variant.needsBackdrop ? 'hex-ceremony-backdrop' : ''}`}>
                   <h3 className="hex-ceremony-title">{ceremony.title}</h3>
                   <div className="hex-ceremony-divider" aria-hidden="true">
