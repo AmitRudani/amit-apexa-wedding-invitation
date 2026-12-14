@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight, Eye } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { OrnateDivider, LotusFlourish } from './BotanicalOrnaments'
+import { KapText } from './KapText'
 
 export const GallerySection = () => {
   const { content } = useLanguage()
@@ -49,7 +50,7 @@ export const GallerySection = () => {
         <div className="text-center mb-12">
           <OrnateDivider className="mx-auto mb-3" />
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-royal text-[#EEE4DA] tracking-wider mb-3">
-            {content.gallery.sectionTitle}
+            <KapText text={content.gallery.sectionTitle} />
           </h2>
           <p className="text-xs sm:text-sm md:text-base text-[#D8C4AC]/85 font-serif-luxury max-w-lg mx-auto italic">
             {content.gallery.sectionSubtitle}

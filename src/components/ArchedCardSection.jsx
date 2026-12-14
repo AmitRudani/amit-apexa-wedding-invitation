@@ -2,6 +2,7 @@ import React, { useRef } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { useLanguage } from '../context/LanguageContext'
 import { LotusFlourish } from './BotanicalOrnaments'
+import { KapText } from './KapText'
 import { Sparkles, Calendar, MapPin, Clock } from 'lucide-react'
 
 /**
@@ -77,11 +78,6 @@ export const ArchedCardSection = () => {
       className="relative w-full min-h-[100svh] sm:min-h-screen py-10 sm:py-14 md:py-16 flex flex-col items-center justify-center px-3 sm:px-6 overflow-hidden select-none bg-transparent"
       aria-label="Interactive Arched Wedding Invitation Section"
     >
-      {/* Ambient Royal Blue Glow Backdrop */}
-      <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden">
-        <div className="w-[600px] h-[750px] rounded-full bg-[radial-gradient(circle,rgba(17,34,80,0.45)_0%,rgba(11,24,57,0.2)_50%,transparent_75%)] blur-2xl opacity-80" />
-      </div>
-
       {/* Subtle Ambient Section Header */}
       <motion.div
         style={{ opacity: burgOpacity }}
@@ -111,7 +107,7 @@ export const ArchedCardSection = () => {
             <img
               src="/assets/background_1.1_blue.png?v=3"
               alt="Arched Royal Blue Card"
-              className="w-full h-full object-fill filter drop-shadow-[0_18px_36px_rgba(0,0,0,0.7)]"
+              className="w-full h-full object-fill"
               draggable={false}
             />
           </motion.div>
@@ -129,7 +125,7 @@ export const ArchedCardSection = () => {
             <img
               src="/assets/background_1.0_white.png?v=3"
               alt="Arched White Invitation Card"
-              className="w-full h-full object-fill filter drop-shadow-[0_14px_30px_rgba(0,0,0,0.5)]"
+              className="w-full h-full object-fill"
               draggable={false}
             />
           </motion.div>
@@ -147,7 +143,7 @@ export const ArchedCardSection = () => {
             <img
               src="/assets/background_1.2_blue.png?v=3"
               alt="Royal Blue Velvet Ribbon Bow"
-              className="w-full h-auto object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.65)]"
+              className="w-full h-auto object-contain"
               draggable={false}
             />
           </motion.div>
@@ -165,11 +161,11 @@ export const ArchedCardSection = () => {
             {/* Top Header: Sacred Shloka & Eyebrow */}
             <div className="flex flex-col items-center gap-0.5 shrink-0 pt-1">
               <span className="text-[10px] sm:text-xs md:text-sm font-royal tracking-[0.25em] font-semibold drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)] text-[#8F6A37]">
-                {cardData.shloka}
+                <KapText text={cardData.shloka} />
               </span>
 
               <span className="text-[9px] sm:text-[10px] md:text-xs font-serif-luxury tracking-[0.3em] uppercase font-bold mt-0.5 text-[#755020]">
-                {cardData.eyebrow}
+                <KapText text={cardData.eyebrow} />
               </span>
             </div>
 
@@ -178,7 +174,7 @@ export const ArchedCardSection = () => {
               
               {/* Couple Grand Title in Royal Navy Blue Calligraphy */}
               <h3 className="font-script text-3xl xs:text-4xl sm:text-5xl md:text-[54px] font-normal leading-tight tracking-wide drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)] text-[#0B1839]">
-                {cardData.title}
+                <KapText text={cardData.title} />
               </h3>
 
               {/* Subtitle */}

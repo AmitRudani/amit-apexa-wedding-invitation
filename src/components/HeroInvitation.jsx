@@ -2,97 +2,7 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import { Calendar, Clock, MapPin } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
-
-// Elegant Royal Filigree Corner Bracket for Acrylic Card
-const AcrylicFiligreeCorner = ({ className = '', position = 'top-right' }) => {
-  const transform = {
-    'top-right': '',
-    'bottom-left': 'rotate(180deg)',
-    'top-left': 'scaleX(-1)',
-    'bottom-right': 'scaleY(-1)',
-  }[position] || ''
-
-  return (
-    <svg
-      viewBox="0 0 100 100"
-      className={className}
-      style={{ transform }}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M95 5 C68 5, 48 14, 34 28 C20 42, 12 64, 5 95"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      />
-      <path
-        d="M95 5 L95 24 M95 5 L76 5"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      />
-      <path
-        d="M84 16 C64 18, 46 29, 34 42 C22 55, 14 74, 8 86"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        strokeDasharray="2 3"
-        strokeLinecap="round"
-      />
-      <circle cx="95" cy="5" r="2.5" fill="currentColor" />
-      <circle cx="76" cy="5" r="1.5" fill="currentColor" />
-      <circle cx="95" cy="24" r="1.5" fill="currentColor" />
-      <path
-        d="M62 24 C70 19, 78 22, 80 30 C82 38, 74 44, 66 40 C58 36, 60 26, 62 24 Z"
-        stroke="currentColor"
-        strokeWidth="1"
-        fill="currentColor"
-        fillOpacity="0.2"
-      />
-      <path
-        d="M24 62 C19 70, 22 78, 30 80 C38 82, 44 74, 40 66 C36 58, 26 60, 24 62 Z"
-        stroke="currentColor"
-        strokeWidth="1"
-        fill="currentColor"
-        fillOpacity="0.2"
-      />
-      <path
-        d="M48 44 C53 40, 58 43, 57 49 C55 54, 49 56, 45 52 C41 48, 44 43, 48 44 Z"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        fill="currentColor"
-        fillOpacity="0.25"
-      />
-    </svg>
-  )
-}
-
-// Symmetrical Royal Filigree Flourish Divider
-const AcrylicFlourishDivider = ({ className = '' }) => (
-  <svg
-    viewBox="0 0 240 20"
-    className={className}
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path
-      d="M10 10 H88 M152 10 H230"
-      stroke="currentColor"
-      strokeWidth="1"
-      strokeLinecap="round"
-    />
-    <circle cx="10" cy="10" r="1.8" fill="currentColor" />
-    <circle cx="230" cy="10" r="1.8" fill="currentColor" />
-    <path
-      d="M94 10 C104 5, 112 6, 120 10 C128 6, 136 5, 146 10 C136 15, 128 14, 120 10 C112 14, 104 15, 94 10 Z"
-      stroke="currentColor"
-      strokeWidth="1"
-      fill="currentColor"
-      fillOpacity="0.3"
-    />
-    <circle cx="120" cy="10" r="2" fill="currentColor" />
-  </svg>
-)
+import { KapText } from './KapText'
 
 export const HeroInvitation = () => {
   const { content, isGujarati, isBrideSide } = useLanguage()
@@ -126,7 +36,7 @@ export const HeroInvitation = () => {
   return (
     <section
       id="invitation"
-      className="relative min-h-[100svh] sm:min-h-screen pt-24 sm:pt-32 pb-24 px-3 sm:px-6 flex items-center justify-center overflow-visible"
+      className="relative min-h-[100svh] sm:min-h-screen pt-24 sm:pt-32 pb-24 px-3 sm:px-6 flex items-center justify-center overflow-x-clip overflow-y-visible"
     >
       {/* 3D Glossy Acrylic Plaque Container (Enlarged for Extra Breathing Room) */}
       <motion.div
@@ -150,7 +60,7 @@ export const HeroInvitation = () => {
         {/* ========================================================= */}
 
         {/* Top-Left Corner Bouquet: Deep Velvet Burgundy Rose + Blush Rose + Gold Leaves */}
-        <div className="absolute -top-14 -left-12 sm:-top-24 sm:-left-24 md:-top-28 md:-left-28 lg:-top-32 lg:-left-32 w-44 sm:w-64 md:w-76 pointer-events-none z-30 select-none">
+        <div className="absolute -top-16 -left-9 sm:-top-24 sm:-left-24 md:-top-28 md:-left-28 lg:-top-32 lg:-left-32 w-28 xs:w-32 sm:w-64 md:w-76 pointer-events-none z-20 sm:z-30 select-none">
           <img
             src="/assets/acrylic_floral_tl.png"
             alt="Velvet Burgundy & Blush Rose Floral Arrangement"
@@ -160,7 +70,7 @@ export const HeroInvitation = () => {
         </div>
 
         {/* Bottom-Right Corner Bouquet: Burgundy & Blush Roses + Cascading Gold Foliage */}
-        <div className="absolute -bottom-16 -right-12 sm:-bottom-28 sm:-right-24 md:-bottom-32 md:-right-28 lg:-bottom-36 lg:-right-32 w-48 sm:w-72 md:w-84 pointer-events-none z-30 select-none">
+        <div className="absolute -bottom-16 -right-9 sm:-bottom-28 sm:-right-24 md:-bottom-32 md:-right-28 lg:-bottom-36 lg:-right-32 w-32 xs:w-36 sm:w-72 md:w-84 pointer-events-none z-20 sm:z-30 select-none">
           <img
             src="/assets/acrylic_floral_br.png"
             alt="Burgundy Rose & Trailing Gold Foliage Bouquet"
@@ -170,24 +80,14 @@ export const HeroInvitation = () => {
         </div>
 
         {/* ========================================================= */}
-        {/* INNER GOLD HAIRLINE INLAY BORDER & FILIGREE CORNERS       */}
+        {/* INNER GOLD HAIRLINE INLAY BORDER                          */}
         {/* ========================================================= */}
         <div className="absolute inset-5 sm:inset-7 md:inset-8 rounded-[24px] sm:rounded-[32px] border border-[#E5C158]/45 pointer-events-none" />
-
-        {/* Top-Right Filigree Corner Bracket */}
-        <div className="absolute top-6 right-6 sm:top-8 sm:right-8 w-12 h-12 sm:w-16 sm:h-16 text-[#E5C158]/85 pointer-events-none z-20">
-          <AcrylicFiligreeCorner position="top-right" className="w-full h-full" />
-        </div>
-
-        {/* Bottom-Left Filigree Corner Bracket */}
-        <div className="absolute bottom-6 left-6 sm:bottom-8 sm:left-8 w-12 h-12 sm:w-16 sm:h-16 text-[#E5C158]/85 pointer-events-none z-20">
-          <AcrylicFiligreeCorner position="bottom-left" className="w-full h-full" />
-        </div>
 
         {/* ========================================================= */}
         {/* CARD STATIONERY CONTENT                                    */}
         {/* ========================================================= */}
-        <div className="relative z-10 pt-3 sm:pt-6 pb-2 px-3 sm:px-6 md:px-8">
+        <div className="relative z-30 pt-7 pb-8 sm:pt-6 sm:pb-2 px-3 sm:px-6 md:px-8">
           
           {/* ========================================================= */}
           {/* SACRED TRIAD OF THREE DEITIES WITH NAMES                  */}
@@ -195,9 +95,9 @@ export const HeroInvitation = () => {
           {/* Left & Right: Flanking Deities (Positioned Further Down)   */}
           {/* Dynamic names from content.deities (EN & Gujarati)       */}
           {/* ========================================================= */}
-          <div className="flex items-start justify-center gap-2 sm:gap-6 md:gap-8 mb-6 sm:mb-8 pt-1 sm:pt-2">
+          <div className="flex items-start justify-center gap-1 sm:gap-6 md:gap-8 -mx-2 sm:mx-0 mb-6 sm:mb-8 pt-1 sm:pt-2">
             {/* Left Deity: Maa Momai (Stepped Further Down) */}
-            <div className="flex flex-col items-center translate-y-7 sm:translate-y-10 md:translate-y-12 w-28 sm:w-36 text-center transition-transform duration-300">
+            <div className="flex flex-col items-center translate-y-7 sm:translate-y-10 md:translate-y-12 flex-1 min-w-0 sm:flex-none sm:w-36 text-center transition-transform duration-300">
               <div className="relative mb-1">
                 <div className="absolute inset-0 rounded-full bg-amber-300/20 blur-md pointer-events-none" />
                 <img
@@ -207,13 +107,13 @@ export const HeroInvitation = () => {
                   loading="eager"
                 />
               </div>
-              <p className="text-[8.5px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.2em] text-[#E2C992] font-serif-luxury font-semibold uppercase leading-tight drop-shadow-sm">
+              <p className="text-[7px] xs:text-[8px] sm:text-[10px] tracking-[0.02em] sm:tracking-[0.2em] whitespace-nowrap text-[#E2C992] font-serif-luxury font-semibold uppercase leading-tight drop-shadow-sm">
                 {content.deities?.left || '|| SHREE MOMAI MAA ||'}
               </p>
             </div>
 
             {/* Center Deity: Lord Ganesh (Elevated Slightly Upwards) */}
-            <div className="flex flex-col items-center z-10 -translate-y-2 sm:-translate-y-4 md:-translate-y-5 w-32 sm:w-44 text-center transition-transform duration-300">
+            <div className="flex flex-col items-center z-10 -translate-y-2 sm:-translate-y-4 md:-translate-y-5 flex-[1.15] min-w-0 sm:flex-none sm:w-44 text-center transition-transform duration-300">
               <div className="relative mb-1">
                 <div className="absolute inset-0 rounded-full bg-amber-300/30 blur-lg pointer-events-none" />
                 <img
@@ -223,13 +123,16 @@ export const HeroInvitation = () => {
                   loading="eager"
                 />
               </div>
-              <p className="text-[10px] sm:text-[12px] tracking-[0.22em] sm:tracking-[0.26em] text-[#E5C158] font-serif-luxury font-bold uppercase leading-tight drop-shadow-[0_1px_8px_rgba(229,193,88,0.4)]">
+              <p className="text-[7.5px] xs:text-[8.5px] sm:text-[12px] tracking-[0.03em] sm:tracking-[0.26em] whitespace-nowrap text-[#E5C158] font-serif-luxury font-bold uppercase leading-tight drop-shadow-[0_1px_8px_rgba(229,193,88,0.4)]">
                 {content.deities?.center || '|| SHREE GANESHAY NAMAH ||'}
+              </p>
+              <p className="mt-5 sm:mt-7 md:mt-8 text-[7.5px] xs:text-[8.5px] sm:text-[11px] tracking-[0.04em] sm:tracking-[0.22em] whitespace-nowrap text-[#E2C992] font-serif-luxury font-semibold leading-tight drop-shadow-[0_1px_6px_rgba(229,193,88,0.3)]">
+                {content.deities?.centerSub || (isGujarati ? '|| પરબત બાપા ||' : '|| Parbat Bapa ||')}
               </p>
             </div>
 
             {/* Right Deity: Maa Khodiyar (Stepped Further Down) */}
-            <div className="flex flex-col items-center translate-y-7 sm:translate-y-10 md:translate-y-12 w-28 sm:w-36 text-center transition-transform duration-300">
+            <div className="flex flex-col items-center translate-y-7 sm:translate-y-10 md:translate-y-12 flex-1 min-w-0 sm:flex-none sm:w-36 text-center transition-transform duration-300">
               <div className="relative mb-1">
                 <div className="absolute inset-0 rounded-full bg-amber-300/20 blur-md pointer-events-none" />
                 <img
@@ -239,7 +142,7 @@ export const HeroInvitation = () => {
                   loading="eager"
                 />
               </div>
-              <p className="text-[8.5px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.2em] text-[#E2C992] font-serif-luxury font-semibold uppercase leading-tight drop-shadow-sm">
+              <p className="text-[7px] xs:text-[8px] sm:text-[10px] tracking-[0.02em] sm:tracking-[0.2em] whitespace-nowrap text-[#E2C992] font-serif-luxury font-semibold uppercase leading-tight drop-shadow-sm">
                 {content.deities?.right || '|| SHREE KHODIYAR MAA ||'}
               </p>
             </div>
@@ -257,27 +160,30 @@ export const HeroInvitation = () => {
             {content.invitation.blessing}
           </p>
 
-          {/* Parents' Names (Two Columns with Fine Vertical Hairline Divider) */}
-          <div className="grid grid-cols-2 gap-2 sm:gap-4 my-2.5 max-w-md mx-auto text-center relative py-1">
+          {/* Parents' Names (Mobile: clean vertical stack; Desktop: Two Columns with Vertical Hairline) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4 my-2.5 max-w-md mx-auto text-center relative py-1">
             {/* First Side's Parents (Bride on Bride-side URL, Groom on Groom-side URL) */}
-            <div className="px-1 sm:px-2">
-              <p className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined">
+            <div className="px-1 sm:px-2 flex flex-col justify-center space-y-0.5">
+              <p className="text-[10px] xs:text-[10.5px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined leading-snug">
                 {firstPartner.father}
               </p>
-              <p className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined">
+              <p className="text-[10px] xs:text-[10.5px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined leading-snug">
                 {firstPartner.mother}
               </p>
             </div>
 
-            {/* Fine Center Hairline Divider */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-px h-8 bg-gradient-to-b from-transparent via-[#E5C158]/70 to-transparent" />
+            {/* Mobile Horizontal Hairline Divider */}
+            <div className="sm:hidden mx-auto w-24 h-px bg-gradient-to-r from-transparent via-[#E5C158]/60 to-transparent" />
+
+            {/* Desktop Vertical Center Hairline Divider */}
+            <div className="hidden sm:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-px h-8 bg-gradient-to-b from-transparent via-[#E5C158]/70 to-transparent" />
 
             {/* Second Side's Parents */}
-            <div className="px-1 sm:px-2">
-              <p className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined">
+            <div className="px-1 sm:px-2 flex flex-col justify-center space-y-0.5">
+              <p className="text-[10px] xs:text-[10.5px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined leading-snug">
                 {secondPartner.father}
               </p>
-              <p className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined">
+              <p className="text-[10px] xs:text-[10.5px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined leading-snug">
                 {secondPartner.mother}
               </p>
             </div>
@@ -288,12 +194,9 @@ export const HeroInvitation = () => {
             <div className="flex items-center justify-center gap-3">
               <span className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-[#E5C158]/50" />
               <p className="text-[10.5px] sm:text-[11.5px] tracking-[0.32em] text-[#E2C992] uppercase font-sans-refined font-medium">
-                {isGujarati ? 'લગ્ન આમંત્રણ' : 'THE WEDDING CELEBRATION'}
+                <KapText text={isGujarati ? 'લગ્ન આમંત્રણ' : 'THE WEDDING CELEBRATION'} />
               </p>
               <span className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-[#E5C158]/50" />
-            </div>
-            <div className="flex justify-center mt-1">
-              <AcrylicFlourishDivider className="w-24 sm:w-32 h-2.5 text-[#E5C158]/60" />
             </div>
           </div>
 
@@ -304,7 +207,7 @@ export const HeroInvitation = () => {
             {/* FIRST PARTNER NAME */}
             <div className="text-center">
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-script gold-calligraphy-gradient drop-shadow-[0_2px_16px_rgba(229,193,88,0.35)] font-normal leading-tight">
-                {firstPartner.name}
+                <KapText text={firstPartner.name} />
               </h1>
               <p className="text-[10px] sm:text-[11px] font-serif-luxury italic text-[#E2C992]/80 mt-0.5">
                 {firstPartner.relationLabel} {firstPartner.father} &amp; {firstPartner.mother}
@@ -323,7 +226,7 @@ export const HeroInvitation = () => {
             {/* SECOND PARTNER NAME */}
             <div className="text-center">
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-script gold-calligraphy-gradient drop-shadow-[0_2px_16px_rgba(229,193,88,0.35)] font-normal leading-tight">
-                {secondPartner.name}
+                <KapText text={secondPartner.name} />
               </h1>
               <p className="text-[10px] sm:text-[11px] font-serif-luxury italic text-[#E2C992]/80 mt-0.5">
                 {secondPartner.relationLabel} {secondPartner.father} &amp; {secondPartner.mother}
@@ -380,18 +283,6 @@ export const HeroInvitation = () => {
               <span className="text-[8px] sm:text-[9px] tracking-wider uppercase font-sans-refined text-[#F3EBDD]/70">
                 {content.eventDetails.location}
               </span>
-            </div>
-          </div>
-
-          {/* ========================================================= */}
-          {/* FOOTER RECEPTION NOTICE & ORNAMENTAL FLOURISH             */}
-          {/* ========================================================= */}
-          <div className="text-center mt-3 sm:mt-4">
-            <p className="text-[10px] sm:text-[11px] tracking-[0.26em] text-[#E5C158] uppercase font-sans-refined font-semibold drop-shadow-sm">
-              {content.invitation.reception}
-            </p>
-            <div className="flex justify-center mt-1 opacity-80">
-              <AcrylicFlourishDivider className="w-24 sm:w-32 h-2.5 text-[#E5C158]" />
             </div>
           </div>
 

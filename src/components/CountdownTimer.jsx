@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useLanguage } from '../context/LanguageContext'
 import { LotusFlourish } from './BotanicalOrnaments'
+import { KapText } from './KapText'
 
 export const CountdownTimer = () => {
   const { content, meta } = useLanguage()
@@ -49,7 +50,7 @@ export const CountdownTimer = () => {
           <LotusFlourish className="w-8 h-5 text-[#C8A49F]" />
         </div>
         <h2 className="text-2xl sm:text-3xl font-royal text-[#EEE4DA] tracking-wider mb-2">
-          {content.countdown.title}
+          <KapText text={content.countdown.title} />
         </h2>
         <p className="text-xs sm:text-sm text-[#D8C4AC]/85 font-serif-luxury max-w-md mx-auto mb-8 italic">
           {content.countdown.subtitle}

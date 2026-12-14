@@ -47,12 +47,12 @@ export const Navbar = ({
         </a>
       </div>
 
-      {/* 2. RIGHT CORNER: FLOATING CONTROLS DOCK */}
-      <div className="fixed top-3 right-3 sm:top-5 sm:right-5 z-50 flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+      {/* 2. FLOATING CONTROLS DOCK (Mobile: small round buttons at bottom-right corner; Desktop: top-right pills) */}
+      <div className="fixed bottom-4 right-3 sm:bottom-auto sm:top-5 sm:right-5 z-50 flex flex-col sm:flex-row items-center gap-2 pointer-events-auto">
         {/* Button 1: Cosmic Background Switcher */}
         <button
           onClick={onToggleBackground}
-          className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full border border-[#E0C58F]/50 bg-[#0B1839]/90 hover:bg-[#3C5070] hover:border-[#E0C58F] backdrop-blur-md text-[#F5F0E9] text-xs font-semibold tracking-wider transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.85)] cursor-pointer"
+          className="flex items-center justify-center w-9 h-9 p-0 sm:w-auto sm:h-auto sm:gap-1.5 sm:px-3 sm:py-1.5 rounded-full border border-[#E0C58F]/50 bg-[#0B1839]/90 hover:bg-[#3C5070] hover:border-[#E0C58F] backdrop-blur-md text-[#F5F0E9] text-xs font-semibold tracking-wider transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.85)] cursor-pointer"
           aria-label="Switch Cosmic Background"
           title={
             activeBackground === 'bokeh'
@@ -62,15 +62,15 @@ export const Navbar = ({
         >
           {activeBackground === 'bokeh' ? (
             <>
-              <Sparkles className="w-3.5 h-3.5 text-[#E0C58F]" />
-              <span className="text-[10px] sm:text-[11px] font-sans-refined uppercase tracking-wider text-[#E0C58F]">
+              <Sparkles className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#E0C58F]" />
+              <span className="hidden sm:inline text-[11px] font-sans-refined uppercase tracking-wider text-[#E0C58F]">
                 Bokeh
               </span>
             </>
           ) : (
             <>
-              <Orbit className="w-3.5 h-3.5 text-[#D9CBC2]" />
-              <span className="text-[10px] sm:text-[11px] font-sans-refined uppercase tracking-wider text-[#E0C58F]">
+              <Orbit className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#D9CBC2]" />
+              <span className="hidden sm:inline text-[11px] font-sans-refined uppercase tracking-wider text-[#E0C58F]">
                 Galaxy
               </span>
             </>
@@ -80,21 +80,26 @@ export const Navbar = ({
         {/* Button 2: Language Switcher (EN | ગુજરાતી) */}
         <button
           onClick={toggleLanguage}
-          className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full border border-[#E0C58F]/50 bg-[#0B1839]/90 hover:bg-[#3C5070] hover:border-[#E0C58F] backdrop-blur-md text-[#F5F0E9] text-xs font-semibold tracking-wider transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.85)] cursor-pointer"
+          className="flex items-center justify-center w-9 h-9 p-0 sm:w-auto sm:h-auto sm:gap-1.5 sm:px-3 sm:py-1.5 rounded-full border border-[#E0C58F]/50 bg-[#0B1839]/90 hover:bg-[#3C5070] hover:border-[#E0C58F] backdrop-blur-md text-[#F5F0E9] text-xs font-semibold tracking-wider transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.85)] cursor-pointer"
           aria-label="Switch Language"
           title="Switch Language (English / ગુજરાતી)"
         >
-          <Globe className="w-3.5 h-3.5 text-[#D9CBC2]" />
-          <span className={language === 'en' ? 'text-[#E0C58F] font-bold' : 'text-[#D9CBC2]/70'}>
-            EN
+          <span className="sm:hidden text-[10px] font-bold text-[#E0C58F] leading-none">
+            {language === 'en' ? 'EN' : 'ગુ'}
           </span>
-          <span className="text-[#E0C58F]/40">|</span>
-          <span
-            className={`font-gujarati ${
-              language === 'gu' ? 'text-[#E0C58F] font-bold' : 'text-[#D9CBC2]/70'
-            }`}
-          >
-            ગુજરાતી
+          <span className="hidden sm:inline-flex items-center gap-1.5">
+            <Globe className="w-3.5 h-3.5 text-[#D9CBC2]" />
+            <span className={language === 'en' ? 'text-[#E0C58F] font-bold' : 'text-[#D9CBC2]/70'}>
+              EN
+            </span>
+            <span className="text-[#E0C58F]/40">|</span>
+            <span
+              className={`font-gujarati ${
+                language === 'gu' ? 'text-[#E0C58F] font-bold' : 'text-[#D9CBC2]/70'
+              }`}
+            >
+              ગુજરાતી
+            </span>
           </span>
         </button>
 

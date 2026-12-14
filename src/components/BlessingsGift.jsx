@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Heart } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { LotusFlourish } from './BotanicalOrnaments'
+import { KapText } from './KapText'
 
 export const BlessingsGift = () => {
   const { content } = useLanguage()
@@ -24,7 +25,7 @@ export const BlessingsGift = () => {
           </div>
 
           <h3 className="text-2xl sm:text-3xl font-royal text-[#EEE4DA] mb-3">
-            {blessings.title}
+            <KapText text={blessings.title} />
           </h3>
 
           <p className="text-sm sm:text-base text-[#D8C4AC] font-serif-luxury italic leading-relaxed max-w-lg mx-auto mb-4">

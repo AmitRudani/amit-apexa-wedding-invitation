@@ -54,9 +54,127 @@
   letter-spacing: 0.15em;
 }
 
-/* Gujarati Font Class */
+@font-face {
+  font-family: 'KAP19';
+  src: url('/fonts/KAP__19_.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Gujarati Font Classes */
 .font-gujarati {
   font-family: 'Noto Serif Gujarati', 'Rasa', serif;
+}
+
+.font-kap19 {
+  font-family: 'KAP19', 'Noto Serif Gujarati', serif;
+  font-weight: 400 !important;
+  font-style: normal;
+  font-variant: normal;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* Neo-Tactile Frosted Glass Card Design System (Royal Navy + Sapphire + Quicksand Gold) */
+.neo-tactile-shell {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(60, 80, 112, 0.34) 0%,
+    rgba(19, 39, 86, 0.56) 46%,
+    rgba(8, 19, 48, 0.78) 100%
+  );
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  border: 1.5px solid rgba(224, 197, 143, 0.34);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(245, 240, 233, 0.38),
+    inset 1px 0 2px rgba(245, 240, 233, 0.16),
+    inset 0 -2px 10px rgba(224, 197, 143, 0.22),
+    0 26px 60px -12px rgba(2, 6, 20, 0.9),
+    0 0 28px rgba(60, 80, 112, 0.25);
+}
+
+.neo-tactile-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(245, 240, 233, 0.45) 0%,
+    transparent 35%,
+    transparent 65%,
+    rgba(224, 197, 143, 0.72) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.neo-tactile-surface {
+  background: linear-gradient(
+    150deg,
+    rgba(60, 80, 112, 0.4) 0%,
+    rgba(23, 45, 99, 0.62) 55%,
+    rgba(11, 24, 57, 0.8) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(245, 240, 233, 0.18);
+  box-shadow:
+    inset 0 1px 1px rgba(245, 240, 233, 0.3),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.38),
+    0 14px 30px -8px rgba(2, 6, 18, 0.78);
+}
+
+.neo-tactile-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 14, 34, 0.92) 0%,
+    rgba(13, 27, 64, 0.88) 100%
+  );
+  border: 1px solid rgba(224, 197, 143, 0.22);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.75),
+    inset 0 -1px 0 rgba(245, 240, 233, 0.14),
+    0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.neo-tactile-pill {
+  background: linear-gradient(
+    160deg,
+    rgba(49, 77, 134, 0.85) 0%,
+    rgba(20, 41, 90, 0.92) 100%
+  );
+  border: 1px solid rgba(224, 197, 143, 0.28);
+  box-shadow:
+    inset 0 1px 1px rgba(245, 240, 233, 0.32),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.42),
+    0 8px 18px -4px rgba(2, 6, 18, 0.75);
+}
+
+.neo-tactile-pill-active {
+  background: linear-gradient(135deg, #E0C58F 0%, #F5F0E9 50%, #D9B778 100%);
+  color: #0B1839;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.75),
+    0 10px 24px -4px rgba(224, 197, 143, 0.42);
+}
+
+.neo-tactile-halo {
+  background: linear-gradient(145deg, rgba(40, 68, 126, 0.95) 0%, rgba(11, 24, 57, 0.98) 100%);
+  border: 1.5px solid rgba(224, 197, 143, 0.72);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.72),
+    0 0 22px rgba(224, 197, 143, 0.38),
+    inset 0 1.5px 2px rgba(245, 240, 233, 0.45);
 }
 
 /* Royal Quicksand & Swan Wing Gradient Text & Effects */

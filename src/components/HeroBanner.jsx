@@ -2,8 +2,8 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
-import { LotusFlourish, OrnateDivider } from './BotanicalOrnaments'
 import { MonogramSeal } from './MonogramSeal'
+import { KapText } from './KapText'
 
 export const HeroBanner = () => {
   const { content, isBrideSide } = useLanguage()
@@ -119,11 +119,8 @@ export const HeroBanner = () => {
       <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 text-center pt-28 pb-20 flex flex-col items-center justify-center">
         {/* Sacred Ganesh Invocation */}
         <div className="mb-3">
-          <div className="flex justify-center mb-1">
-            <LotusFlourish className="w-12 h-6 text-[#D8C4AC]" />
-          </div>
           <p className="text-[11px] sm:text-xs uppercase tracking-[0.32em] text-[#C8A49F] font-serif-luxury font-semibold drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
-            {content.invitation.ganeshMantra || '|| SHREE GANESHAY NAMAH ||'}
+            <KapText text={content.invitation.ganeshMantra || '|| SHREE GANESHAY NAMAH ||'} />
           </p>
         </div>
 
@@ -134,16 +131,16 @@ export const HeroBanner = () => {
 
         {/* Couple Names */}
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-royal tracking-widest text-[#EEE4DA] my-3 sm:my-4 drop-shadow-[0_6px_35px_rgba(0,0,0,0.98)]">
-          {firstPartner}{' '}
+          <KapText text={firstPartner} />{' '}
           <span className="text-[#C8A49F] font-script text-5xl sm:text-7xl md:text-8xl inline-block px-1 align-middle">
             &
           </span>{' '}
-          {secondPartner}
+          <KapText text={secondPartner} />
         </h1>
 
-        {/* Ornate Divider */}
+        {/* Clean Hairline Divider */}
         <div className="w-full max-w-xs mx-auto my-3">
-          <OrnateDivider className="w-full" />
+          <div className="h-px w-full bg-gradient-to-r from-transparent via-[#D8C4AC]/70 to-transparent" />
         </div>
 
         {/* Tagline */}

@@ -3,6 +3,7 @@ import { ArrowUp, Heart } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { BotanicalCorner, LotusFlourish, OrnateDivider } from './BotanicalOrnaments'
 import { MonogramSeal } from './MonogramSeal'
+import { KapText } from './KapText'
 
 export const Footer = () => {
   const { content, isBrideSide } = useLanguage()
@@ -24,7 +25,7 @@ export const Footer = () => {
 
         {/* Couple Names */}
         <h2 className="text-3xl sm:text-4xl font-royal text-[#EEE4DA] tracking-widest">
-          {firstPartner} & {secondPartner}
+          <KapText text={firstPartner} /> & <KapText text={secondPartner} />
         </h2>
 
         {/* Tagline */}

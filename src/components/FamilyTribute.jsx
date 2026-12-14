@@ -1,62 +1,42 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Sparkles, MapPin } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
-import { BotanicalCorner, LotusFlourish, OrnateDivider } from './BotanicalOrnaments'
+import { LotusFlourish, OrnateDivider } from './BotanicalOrnaments'
+import { KapText } from './KapText'
 
 /**
- * Royal Sapphire Raised Plaque Component (શાહી નીલમ નેમપ્લેટ)
- *
- * Designed specifically for the Royal Navy & Quicksand Gold theme:
- * - Rounded architectural plaque (rounded-2xl) that accommodates single or wrapped lines without clipping
- * - Alternating ltr/rtl sapphire navy gradients (#0E1E46 -> #1B3570 -> #2C487D)
- * - Fine Quicksand gold border & specular sheen sweep on hover
+ * Neo-Tactile Frosted Sapphire Nameplate (શાહી નીલમ નેમપ્લેટ)
  */
-const SapphireNameplate = ({ children, className = '', direction = 'ltr' }) => {
-  const gradientClass = direction === 'rtl'
-    ? 'bg-gradient-to-r from-[#2C487D]/95 via-[#1B3570]/95 to-[#0E1E46]/95'
-    : 'bg-gradient-to-r from-[#0E1E46]/95 via-[#1B3570]/95 to-[#2C487D]/95'
-
-  return (
-    <div
-      className={`group relative rounded-2xl px-3.5 sm:px-6 py-3 sm:py-3.5 border border-[#E0C58F]/30 hover:border-[#E0C58F]/70 shadow-[0_12px_28px_-6px_rgba(0,0,0,0.85),0_4px_14px_rgba(11,24,57,0.65),inset_0_1px_1px_rgba(245,240,233,0.22),inset_0_-1px_2px_rgba(0,0,0,0.45)] hover:shadow-[0_16px_36px_rgba(60,80,112,0.55),inset_0_1px_1px_rgba(245,240,233,0.35)] hover:-translate-y-0.5 transition-all duration-300 cursor-default select-none overflow-hidden raised-nameplate ${gradientClass} ${className}`}
-    >
-      {/* Specular Sheen Sweep on Hover */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F5F0E9]/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
-      <div className="relative z-10 w-full">
-        {children}
-      </div>
+const SapphireNameplate = ({ children, className = '' }) => (
+  <div
+    className={`group relative rounded-xl sm:rounded-2xl px-3.5 sm:px-5 py-2 sm:py-2.5 neo-tactile-surface hover:-translate-y-0.5 transition-all duration-300 cursor-default select-none overflow-hidden raised-nameplate ${className}`}
+  >
+    {/* Specular Sheen Sweep on Hover */}
+    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F5F0E9]/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
+    <div className="relative z-10 w-full">
+      {children}
     </div>
-  )
-}
+  </div>
+)
 
 /**
  * Mobile-Friendly & Desktop Supporting Member Card Content
  * - Ensures 100% full name visibility on mobile (zero truncation)
- * - Stacks badge cleanly below name on mobile, aligns inline on sm+
+ * - Compact vertical profile without leading icon medallion
  */
 const MemberPlaqueContent = ({ name, badge, icon = null }) => (
-  <div className="flex items-start sm:items-center gap-3">
-    {/* Gilded Medallion Star */}
-    <div className="shrink-0 mt-0.5 sm:mt-0 w-7 h-7 rounded-full p-0.5 bg-gradient-to-tr from-[#B09664] via-[#F5F0E9] to-[#E0C58F] shadow-md flex items-center justify-center">
-      <div className="w-full h-full rounded-full bg-[#0B1839] border border-[#E0C58F]/30 flex items-center justify-center text-[10px] text-[#E0C58F]">
-        ✦
-      </div>
-    </div>
+  <div className="flex items-center justify-between gap-2 sm:gap-3">
+    <span className="flex-1 min-w-0 text-[14.5px] sm:text-[15.5px] font-bold text-[#F5F0E9] group-hover:text-[#E0C58F] transition-colors leading-snug break-words drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] font-serif-luxury">
+      {name}
+    </span>
 
-    {/* Name & Metadata */}
-    <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-3">
-      <span className="text-[15px] sm:text-base font-bold text-[#F5F0E9] group-hover:text-[#E0C58F] transition-colors leading-snug break-words drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] font-serif-luxury">
-        {name}
+    {badge && (
+      <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-sans-refined uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-[#0B1839]/80 border border-[#E0C58F]/30 text-[#E0C58F] shrink-0 font-medium shadow-inner">
+        {icon}
+        <span>{badge}</span>
       </span>
-
-      {badge && (
-        <span className="self-start sm:self-auto inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-sans-refined uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-[#0B1839]/80 border border-[#E0C58F]/30 text-[#E0C58F] shrink-0 font-medium shadow-inner">
-          {icon}
-          <span>{badge}</span>
-        </span>
-      )}
-    </div>
+    )}
   </div>
 )
 
@@ -69,6 +49,17 @@ const MemberPlaqueContent = ({ name, badge, icon = null }) => (
 export const FamilyTribute = () => {
   const { content, isGujarati } = useLanguage()
   const [activeTab, setActiveTab] = useState('all')
+  const [isMobileView, setIsMobileView] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  )
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)')
+    const onChange = (e) => setIsMobileView(e.matches)
+    setIsMobileView(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
   const tribute = content.familyTribute || {}
   const snehadhin = tribute.snehadhin || {}
@@ -133,7 +124,7 @@ export const FamilyTribute = () => {
       defaultTitle: isGujarati ? 'દર્શનાભિલાષી' : 'દર્શનાભિલાષી (Darshanabhilashi)',
       defaultSubtitle: isGujarati ? 'સ્નેહાળ સ્વજનો અને યુવા વર્ગ' : 'Seekers of Your Gracious Presence',
       defaultFooter: isGujarati ? 'આપના શુભ આગમનની મીઠી પ્રતીક્ષામાં...' : 'Warmly looking forward to welcoming you...',
-      fallbackMemberBadge: isGujarati ? 'શુભેચ્છક' : 'Well-Wisher',
+      fallbackMemberBadge: '',
       useLocationIcon: false,
       delay: 0.05
     },
@@ -203,7 +194,11 @@ export const FamilyTribute = () => {
     ...pakshTabs
   ]
 
-  const currentTab = tabOptions.some((t) => t.id === activeTab) ? activeTab : tabOptions[0].id
+  const currentTab = isMobileView
+    ? 'all'
+    : tabOptions.some((t) => t.id === activeTab)
+      ? activeTab
+      : tabOptions[0].id
 
   const supportingGridClass =
     currentTab !== 'all' || visibleSupportingSections.length === 1
@@ -229,17 +224,10 @@ export const FamilyTribute = () => {
             <LotusFlourish className="w-8 h-5 sm:w-10 sm:h-6 text-[#D9CBC2]" />
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#112250]/80 border border-[#E0C58F]/35 backdrop-blur-md mb-2 shadow-sm">
-            <Sparkles className="w-3 h-3 text-[#E0C58F]" />
-            <span className="text-[10px] sm:text-xs font-serif-luxury tracking-[0.28em] text-[#E0C58F] uppercase font-medium">
-              {tribute.sectionBadge || (isGujarati ? '— ✦ પારિવારિક સ્નેહ ✦ —' : '— ✦ SACRED BONDS OF AFFECTION ✦ —')}
-            </span>
-          </div>
-
           <h2 className={`text-2xl sm:text-4xl md:text-5xl font-royal tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F5F0E9] to-[#E0C58F] mb-2 sm:mb-3 ${
             isGujarati ? 'font-gujarati font-bold leading-normal' : ''
           }`}>
-            {tribute.sectionTitle || (isGujarati ? 'પરિવાર અને સ્નેહાધીન' : 'Family & Well-Wishers')}
+            <KapText text={tribute.sectionTitle || (isGujarati ? 'પરિવાર અને સ્નેહાધીન' : 'Family & Well-Wishers')} />
           </h2>
 
           <p className="text-xs sm:text-sm md:text-base text-[#D9CBC2]/90 font-serif-luxury max-w-xl mx-auto italic leading-relaxed px-4">
@@ -253,30 +241,32 @@ export const FamilyTribute = () => {
           </div>
         </div>
 
-        {/* ================= 2. INTERACTIVE DYNAMIC CATEGORY TABS ================= */}
+        {/* ================= 2. INTERACTIVE DYNAMIC NEO-TACTILE TABS (Desktop/Tablet Only) ================= */}
         {tabOptions.length > 1 && (
-          <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 flex-wrap mb-8 sm:mb-12 px-1">
-            {tabOptions.map((tab) => {
-              const isActive = currentTab === tab.id
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm transition-all duration-300 cursor-pointer flex items-center gap-2 shadow-sm ${
-                    isActive
-                      ? 'bg-gradient-to-r from-[#E0C58F] via-[#F5F0E9] to-[#E0C58F] text-[#0B1839] font-bold font-sans-refined tracking-wider shadow-[0_4px_18px_rgba(224,197,143,0.35)] scale-[1.03]'
-                      : 'bg-[#11224D]/85 border border-[#E0C58F]/30 text-[#F5F0E9]/85 hover:border-[#E0C58F]/70 hover:text-[#FFFFFF] backdrop-blur-sm'
-                  }`}
-                >
-                  <span>{tab.label}</span>
-                  <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                    isActive ? 'bg-[#0B1839]/15 text-[#0B1839]' : 'bg-[#3C5070] text-[#E0C58F]'
-                  }`}>
-                    {tab.count}
-                  </span>
-                </button>
-              )
-            })}
+          <div className="hidden sm:flex justify-center mb-12 px-1">
+            <div className="inline-flex items-center justify-center gap-1.5 flex-wrap p-1.5 rounded-3xl sm:rounded-full neo-tactile-dock">
+              {tabOptions.map((tab) => {
+                const isActive = currentTab === tab.id
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm transition-all duration-300 cursor-pointer flex items-center gap-2 ${
+                      isActive
+                        ? 'neo-tactile-pill-active font-bold font-sans-refined tracking-wider'
+                        : 'text-[#F5F0E9]/85 hover:text-[#FFFFFF]'
+                    }`}
+                  >
+                    <span>{tab.label}</span>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
+                      isActive ? 'bg-[#0B1839]/15 text-[#0B1839]' : 'bg-[#091534]/80 text-[#E0C58F] border border-[#E0C58F]/25'
+                    }`}>
+                      {tab.count}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
           </div>
         )}
 
@@ -291,31 +281,13 @@ export const FamilyTribute = () => {
               transition={{ duration: 0.5 }}
               className="mb-10 sm:mb-14"
             >
-              <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#132654]/95 via-[#0B1839]/98 to-[#10214B]/95 border-2 border-[#E0C58F]/45 p-4 sm:p-8 md:p-10 shadow-[0_24px_56px_rgba(0,0,0,0.88)] backdrop-blur-md overflow-hidden">
-                {/* Gold Bevel Accent Frame */}
-                <div className="absolute inset-2 sm:inset-3 border border-[#E0C58F]/20 rounded-xl sm:rounded-2xl pointer-events-none" />
-
-                {/* Corner Floral Motifs */}
-                <div className="absolute top-2 left-2 sm:top-4 sm:left-4 w-12 h-12 sm:w-16 sm:h-16 text-[#E0C58F]/25 pointer-events-none">
-                  <BotanicalCorner position="top-left" className="w-full h-full" />
-                </div>
-                <div className="absolute top-2 right-2 sm:top-4 sm:right-4 w-12 h-12 sm:w-16 sm:h-16 text-[#E0C58F]/25 pointer-events-none">
-                  <BotanicalCorner position="top-right" className="w-full h-full" />
-                </div>
-
+              <div className="relative rounded-[28px] sm:rounded-[34px] neo-tactile-shell p-4 sm:p-8 md:p-10 overflow-hidden">
                 {/* Card Title Banner */}
                 <div className="text-center mb-6 sm:mb-8 relative z-10">
-                  <span className="text-[10px] sm:text-xs font-serif-luxury tracking-[0.3em] uppercase text-[#E0C58F]">
-                    {isGujarati
-                      ? '— પૂજ્ય વડીલોના પાવન આશીર્વાદ —'
-                      : useIndividualSnehadhin
-                        ? '— REVERED FAMILY ELDERS —'
-                        : '— REVERED ELDERS & COUPLES —'}
-                  </span>
-                  <h3 className={`text-xl sm:text-3xl font-royal text-[#FFFFFF] tracking-wider mt-1 ${
+                  <h3 className={`text-xl sm:text-3xl font-royal text-[#FFFFFF] tracking-wider ${
                     isGujarati ? 'font-gujarati font-bold text-2xl sm:text-3xl' : ''
                   }`}>
-                    :: {snehadhin.title || (isGujarati ? 'સ્નેહાધીન' : 'સ્નેહાધીન (Snehadhin)')} ::
+                    :: <KapText text={snehadhin.title || (isGujarati ? 'સ્નેહાધીન' : 'સ્નેહાધીન (Snehadhin)')} /> ::
                   </h3>
                   <p className="text-xs sm:text-sm text-[#D9CBC2]/85 font-serif-luxury italic mt-1">
                     {snehadhin.subtitle || (isGujarati ? 'કુટુંબના આદરણીય વડીલો અને દંપતીઓ' : 'Affectionate Family Elders & Respected Couples')}
@@ -324,7 +296,7 @@ export const FamilyTribute = () => {
 
                 {useIndividualSnehadhin ? (
                   /* Individual Elder Nameplates (Bride side — no male/female pair split) */
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 relative z-10 max-w-4xl mx-auto">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 relative z-10 max-w-4xl mx-auto">
                     {individualSnehadhin.map((member, idx) => (
                       <SapphireNameplate key={idx} direction={idx % 2 === 0 ? 'ltr' : 'rtl'}>
                         <MemberPlaqueContent
@@ -336,7 +308,7 @@ export const FamilyTribute = () => {
                   </div>
                 ) : (
                   /* Dynamic Coupled Nameplates (Groom side — male & female pairs) */
-                  <div className="space-y-3 sm:space-y-3.5 relative z-10 max-w-4xl mx-auto">
+                  <div className="space-y-2.5 relative z-10 max-w-4xl mx-auto">
                   {pairs.map((pair, idx) => {
 
                     return (
@@ -389,8 +361,8 @@ export const FamilyTribute = () => {
                           </div>
                         </div>
 
-                        {/* Mobile Stacked Couple Card (<sm) - 100% Complete Name Readability */}
-                        <div className="flex sm:hidden flex-col items-center text-center gap-2 py-0.5">
+                        {/* Mobile Stacked Couple Card (<sm) - Compact 100% Complete Name Readability */}
+                        <div className="flex sm:hidden flex-col items-center text-center gap-1 py-0">
                           {/* Male Elder */}
                           <div className="w-full flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
                             {pair.isLateMale && (
@@ -464,21 +436,15 @@ export const FamilyTribute = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -15 }}
                     transition={{ duration: 0.5, delay }}
-                    className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#132654]/95 via-[#0B1839]/98 to-[#10214B]/95 border-2 border-[#E0C58F]/45 p-5 sm:p-7 shadow-[0_24px_56px_rgba(0,0,0,0.88)] flex flex-col justify-between overflow-hidden backdrop-blur-md w-full"
+                    className="relative rounded-[28px] sm:rounded-[32px] neo-tactile-shell p-5 sm:p-7 flex flex-col justify-between overflow-hidden w-full"
                   >
-                    {/* Inner Border Frame */}
-                    <div className="absolute inset-2 border border-[#E0C58F]/20 rounded-xl sm:rounded-2xl pointer-events-none" />
-
                     <div className="relative z-10">
-                      {/* Header Badge */}
+                      {/* Header Title */}
                       <div className="text-center mb-5">
-                        <span className="text-[9px] sm:text-[10px] font-sans-refined uppercase tracking-[0.25em] text-[#E0C58F] px-2.5 py-0.5 rounded-full bg-[#3C5070]/60 border border-[#E0C58F]/35 inline-block mb-1.5">
-                          {data.badge || defaultBadge}
-                        </span>
                         <h3 className={`text-xl sm:text-2xl font-royal text-[#FFFFFF] tracking-wider ${
                           isGujarati ? 'font-gujarati font-bold text-2xl' : ''
                         }`}>
-                          :: {data.title || defaultTitle} ::
+                          :: <KapText text={data.title || defaultTitle} /> ::
                         </h3>
                         <p className="text-xs text-[#D9CBC2]/85 font-serif-luxury italic mt-1">
                           {data.subtitle || defaultSubtitle}
@@ -486,7 +452,7 @@ export const FamilyTribute = () => {
                       </div>
 
                       {/* Dynamic Members List using Royal Sapphire Plaque */}
-                      <div className="space-y-3">
+                      <div className="space-y-2">
                         {members.map((member, i) => (
                           <SapphireNameplate key={i} direction={i % 2 === 0 ? 'ltr' : 'rtl'}>
                             <MemberPlaqueContent

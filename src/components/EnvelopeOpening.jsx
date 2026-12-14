@@ -2,7 +2,8 @@ import React, { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import confetti from 'canvas-confetti'
 import { useLanguage } from '../context/LanguageContext'
-import { BotanicalCorner, LotusFlourish } from './BotanicalOrnaments'
+import { BotanicalCorner } from './BotanicalOrnaments'
+import { KapText } from './KapText'
 
 /**
  * Reusable Left/Right Royal Palace Door Panel
@@ -64,15 +65,15 @@ const PalaceDoorPanel = ({ side, animating }) => {
           <BotanicalCorner position={isLeft ? 'bottom-left' : 'bottom-right'} className="w-full h-full" />
         </div>
 
-        {/* 2. ROYAL PALACE ARCHED SHIV-PARVATI SACRED DOOR SANCTUARY */}
+        {/* 2. BORDERLESS TRANSPARENT SHIV-PARVATI SACRED HANDS OVERLAY */}
         <div
           className={`absolute top-[17.5%] sm:top-[16%] bottom-[21.5%] sm:bottom-[20%] ${
             isLeft ? 'left-0' : 'right-0'
           } w-[200%] pointer-events-none flex justify-center`}
         >
-          <div className="relative w-[84%] sm:w-[66%] h-full rounded-t-[240px] rounded-b-2xl overflow-hidden border border-[#E0C58F]/75 bg-[radial-gradient(ellipse_at_center,rgba(24,53,112,0.68)_0%,rgba(11,24,57,0.92)_68%,rgba(4,10,28,0.98)_100%)] shadow-[0_14px_48px_rgba(0,0,0,0.88),inset_0_0_36px_rgba(224,197,143,0.22)]">
-            {/* Radiant Golden Diya & Sapphire Halo Behind Clasped Hands */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(224,197,143,0.34)_0%,rgba(60,80,112,0.32)_42%,transparent_76%)] pointer-events-none" />
+          <div className="relative w-[84%] sm:w-[68%] h-full flex items-center justify-center">
+            {/* Soft Radiant Diya Glow Behind Clasped Hands (no box/border) */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(224,197,143,0.24)_0%,rgba(60,80,112,0.16)_38%,transparent_68%)] pointer-events-none" />
 
             {/* Transparent Cutout: Shiva & Parvati's Sacred Holding Hands */}
             <img
@@ -80,14 +81,12 @@ const PalaceDoorPanel = ({ side, animating }) => {
               alt={isLeft ? 'Sacred Shiv Parvati Holding Hands Door Left' : 'Sacred Shiv Parvati Holding Hands Door Right'}
               fetchPriority="high"
               decoding="async"
-              className="w-full h-full object-cover object-[50%_38%] filter contrast-[1.06] saturate-[1.16] drop-shadow-[0_14px_26px_rgba(0,0,0,0.9)]"
+              style={{
+                maskImage: 'linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%)'
+              }}
+              className="w-full h-full object-contain object-center filter contrast-[1.06] saturate-[1.16] drop-shadow-[0_14px_26px_rgba(0,0,0,0.85)]"
             />
-
-            {/* Soft Top & Bottom Royal Velvet Vignette Inside Arch */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#040A1C]/35 via-transparent to-[#040A1C]/55 pointer-events-none" />
-
-            {/* Inner Gold & Pearl Hairline Arch Trim */}
-            <div className="absolute inset-1.5 rounded-t-[232px] rounded-b-xl border border-[#F5F0E9]/35 pointer-events-none" />
           </div>
         </div>
 
@@ -351,12 +350,11 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                 transition={{ delay: 0.2, duration: 0.7 }}
                 className="absolute top-16 sm:top-7 inset-x-0 flex flex-col items-center text-center z-30 pointer-events-none px-6"
               >
-                <LotusFlourish className="w-8 h-4 sm:w-10 sm:h-5 text-[#E0C58F] mb-1 opacity-90" />
                 <span className="text-[9.5px] sm:text-[11px] font-royal tracking-[0.28em] text-[#E0C58F] uppercase font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-                  {content.invitation.ganeshMantra || '|| SHREE GANESHAY NAMAH ||'}
+                  <KapText text={content.invitation.ganeshMantra || '|| SHREE GANESHAY NAMAH ||'} />
                 </span>
                 <p className="text-lg sm:text-2xl font-royal tracking-[0.18em] text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F5F0E9] to-[#E0C58F] mt-1 drop-shadow-[0_3px_12px_rgba(0,0,0,0.95)]">
-                  {firstPartner} <span className="font-script text-2xl sm:text-3xl text-[#E0C58F] px-0.5">&amp;</span> {secondPartner}
+                  <KapText text={firstPartner} /> <span className="font-script text-2xl sm:text-3xl text-[#E0C58F] px-0.5">&amp;</span> <KapText text={secondPartner} />
                 </p>
               </motion.div>
             )}
@@ -404,7 +402,7 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                         {isGujarati ? '✦ સાદર સ્નેહભર્યું આમંત્રણ ✦' : '✦ CORDIAL INVITATION FOR ✦'}
                       </span>
                       <p className="text-lg sm:text-2xl font-royal font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F5F0E9] to-[#E0C58F] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] text-center break-words leading-snug">
-                        {isGujarati ? `નમસ્તે ${guestName}` : `Hello ${guestName}`}
+                        <KapText text={isGujarati ? `નમસ્તે ${guestName}` : `Hello ${guestName}`} />
                       </p>
                     </div>
                   </motion.div>
@@ -414,16 +412,19 @@ export const EnvelopeOpening = ({ isOpen, onOpen, onSkip }) => {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.8 }}
-                  className="text-center"
+                  className="text-center px-3"
                 >
-                  <div className="inline-flex items-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#0B1839]/95 border-2 border-[#E0C58F] shadow-[0_6px_30px_rgba(0,0,0,0.9)] backdrop-blur-md">
-                    <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#E0C58F] animate-pulse" />
-                    <span className="text-[#F5F0E9] text-xs sm:text-sm font-sans-refined uppercase tracking-[0.22em] font-semibold">
-                      {content.opening.tapToOpen}
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#E0C58F] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] font-serif-luxury mt-2 italic">
-                    {content.opening.tapInstruction}
+                  <p className="text-sm sm:text-base font-gujarati font-semibold tracking-wide text-[#E0C58F] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] leading-relaxed">
+                    {content.opening?.shlokaLine1 ||
+                      (isGujarati
+                        ? 'વક્રતુંડ મહાકાય સૂર્યકોટિ સમપ્રભ ।'
+                        : 'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।')}
+                  </p>
+                  <p className="text-sm sm:text-base font-gujarati font-medium tracking-wide text-[#F5F0E9]/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] leading-relaxed mt-0.5">
+                    {content.opening?.shlokaLine2 ||
+                      (isGujarati
+                        ? 'નિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ॥'
+                        : 'निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥')}
                   </p>
                 </motion.div>
               </div>
