@@ -6,7 +6,6 @@
   "en": {
     "heroBanner": {
       "celebration": "THE WEDDING CELEBRATION OF",
-      "tagline": "Two Souls, One Sacred Journey",
       "scrollPrompt": "Scroll to Invitation"
     },
     "invitation": {
@@ -53,6 +52,12 @@
       "eyebrow": "A ROYAL INVITATION",
       "title": "Amit & Apexa",
       "subtitle": "Together with their families",
+      "letterSalutation": "Dear Loved Ones",
+      "letterIntro": "With immense joy and by the boundless grace of Maa Momai, Maa Khodiyar, and our revered ancestor Shri Parbat Bapa, Smt. Rashilaben & Shri Harsukhbhai Bavanjibhai Rudani's beloved son",
+      "leftPartner": "Amit",
+      "centerRelation": "Weds",
+      "rightPartner": "Apexa",
+      "letterOutro": "beloved daughter of Smt. Naynaben & Shri Girishbhai Kalyanbhai Kapadiya of Vadal, on the auspicious day of Samvat 2083, Posh Vad 5, Tuesday, 26-01-2027. We cordially invite you and your entire family to grace this joyous occasion and shower your blessings upon the newlyweds.",
       "description": "Joyfully invite you to celebrate the joyous union of love, laughter, and happily ever after as they begin their sacred journey.",
       "date": "Tuesday, Jan 26, 2027",
       "time": "11:00 AM Onwards",
@@ -377,7 +382,6 @@
   "gu": {
     "heroBanner": {
       "celebration": "શુભ લગ્ન મહોત્સવ",
-      "tagline": "બે પવિત્ર આત્માઓનું મંગલ મિલન",
       "scrollPrompt": "આમંત્રણ પત્રિકા જુઓ"
     },
     "invitation": {
@@ -424,10 +428,16 @@
       "eyebrow": "શાહી મંગલ આમંત્રણ",
       "title": "અમિત અને અપેક્ષા",
       "subtitle": "સમસ્ત પરિવારજનો સાથે",
+      "letterSalutation": "સ્નેહીશ્રી",
+      "letterIntro": "સહર્ષ ખુશાલી સાથ જણાવવાનું કે મોમાઈ માતાજી તથા ખોડિયાર માતાજી તેમજ અમારા પિતુશ્રી પરબાતબાપા ની અસીમ કૃપાથી અ.સૌ. રસીલાબેન તથા શ્રી હરસુખભાઇ બાવનજીભાઇ રૂડાણી ના સુપુત્ર",
+      "leftPartner": "ચી. અમિત",
+      "centerRelation": "ના શુભ લગ્ન",
+      "rightPartner": "ચી. અપેક્ષા",
+      "letterOutro": "વડાલ નિવાસી અ.સૌ. નયનાબેન તથા શ્રી ગિરીશભાઈ કલ્યાણજભાઈ કાપડિયા ની સુપુત્રી સાથે સવંત ૨૦૮૩ ના પોષ વદ - ૫ ને મંગળવાર, તા.૨૬-૦૧-૨૦૨૭ ના શુભ દિવસે તોરણ નિર્ધારેલ છે તો આ શુભ પ્રશંગે નવદંપતી ને આશીર્વાદ આપવા આપ સહકુટૂંબને પધારવા અમારું ભાવભારીયું આમંત્રણ છે",
       "description": "સ્નેહ, સંસ્કાર અને સમર્પણની પવિત્ર ગાંઠે બંધાઈને દિવ્ય જીવનયાત્રાના શુભારંભ પ્રસંગે આપનું હાર્દિક સ્વાગત કરે છે.",
-      "date": "મંગળવાર, ૨૬ જાન્યુઆરી, ૨૦૨૬",
+      "date": "મંગળવાર, ૨૬ જાન્યુઆરી, ૨૦૨૭",
       "time": "સવારે ૧૧:૦૦ વાગ્યે",
-      "venue": "શ્રી રામ મંદિરની વાડી, મજેવડી",
+      "venue": "ધોળરીયા સમાજ, મજેવડી",
       "footer": "સ્નેહ અને મંગલ આશીર્વાદ"
     },
     "countdown": {
@@ -746,6 +756,12 @@
       "archedCard": {
         "title": "Apexa & Amit",
         "subtitle": "Together with the Kapadiya & Rudani families",
+        "letterSalutation": "Dear Loved Ones",
+        "letterIntro": "With immense joy and by the boundless grace of Maa Momai, Maa Khodiyar, and our revered elders, Smt. Naynaben & Shri Girishbhai Kalyanbhai Kapadiya of daughter",
+        "leftPartner": "Apexa",
+        "centerRelation": "Weds",
+        "rightPartner": "Amit",
+        "letterOutro": "beloved son of Smt. Rashilaben & Shri Harsukhbhai Bavanjibhai Rudani of Majevadi, on the auspicious day of Samvat 2083, Posh Vad 5, Tuesday, 26-01-2027. We cordially invite you and your entire family to grace this joyous occasion and shower your blessings upon the newlyweds.",
         "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
       },
       "familyTribute": {
@@ -989,6 +1005,12 @@
       "archedCard": {
         "title": "અપેક્ષા અને અમિત",
         "subtitle": "કાપડીયા અને રૂડાણી પરિવારજનો સાથે",
+        "letterSalutation": "સ્નેહીશ્રી",
+        "letterIntro": "સહર્ષ ખુશાલી સાથ જણાવવાનું કે હિંગળાજ માતાજી તથા ખોડિયાર માતાજી ની અસીમ કૃપાથી અ.સૌ. નયનાબેન તથા શ્રી ગિરીશભાઈ કલ્યાણજભાઈ કાપડિયા ની સુપુત્રી",
+        "leftPartner": "ચી. અપેક્ષા",
+        "centerRelation": "ના શુભ લગ્ન",
+        "rightPartner": "ચી. અમિત",
+        "letterOutro": "મજેવડી નિવાસી અ.સૌ. રસીલાબેન તથા શ્રી હરસુખભાઇ બાવનજીભાઇ રૂડાણી ના સુપુત્ર સાથે સવંત ૨૦૮૩ ના પોષ વદ - ૫ ને મંગળવાર, તા.૨૬-૦૧-૨૦૨૭ ના શુભ દિવસે તોરણ નિર્ધારેલ છે તો આ શુભ પ્રશંગે નવદંપતી ને આશીર્વાદ આપવા આપ સહકુટૂંબને પધારવા અમારું ભાવભારીયું આમંત્રણ છે",
         "venue": "જેઠારામ પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
       },
       "familyTribute": {

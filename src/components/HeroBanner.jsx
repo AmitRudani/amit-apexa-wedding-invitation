@@ -20,7 +20,6 @@ export const HeroBanner = () => {
 
   const heroContent = content.heroBanner || {
     celebration: 'THE WEDDING CELEBRATION OF',
-    tagline: 'Two Souls, One Sacred Journey',
     scrollPrompt: 'Scroll to Invitation'
   }
 
@@ -137,16 +136,6 @@ export const HeroBanner = () => {
           </span>{' '}
           <KapText text={secondPartner} />
         </h1>
-
-        {/* Clean Hairline Divider */}
-        <div className="w-full max-w-xs mx-auto my-3">
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-[#D8C4AC]/70 to-transparent" />
-        </div>
-
-        {/* Tagline */}
-        <p className="text-xs sm:text-sm font-serif-luxury italic text-[#D8C4AC] max-w-md mx-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-          "{heroContent.tagline}"
-        </p>
       </div>
 
       {/* 4. SCROLL DOWN TO INVITATION INDICATOR */}
