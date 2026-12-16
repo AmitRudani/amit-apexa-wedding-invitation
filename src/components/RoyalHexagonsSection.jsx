@@ -718,20 +718,6 @@ export const RoyalHexagonsSection = () => {
           aria-hidden="true"
         />
 
-        {/* Side Navigation Dots */}
-        <nav className="hex-nav-dots" aria-label="Ceremony Hexagon Navigation Dots">
-          {ceremonies.map((ceremony, idx) => (
-            <button
-              key={ceremony.id}
-              type="button"
-              className={`hex-dot ${idx === activeCenter ? 'active' : ''}`}
-              data-label={`${idx + 1}. ${ceremony.shortName || ceremony.title}`}
-              onClick={() => jumpTo(idx)}
-              aria-label={`Jump to ${ceremony.shortName || ceremony.title}`}
-            />
-          ))}
-        </nav>
-
         {/* Active Bottom Hexagon Details Panel */}
         {currentCeremony && (
           <div className="hex-active-label" ref={footerLabelRef}>

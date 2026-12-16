@@ -193,9 +193,6 @@ export const VenueSection = () => {
                 <h3 className="text-xl sm:text-3xl font-royal font-bold text-[#F5F0E9] tracking-wider font-gujarati drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
                   <KapText text={bhojan.tag || ':: ભોજન સ્થળ ::'} />
                 </h3>
-                <p className="text-[11px] sm:text-sm text-[#D9CBC2]/90 font-serif-luxury italic mt-1">
-                  {bhojan.subtitle || (isGujarati ? 'શાહી ભોજન સમારંભ અને આતિથ્ય સત્કાર' : 'Grand Wedding Feast & Banquet Hall')}
-                </p>
               </div>
 
               {/* Venue Frosted Glass Showcase */}
@@ -206,10 +203,6 @@ export const VenueSection = () => {
                   </div>
                 </div>
 
-                <span className="text-[10px] sm:text-[11px] font-sans-refined uppercase tracking-[0.2em] text-[#E0C58F] block mb-1">
-                  {isGujarati ? '— ભોજન પરિસર —' : '— Feast Venue —'}
-                </span>
-
                 <h4 className="text-xl sm:text-3xl font-royal font-bold font-gujarati text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F5F0E9] to-[#E0C58F] mb-2 sm:mb-3 drop-shadow-sm">
                   {bhojan.title || 'શ્રી રામ મંદિરની વાડી'}
                 </h4>
@@ -218,12 +211,6 @@ export const VenueSection = () => {
                   <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E0C58F] shrink-0" />
                   <span>{bhojan.address || 'પ્લોટ વિસ્તાર, મજેવડી'}</span>
                 </div>
-
-                {bhojan.landmark && (
-                  <p className="text-[11px] sm:text-xs text-[#D9CBC2]/85 font-serif-luxury italic mt-2">
-                    📍 {bhojan.landmark}
-                  </p>
-                )}
               </div>
 
               {/* Embedded Live Map Preview */}
@@ -300,9 +287,6 @@ export const VenueSection = () => {
                 <h3 className="text-xl sm:text-3xl font-royal font-bold text-[#F5F0E9] tracking-wider font-gujarati drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
                   <KapText text={lagna.tag || ':: શુભ લગ્ન સ્થળ ::'} />
                 </h3>
-                <p className="text-[11px] sm:text-sm text-[#D9CBC2]/90 font-serif-luxury italic mt-1">
-                  {lagna.subtitle || (isGujarati ? 'પવિત્ર હસ્તમેળાપ અને સપ્તપદી સ્થળ' : 'Sacred Wedding Ceremony & Pheras Venue')}
-                </p>
               </div>
 
               {/* Venue Frosted Glass Showcase */}
@@ -313,12 +297,8 @@ export const VenueSection = () => {
                   </div>
                 </div>
 
-                <span className="text-[10px] sm:text-[11px] font-sans-refined uppercase tracking-[0.2em] text-[#E0C58F] block mb-1">
-                  {isGujarati ? '— આયોજક / શુભ નિવાસ —' : '— Host & Auspicious Residence —'}
-                </span>
-
                 <h4 className="text-xl sm:text-3xl font-royal font-bold font-gujarati text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F5F0E9] to-[#E0C58F] mb-2 sm:mb-3 drop-shadow-sm">
-                  {lagna.title || 'શ્રી સુરેશભાઈ છગનભાઈ રાખોલીયા'}
+                  {lagna.title || 'શ્રી ગીરીશભાઈ કલ્યાણભાઈ કાપડિયા'}
                 </h4>
 
                 <div className="text-xs sm:text-base font-gujarati text-[#F5F0E9] font-medium neo-tactile-dock px-3 sm:px-4 py-2 rounded-xl mt-0.5 space-y-0.5 leading-relaxed">

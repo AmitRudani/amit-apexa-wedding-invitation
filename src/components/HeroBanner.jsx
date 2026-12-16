@@ -18,20 +18,15 @@ export const HeroBanner = () => {
     }
   }
 
-  const heroContent = content.heroBanner || {
-    celebration: 'THE WEDDING CELEBRATION OF',
-    scrollPrompt: 'Scroll to Invitation'
-  }
+  const scrollPrompt = content.heroBanner?.scrollPrompt || 'Scroll to Invitation'
 
   return (
     <section
       id="home"
-      className="relative z-20 min-h-[100svh] sm:min-h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-[#140204]"
+      className="relative z-20 min-h-[100svh] sm:min-h-screen w-full flex flex-col items-center justify-between pt-4 pb-6 sm:pt-6 sm:pb-8 overflow-hidden bg-[#140204]"
     >
-
-      {/* 2. MOVING DESIGN ANIMATIONS (AnimationPattern1, AnimationPattern2) */}
+      {/* 1. CORNER AMBIENT ROTATING MANDALAS (Ceiling fresco architectural accents) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
-        {/* A. CORNER AMBIENT ROTATING MANDALAS (Ceiling fresco architectural accents) */}
         {/* Top-Left Rotating Mandala */}
         <motion.div
           animate={{ rotate: 360 }}
@@ -83,14 +78,32 @@ export const HeroBanner = () => {
             className="w-full h-full object-contain"
           />
         </motion.div>
+      </div>
 
-        {/* B. CENTER CONCENTRIC SACRED MANDALA WHEEL */}
-        <div className="absolute inset-0 flex items-center justify-center">
+      {/* 2. TOP HEADER BAND ABOVE THE MOVING CIRCLE: Centered Ganpati Slot + Shree Ganeshay Namah */}
+      <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center shrink-0">
+        {/* Centered Anchor Slot for Floating Ganpati (Glides to top-left corner on scroll) */}
+        <div
+          id="hero-ganpati-slot"
+          className="w-[68px] sm:w-[82px] md:w-[92px] aspect-[239/285] mb-2 pointer-events-none select-none"
+          aria-hidden="true"
+        />
+
+        {/* Sacred Ganesh Invocation Directly Below Ganpati & Above Rotating Circle */}
+        <p className="text-[11px] sm:text-xs uppercase tracking-[0.32em] text-[#C8A49F] font-serif-luxury font-semibold drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+          <KapText text={content.invitation.ganeshMantra || '|| SHREE GANESHAY NAMAH ||'} />
+        </p>
+      </div>
+
+      {/* 3. CENTER STAGE: MOVING CONCENTRIC MANDALA WHEEL WITH COUPLE NAMES */}
+      <div className="relative flex-1 w-full flex items-center justify-center z-20 my-2">
+        {/* Concentric Rotating Mandala Wheel Centered Inside Band 2 (Clearly Below Ganpati & Mantra) */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
           {/* Outer Rotating Mandala (AnimationPattern1) */}
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 50, repeat: Infinity, ease: 'linear' }}
-            className="w-[340px] h-[340px] sm:w-[520px] sm:h-[520px] md:w-[620px] md:h-[620px] opacity-45"
+            className="w-[300px] h-[300px] sm:w-[420px] sm:h-[420px] md:w-[460px] md:h-[460px] lg:w-[500px] lg:h-[500px] opacity-45"
           >
             <img
               src="/assets/AnimationPattern1.png"
@@ -103,7 +116,7 @@ export const HeroBanner = () => {
           <motion.div
             animate={{ rotate: -360 }}
             transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
-            className="absolute w-[210px] h-[210px] sm:w-[320px] sm:h-[320px] md:w-[380px] md:h-[380px] opacity-55"
+            className="absolute w-[185px] h-[185px] sm:w-[260px] sm:h-[260px] md:w-[290px] md:h-[290px] lg:w-[315px] lg:h-[315px] opacity-55"
           >
             <img
               src="/assets/AnimationPattern2.png"
@@ -112,41 +125,28 @@ export const HeroBanner = () => {
             />
           </motion.div>
         </div>
-      </div>
 
-      {/* 4. ROYAL TYPOGRAPHY OVERLAY */}
-      <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 text-center pt-28 pb-20 flex flex-col items-center justify-center">
-        {/* Sacred Ganesh Invocation */}
-        <div className="mb-3">
-          <p className="text-[11px] sm:text-xs uppercase tracking-[0.32em] text-[#C8A49F] font-serif-luxury font-semibold drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
-            <KapText text={content.invitation.ganeshMantra || '|| SHREE GANESHAY NAMAH ||'} />
-          </p>
+        {/* Couple Names Centered Inside Rotating Mandala */}
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-royal tracking-widest text-[#EEE4DA] drop-shadow-[0_6px_35px_rgba(0,0,0,0.98)]">
+            <KapText text={firstPartner} />{' '}
+            <span className="text-[#C8A49F] font-script text-5xl sm:text-7xl md:text-8xl inline-block px-1 align-middle">
+              &
+            </span>{' '}
+            <KapText text={secondPartner} />
+          </h1>
         </div>
-
-        {/* Celebration Tagline */}
-        <p className="text-[10px] sm:text-[11.5px] uppercase tracking-[0.35em] text-[#D8C4AC] font-sans-refined drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mb-2">
-          {heroContent.celebration}
-        </p>
-
-        {/* Couple Names */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-royal tracking-widest text-[#EEE4DA] my-3 sm:my-4 drop-shadow-[0_6px_35px_rgba(0,0,0,0.98)]">
-          <KapText text={firstPartner} />{' '}
-          <span className="text-[#C8A49F] font-script text-5xl sm:text-7xl md:text-8xl inline-block px-1 align-middle">
-            &
-          </span>{' '}
-          <KapText text={secondPartner} />
-        </h1>
       </div>
 
       {/* 4. SCROLL DOWN TO INVITATION INDICATOR */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 text-center pointer-events-auto">
+      <div className="relative z-30 text-center pointer-events-auto shrink-0 pt-1">
         <a
           href="#invitation"
           onClick={scrollToInvitation}
           className="flex flex-col items-center gap-1.5 text-[#D8C4AC] hover:text-[#EEE4DA] transition-colors cursor-pointer group"
         >
           <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] font-sans-refined opacity-80 group-hover:opacity-100">
-            {heroContent.scrollPrompt}
+            {scrollPrompt}
           </span>
           <motion.div
             animate={{ y: [0, 6, 0] }}

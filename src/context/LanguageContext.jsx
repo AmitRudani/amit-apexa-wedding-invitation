@@ -35,9 +35,9 @@ export const LanguageProvider = ({ children }) => {
     }
     try {
       const saved = localStorage.getItem('weddingLanguage')
-      return saved === 'gu' || saved === 'en' ? saved : 'en'
+      return saved === 'gu' || saved === 'en' ? saved : 'gu'
     } catch {
-      return 'en'
+      return 'gu'
     }
   })
 
@@ -84,9 +84,9 @@ export const LanguageProvider = ({ children }) => {
   }, [rawGuestName, language])
 
   const content = useMemo(() => {
-    const baseLang = weddingData[language] || weddingData.en
+    const baseLang = weddingData[language] || weddingData.gu
     if (!isBrideSide) return baseLang
-    const brideOverride = weddingData.brideSide?.[language] || weddingData.brideSide?.en
+    const brideOverride = weddingData.brideSide?.[language] || weddingData.brideSide?.gu
     return mergeContent(baseLang, brideOverride)
   }, [language, isBrideSide])
 

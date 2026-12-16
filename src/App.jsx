@@ -13,7 +13,6 @@ import { VenueSection } from './components/VenueSection'
 import { GallerySection } from './components/GallerySection'
 import { BlessingsGift } from './components/BlessingsGift'
 import { Footer } from './components/Footer'
-import { CelestialGalaxyBackground } from './components/CelestialGalaxyBackground'
 import { BokehCelestialBackground } from './components/BokehCelestialBackground'
 
 export function AppContent() {
@@ -21,25 +20,6 @@ export function AppContent() {
   // Always start with the 3D palace doors closed so every visitor experiences the grand entrance animation
   const [isOpened, setIsOpened] = useState(false)
   const [audioTrigger, setAudioTrigger] = useState(false)
-
-  // Dynamic Background: 'bokeh' (Bokeh Celestial Odyssey) or 'galaxy' (Spiral Galaxy)
-  const [activeBackground, setActiveBackground] = useState(() => {
-    try {
-      return localStorage.getItem('wedding_bg_style') || 'bokeh'
-    } catch {
-      return 'bokeh'
-    }
-  })
-
-  const handleToggleBackground = () => {
-    const next = activeBackground === 'bokeh' ? 'galaxy' : 'bokeh'
-    setActiveBackground(next)
-    try {
-      localStorage.setItem('wedding_bg_style', next)
-    } catch (e) {
-      console.warn('Could not save background preference', e)
-    }
-  }
 
   // Prevent any background scrolling while the doors are closed
   useEffect(() => {
@@ -97,16 +77,10 @@ export function AppContent() {
       <Navbar
         onReplayEnvelope={handleReplayEnvelope}
         audioTrigger={audioTrigger}
-        activeBackground={activeBackground}
-        onToggleBackground={handleToggleBackground}
       />
 
-      {/* Dynamic Three.js Cosmic Background (Active after the Hero Section) */}
-      {activeBackground === 'bokeh' ? (
-        <BokehCelestialBackground />
-      ) : (
-        <CelestialGalaxyBackground />
-      )}
+      {/* Three.js Bokeh Celestial Background (Active after the Hero Section) */}
+      <BokehCelestialBackground />
 
       {/* Main Website Content */}
       <main className="relative z-10 space-y-4">

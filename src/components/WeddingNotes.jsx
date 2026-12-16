@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Sparkles, Heart } from 'lucide-react'
+import { Heart } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { LotusFlourish, OrnateDivider } from './BotanicalOrnaments'
 import { KapText } from './KapText'
@@ -10,8 +10,7 @@ import { KapText } from './KapText'
  */
 const UnifiedNamesPlate = ({
   members = [],
-  iconType = 'gold',
-  footerHighlight = null
+  iconType = 'gold'
 }) => {
   const isGold = iconType === 'gold'
 
@@ -40,18 +39,6 @@ const UnifiedNamesPlate = ({
           </span>
         ))}
       </div>
-
-      {/* Bottom Neo-Tactile highlight capsule */}
-      {footerHighlight && (
-        <div className="relative z-10 mt-2.5 sm:mt-3 pt-2.5 border-t border-[#F5F0E9]/15 flex justify-center">
-          <div className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1 rounded-full neo-tactile-dock text-center">
-            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#E0C58F] shrink-0 animate-pulse" />
-            <span className="text-[11px] sm:text-xs font-gujarati font-semibold tracking-wider text-[#E0C58F]">
-              {footerHighlight}
-            </span>
-          </div>
-        </div>
-      )}
     </motion.div>
   )
 }
@@ -62,18 +49,11 @@ const UnifiedNamesPlate = ({
 const WeddingNoteCard = ({
   hiddenOnMobile,
   delay = 0,
-  shloka,
   title,
-  subtitle,
-  poemLine1,
-  poemLine2,
-  englishLine1,
-  englishLine2,
-  membersHeading,
+  poemLines = [],
+  englishLines = [],
   members,
-  iconType,
-  footerHighlight,
-  graceFooter
+  iconType
 }) => (
   <motion.div
     initial={{ opacity: 0, y: 30 }}
@@ -87,61 +67,50 @@ const WeddingNoteCard = ({
     <div className="relative z-10 flex flex-col">
       {/* Header block */}
       <div className="text-center mb-2 sm:mb-3">
-        <span className="block text-[9.5px] sm:text-xs font-royal tracking-[0.2em] text-[#E0C58F] uppercase font-semibold mb-0.5">
-          {shloka}
-        </span>
-
         <h3 className="text-2xl sm:text-4xl font-royal text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F5F0E9] to-[#E0C58F] font-bold font-gujarati mt-0.5 mb-0.5 drop-shadow-sm leading-tight">
           <KapText text={title} />
         </h3>
-
-        <p className="text-[11px] sm:text-sm text-[#D9CBC2]/90 font-serif-luxury italic">
-          {subtitle}
-        </p>
       </div>
 
       {/* Raised Neo-Tactile Frosted Couplet Surface */}
-      <div className="relative rounded-2xl neo-tactile-surface p-3 sm:p-5 text-center my-2.5 sm:my-3.5 overflow-hidden">
-        <div className="relative z-10 space-y-0.5 sm:space-y-1">
-          <p className="text-sm sm:text-lg font-gujarati font-bold text-[#E0C58F] leading-relaxed tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]">
-            {poemLine1}
-          </p>
-          <p className="text-sm sm:text-lg font-gujarati font-bold text-[#FFFFFF] leading-relaxed tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]">
-            {poemLine2}
-          </p>
+      <div className="relative rounded-2xl neo-tactile-surface p-3.5 sm:p-5 text-center my-2.5 sm:my-3.5 overflow-hidden">
+        <div className="relative z-10 space-y-1 sm:space-y-1.5">
+          {poemLines.map((line, i) => (
+            <p
+              key={i}
+              className={`text-[13.5px] sm:text-base font-gujarati font-bold leading-relaxed tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)] ${
+                i % 2 === 0 ? 'text-[#E0C58F]' : 'text-[#FFFFFF]'
+              }`}
+            >
+              {line}
+            </p>
+          ))}
         </div>
 
-        <div className="h-px w-16 sm:w-24 mx-auto my-2 sm:my-2.5 bg-gradient-to-r from-transparent via-[#E0C58F]/60 to-transparent" />
+        {englishLines.length > 0 && (
+          <>
+            <div className="h-px w-16 sm:w-24 mx-auto my-2.5 sm:my-3 bg-gradient-to-r from-transparent via-[#E0C58F]/60 to-transparent" />
 
-        <p className="text-[10.5px] sm:text-xs text-[#D9CBC2]/90 font-serif-luxury italic leading-relaxed max-w-sm mx-auto">
-          {englishLine1}
-          <br />
-          {englishLine2}
-        </p>
+            <p className="text-[10.5px] sm:text-xs text-[#D9CBC2]/90 font-serif-luxury italic leading-relaxed max-w-md mx-auto">
+              {englishLines.map((line, i) => (
+                <React.Fragment key={i}>
+                  {line}
+                  {i < englishLines.length - 1 && <br />}
+                </React.Fragment>
+              ))}
+            </p>
+          </>
+        )}
       </div>
 
-      {/* Subtle Line Section Divider */}
-      <div className="flex items-center justify-center gap-2 my-2 sm:my-3">
-        <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[#E0C58F]/30" />
-        <span className="text-[9.5px] sm:text-xs font-serif-luxury uppercase tracking-[0.2em] text-[#E0C58F] font-semibold px-2">
-          {membersHeading}
-        </span>
-        <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#E0C58F]/30" />
-      </div>
+      {/* Subtle Divider Hairline */}
+      <div className="h-px w-full my-2 sm:my-3 bg-gradient-to-r from-transparent via-[#E0C58F]/30 to-transparent" />
 
       {/* Unified Floating Frosted Names Plate */}
       <UnifiedNamesPlate
         members={members}
         iconType={iconType}
-        footerHighlight={footerHighlight}
       />
-    </div>
-
-    {/* Grace Footer Pill */}
-    <div className="mt-3.5 sm:mt-5 pt-2.5 sm:pt-3 border-t border-[#F5F0E9]/15 text-center relative z-10">
-      <span className="text-[11px] sm:text-[13px] font-serif-luxury italic text-[#D9CBC2]/85">
-        {graceFooter}
-      </span>
     </div>
   </motion.div>
 )
@@ -246,34 +215,31 @@ export const WeddingNotes = () => {
           <WeddingNoteCard
             hiddenOnMobile={activeTab === 'nivedan'}
             delay={0}
-            shloka="॥ ૐ શ્રી ગણેશાય નમઃ ॥"
             title={isGujarati ? ':: ટહુકો ::' : ':: Tahuko ::'}
-            subtitle={tahuko.subtitle || (isGujarati ? 'નાના ભૂલકાઓ અને સ્નેહી ભાઈઓનો વહાલભર્યો સાદ' : 'Playful Call from the Younger Brothers & Little Ones')}
-            poemLine1={tahuko.poemLines?.[0] || '“પંડીતે કાઢ્યા મુહૂર્ત, આપ કાઢજો ટાઇમ,'}
-            poemLine2={tahuko.poemLines?.[1] || 'આવજો મારા ભાઈના લગ્નમાં, બની ઠનીને ફાઇન...”'}
-            englishLine1={tahuko.poemEnglish?.[0] || '“The priest has set the auspicious hour, please take out your time,'}
-            englishLine2={tahuko.poemEnglish?.[1] || "Come to my brother's wedding, all dressed up and looking fine!”"}
-            membersHeading={isGujarati ? '✦ સ્નેહી નાના ભાઈઓ ✦' : '✦ Younger Brothers & Little Ones ✦'}
+            poemLines={tahuko.poemLines || [
+              'ફૂલોની સુગંધે મેહેક્યું છે આંગણું આજ,',
+              'શરણાઈના સૂરોએ સજાવ્યો મંગળ સાજ,',
+              'પ્રભુ ની કૃપાએ રચ્યો બે હૈયા નો મેળ,',
+              'સાત જન્મના સાથનો શરૂ થશે પાવન ખેલ,',
+              'સ્નેહ અને આશીર્વાદની અમૂલ્ય ભેટ લઈને આવજો,',
+              'અમારા જીવનના આ અવસરને યાદગાર બનાવજો.'
+            ]}
+            englishLines={isGujarati ? [] : (tahuko.poemEnglish || [])}
             members={tahukoBoys}
             iconType="gold"
-            graceFooter={isGujarati ? '— પ્રેમપૂર્વક આપના સ્નેહાળ પગરવની રાહમાં... —' : '— Eagerly awaiting your joyful footsteps... —'}
           />
 
           <WeddingNoteCard
             hiddenOnMobile={activeTab === 'tahuko'}
             delay={0.15}
-            shloka="॥ ૐ શ્રી કુળદેવતાયૈ નમઃ ॥"
             title={isGujarati ? ':: નમ્ર નિવેદન ::' : ':: Namra Nivedan ::'}
-            subtitle={namraNivedan.subtitle || (isGujarati ? 'લાડકી બહેનો અને દીકરીઓનું હૃદયપૂર્વકનું નિમંત્રણ' : 'Warm & Loving Invitation from the Sisters')}
-            poemLine1={namraNivedan.poemLines?.[0] || '“પ્રેમ થી લખી આ પત્રિકા સ્નેહથી સ્વીકારજો,'}
-            poemLine2={namraNivedan.poemLines?.[1] || 'મંગલ પ્રસંગ છે અમ ગૃહે પ્રેમથી પધારજો...”'}
-            englishLine1={namraNivedan.poemEnglish?.[0] || '“Penned with deep affection, please accept this invitation with grace,'}
-            englishLine2={namraNivedan.poemEnglish?.[1] || 'An auspicious dawn graces our home, come bless us in this sacred space...”'}
-            membersHeading={isGujarati ? '✦ સ્નેહાળ લાડકી બહેનો ✦' : '✦ Affectionate Loving Sisters ✦'}
+            poemLines={namraNivedan.poemLines || [
+              '“પ્રેમ થી લખી આ પત્રિકા સ્નેહથી સ્વીકારજો,',
+              'મંગલ પ્રસંગ છે અમ ગૃહે પ્રેમથી પધારજો...”'
+            ]}
+            englishLines={isGujarati ? [] : (namraNivedan.poemEnglish || [])}
             members={nivedanSisters}
             iconType="shellstone"
-            footerHighlight={isGujarati ? 'સમગ્ર પરિવાર • શુભકામનાઓ સહ' : 'Whole Family • With Eternal Blessings'}
-            graceFooter={isGujarati ? '— સ્નેહ અને આદરપૂર્વક સાદર આમંત્રણ... —' : '— Cherishing your presence and eternal blessings... —'}
           />
         </div>
       </div>
