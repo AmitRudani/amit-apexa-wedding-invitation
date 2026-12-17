@@ -91,62 +91,88 @@ export const HeroInvitation = () => {
           
           {/* ========================================================= */}
           {/* SACRED TRIAD OF THREE DEITIES WITH NAMES                  */}
-          {/* Center: Lord Ganesh (Elevated Upwards)                    */}
-          {/* Left & Right: Flanking Deities (Positioned Further Down)   */}
-          {/* Dynamic names from content.deities (EN & Gujarati)       */}
+          {/* Groom side: 3 Deity PNGs + Names + Parbat Bapa            */}
+          {/* Bride side: Names only (no PNGs, no Parbat Bapa)          */}
           {/* ========================================================= */}
-          <div className="flex items-start justify-center gap-1 sm:gap-6 md:gap-8 -mx-2 sm:mx-0 mb-6 sm:mb-8 pt-1 sm:pt-2">
-            {/* Left Deity: Maa Momai (Stepped Further Down) */}
-            <div className="flex flex-col items-center translate-y-7 sm:translate-y-10 md:translate-y-12 flex-1 min-w-0 sm:flex-none sm:w-36 text-center transition-transform duration-300">
-              <div className="relative mb-1">
-                <div className="absolute inset-0 rounded-full bg-amber-300/20 blur-md pointer-events-none" />
-                <img
-                  src="/assets/god_left.png"
-                  alt={content.deities?.left || 'Maa Momai'}
-                  className="relative w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 object-contain drop-shadow-[0_4px_12px_rgba(229,193,88,0.35)] mx-auto"
-                  loading="eager"
-                />
+          {isBrideSide ? (
+            <div className="flex items-start justify-center gap-1.5 sm:gap-6 md:gap-8 -mx-2 sm:mx-0 mb-6 sm:mb-8 pt-2 sm:pt-3">
+              {/* Left Deity Name: Hinglaj Mataji */}
+              <div className="flex flex-col items-center translate-y-4 sm:translate-y-5 flex-1 min-w-0 sm:flex-none sm:w-44 text-center">
+                <p className="text-[8px] xs:text-[9px] sm:text-[11px] tracking-[0.02em] sm:tracking-[0.2em] whitespace-nowrap text-[#E2C992] font-serif-luxury font-semibold uppercase leading-tight drop-shadow-sm">
+                  {content.deities?.left || (isGujarati ? '|| હિંગળાજ માતાજી ||' : '|| HINGLAJ MATAJI ||')}
+                </p>
               </div>
-              <p className="text-[7px] xs:text-[8px] sm:text-[10px] tracking-[0.02em] sm:tracking-[0.2em] whitespace-nowrap text-[#E2C992] font-serif-luxury font-semibold uppercase leading-tight drop-shadow-sm">
-                {content.deities?.left || '|| SHREE MOMAI MAA ||'}
-              </p>
-            </div>
 
-            {/* Center Deity: Lord Ganesh (Elevated Slightly Upwards) */}
-            <div className="flex flex-col items-center z-10 -translate-y-2 sm:-translate-y-4 md:-translate-y-5 flex-[1.15] min-w-0 sm:flex-none sm:w-44 text-center transition-transform duration-300">
-              <div className="relative mb-1">
-                <div className="absolute inset-0 rounded-full bg-amber-300/30 blur-lg pointer-events-none" />
-                <img
-                  src="/assets/god_center.png"
-                  alt={content.deities?.center || 'Lord Ganesh'}
-                  className="relative w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 object-contain drop-shadow-[0_5px_18px_rgba(229,193,88,0.5)] mx-auto"
-                  loading="eager"
-                />
+              {/* Center Deity Name: Shree Ganeshay Namah (No Parbat Bapa on Bride Side) */}
+              <div className="flex flex-col items-center z-10 -translate-y-1 sm:-translate-y-1.5 flex-[1.1] min-w-0 sm:flex-none sm:w-48 text-center">
+                <p className="text-[8.5px] xs:text-[9.5px] sm:text-[12.5px] tracking-[0.03em] sm:tracking-[0.26em] whitespace-nowrap text-[#E5C158] font-serif-luxury font-bold uppercase leading-tight drop-shadow-[0_1px_8px_rgba(229,193,88,0.4)]">
+                  {content.deities?.center || (isGujarati ? '|| શ્રી ગણેશાય નમઃ ||' : '|| SHREE GANESHAY NAMAH ||')}
+                </p>
               </div>
-              <p className="text-[7.5px] xs:text-[8.5px] sm:text-[12px] tracking-[0.03em] sm:tracking-[0.26em] whitespace-nowrap text-[#E5C158] font-serif-luxury font-bold uppercase leading-tight drop-shadow-[0_1px_8px_rgba(229,193,88,0.4)]">
-                {content.deities?.center || '|| SHREE GANESHAY NAMAH ||'}
-              </p>
-              <p className="mt-5 sm:mt-7 md:mt-8 text-[7.5px] xs:text-[8.5px] sm:text-[11px] tracking-[0.04em] sm:tracking-[0.22em] whitespace-nowrap text-[#E2C992] font-serif-luxury font-semibold leading-tight drop-shadow-[0_1px_6px_rgba(229,193,88,0.3)]">
-                {content.deities?.centerSub || (isGujarati ? '|| પરબત બાપા ||' : '|| Parbat Bapa ||')}
-              </p>
-            </div>
 
-            {/* Right Deity: Maa Khodiyar (Stepped Further Down) */}
-            <div className="flex flex-col items-center translate-y-7 sm:translate-y-10 md:translate-y-12 flex-1 min-w-0 sm:flex-none sm:w-36 text-center transition-transform duration-300">
-              <div className="relative mb-1">
-                <div className="absolute inset-0 rounded-full bg-amber-300/20 blur-md pointer-events-none" />
-                <img
-                  src="/assets/god_right.png"
-                  alt={content.deities?.right || 'Maa Khodiyar'}
-                  className="relative w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 object-contain drop-shadow-[0_4px_12px_rgba(229,193,88,0.35)] mx-auto"
-                  loading="eager"
-                />
+              {/* Right Deity Name: Khodiyar Mataji */}
+              <div className="flex flex-col items-center translate-y-4 sm:translate-y-5 flex-1 min-w-0 sm:flex-none sm:w-44 text-center">
+                <p className="text-[8px] xs:text-[9px] sm:text-[11px] tracking-[0.02em] sm:tracking-[0.2em] whitespace-nowrap text-[#E2C992] font-serif-luxury font-semibold uppercase leading-tight drop-shadow-sm">
+                  {content.deities?.right || (isGujarati ? '|| ખોડિયાર માતાજી ||' : '|| KHODIYAR MATAJI ||')}
+                </p>
               </div>
-              <p className="text-[7px] xs:text-[8px] sm:text-[10px] tracking-[0.02em] sm:tracking-[0.2em] whitespace-nowrap text-[#E2C992] font-serif-luxury font-semibold uppercase leading-tight drop-shadow-sm">
-                {content.deities?.right || '|| SHREE KHODIYAR MAA ||'}
-              </p>
             </div>
-          </div>
+          ) : (
+            <div className="flex items-start justify-center gap-1 sm:gap-6 md:gap-8 -mx-2 sm:mx-0 mb-6 sm:mb-8 pt-1 sm:pt-2">
+              {/* Left Deity: Maa Momai (Stepped Further Down) */}
+              <div className="flex flex-col items-center translate-y-7 sm:translate-y-10 md:translate-y-12 flex-1 min-w-0 sm:flex-none sm:w-36 text-center transition-transform duration-300">
+                <div className="relative mb-1">
+                  <div className="absolute inset-0 rounded-full bg-amber-300/20 blur-md pointer-events-none" />
+                  <img
+                    src="/assets/god_left.png"
+                    alt={content.deities?.left || 'Maa Momai'}
+                    className="relative w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 object-contain drop-shadow-[0_4px_12px_rgba(229,193,88,0.35)] mx-auto"
+                    loading="eager"
+                  />
+                </div>
+                <p className="text-[7px] xs:text-[8px] sm:text-[10px] tracking-[0.02em] sm:tracking-[0.2em] whitespace-nowrap text-[#E2C992] font-serif-luxury font-semibold uppercase leading-tight drop-shadow-sm">
+                  {content.deities?.left || '|| SHREE MOMAI MAA ||'}
+                </p>
+              </div>
+
+              {/* Center Deity: Lord Ganesh (Elevated Slightly Upwards) */}
+              <div className="flex flex-col items-center z-10 -translate-y-2 sm:-translate-y-4 md:-translate-y-5 flex-[1.15] min-w-0 sm:flex-none sm:w-44 text-center transition-transform duration-300">
+                <div className="relative mb-1">
+                  <div className="absolute inset-0 rounded-full bg-amber-300/30 blur-lg pointer-events-none" />
+                  <img
+                    src="/assets/god_center.png"
+                    alt={content.deities?.center || 'Lord Ganesh'}
+                    className="relative w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 object-contain drop-shadow-[0_5px_18px_rgba(229,193,88,0.5)] mx-auto"
+                    loading="eager"
+                  />
+                </div>
+                <p className="text-[7.5px] xs:text-[8.5px] sm:text-[12px] tracking-[0.03em] sm:tracking-[0.26em] whitespace-nowrap text-[#E5C158] font-serif-luxury font-bold uppercase leading-tight drop-shadow-[0_1px_8px_rgba(229,193,88,0.4)]">
+                  {content.deities?.center || '|| SHREE GANESHAY NAMAH ||'}
+                </p>
+                {content.deities?.centerSub && (
+                  <p className="mt-5 sm:mt-7 md:mt-8 text-[7.5px] xs:text-[8.5px] sm:text-[11px] tracking-[0.04em] sm:tracking-[0.22em] whitespace-nowrap text-[#E2C992] font-serif-luxury font-semibold leading-tight drop-shadow-[0_1px_6px_rgba(229,193,88,0.3)]">
+                    {content.deities.centerSub}
+                  </p>
+                )}
+              </div>
+
+              {/* Right Deity: Maa Khodiyar (Stepped Further Down) */}
+              <div className="flex flex-col items-center translate-y-7 sm:translate-y-10 md:translate-y-12 flex-1 min-w-0 sm:flex-none sm:w-36 text-center transition-transform duration-300">
+                <div className="relative mb-1">
+                  <div className="absolute inset-0 rounded-full bg-amber-300/20 blur-md pointer-events-none" />
+                  <img
+                    src="/assets/god_right.png"
+                    alt={content.deities?.right || 'Maa Khodiyar'}
+                    className="relative w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 object-contain drop-shadow-[0_4px_12px_rgba(229,193,88,0.35)] mx-auto"
+                    loading="eager"
+                  />
+                </div>
+                <p className="text-[7px] xs:text-[8px] sm:text-[10px] tracking-[0.02em] sm:tracking-[0.2em] whitespace-nowrap text-[#E2C992] font-serif-luxury font-semibold uppercase leading-tight drop-shadow-sm">
+                  {content.deities?.right || '|| SHREE KHODIYAR MAA ||'}
+                </p>
+              </div>
+            </div>
+          )}
 
           {/* Decorative Divider */}
           <div className="flex items-center justify-center gap-2 my-2 opacity-75">

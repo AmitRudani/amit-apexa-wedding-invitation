@@ -762,6 +762,12 @@
   },
   "brideSide": {
     "en": {
+      "deities": {
+        "left": "|| HINGLAJ MATAJI ||",
+        "center": "|| SHREE GANESHAY NAMAH ||",
+        "centerSub": "",
+        "right": "|| KHODIYAR MATAJI ||"
+      },
       "couple": {
         "monogram": "A A"
       },
@@ -1019,6 +1025,12 @@
       }
     },
     "gu": {
+      "deities": {
+        "left": "|| હિંગળાજ માતાજી ||",
+        "center": "|| શ્રી ગણેશાય નમઃ ||",
+        "centerSub": "",
+        "right": "|| ખોડિયાર માતાજી ||"
+      },
       "couple": {
         "monogram": "અ અ"
       },
