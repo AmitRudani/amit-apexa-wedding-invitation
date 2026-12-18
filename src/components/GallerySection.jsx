@@ -11,14 +11,11 @@ const RING_SPIN_MS_PER_CARD = 4000
 const VELOCITY_DAMPING = 0.94
 const SCROLL_IMPULSE_FACTOR = 0.02
 
-const DEFAULT_GALLERY_IMAGES = [
-  'https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1200&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?q=80&w=1200&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?q=80&w=1200&auto=format&fit=crop'
-]
+function getInitialManifestImages() {
+  const baseUrl = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
+  const manifest = typeof __GALLERY_MANIFEST__ !== 'undefined' ? __GALLERY_MANIFEST__ : []
+  return manifest.map((relPath) => `${baseUrl}/${relPath}`)
+}
 
 function probeImage(src) {
   return new Promise((resolve) => {
@@ -61,7 +58,8 @@ export const GallerySection = () => {
 
   const [activeImageIndex, setActiveImageIndex] = useState(null)
   const [isGrabbing, setIsGrabbing] = useState(false)
-  const [localImages, setLocalImages] = useState([])
+  const [localImages, setLocalImages] = useState(() => getInitialManifestImages())
+  const [loadedMap, setLoadedMap] = useState({})
   const [stageWidth, setStageWidth] = useState(() =>
     typeof window !== 'undefined' ? Math.min(window.innerWidth - 32, 1120) : 960
   )
@@ -83,15 +81,16 @@ export const GallerySection = () => {
     lastTime: 0
   })
 
-  // Discover sequential local images in public/assets/gallery/ (IMG1.jpg, IMG2.jpg, ...)
+  // Discover any newly added sequential local images beyond the initial manifest
   useEffect(() => {
     let cancelled = false
     const baseUrl = import.meta.env.BASE_URL || '/'
+    const startIndex = getInitialManifestImages().length + 1
 
-    async function loadLocalGallery() {
+    async function discoverExtraGalleryImages() {
       const found = []
       let misses = 0
-      for (let i = 1; i <= MAX_LOCAL_GALLERY_IMAGES; i++) {
+      for (let i = startIndex; i <= MAX_LOCAL_GALLERY_IMAGES; i++) {
         if (cancelled) return
         const candidate = `${baseUrl}assets/gallery/IMG${i}.jpg`
         const validSrc = await probeImage(candidate)
@@ -104,21 +103,24 @@ export const GallerySection = () => {
         }
       }
       if (!cancelled && found.length > 0) {
-        setLocalImages(found)
+        setLocalImages((prev) => Array.from(new Set([...prev, ...found])))
       }
     }
 
-    loadLocalGallery()
+    discoverExtraGalleryImages()
     return () => {
       cancelled = true
     }
   }, [])
 
+  const markImageLoaded = useCallback((src) => {
+    setLoadedMap((prev) => (prev[src] ? prev : { ...prev, [src]: true }))
+  }, [])
+
   const gallery = content.gallery || {}
   const galleryItems = useMemo(() => {
     const metadataItems = gallery.items || []
-    const activeSources = localImages.length > 0 ? localImages : DEFAULT_GALLERY_IMAGES
-    return activeSources.map((imageSrc, idx) => {
+    return localImages.map((imageSrc, idx) => {
       const meta = metadataItems[idx] || {}
       return {
         title: meta.title || `Memory ${idx + 1}`,
@@ -468,13 +470,25 @@ export const GallerySection = () => {
                 className="group rounded-[18px] p-[3.5px] bg-[#F5F0E9] border border-[#E0C58F]/75 shadow-[0_20px_42px_-12px_rgba(2,6,20,0.88)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E0C58F]"
               >
                 <div className="relative w-full h-full rounded-[14px] overflow-hidden bg-[#0B1839]">
+                  {!loadedMap[item.imageSrc] && (
+                    <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#0F204D] via-[#1B316B] to-[#0B1839]" />
+                  )}
                   <img
+                    ref={(el) => {
+                      if (el?.complete && el.naturalWidth > 0 && !loadedMap[item.imageSrc]) {
+                        markImageLoaded(item.imageSrc)
+                      }
+                    }}
                     src={item.imageSrc}
                     alt={item.alt || item.title}
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                     draggable={false}
-                    className="w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-500 group-hover:scale-[1.04]"
+                    onLoad={() => markImageLoaded(item.imageSrc)}
+                    onError={() => markImageLoaded(item.imageSrc)}
+                    className={`w-full h-full object-cover object-center pointer-events-none select-none transition-all duration-500 group-hover:scale-[1.04] ${
+                      loadedMap[item.imageSrc] ? 'opacity-100' : 'opacity-0'
+                    }`}
                   />
                   {/* Subtle Top Specular Edge */}
                   <div className="absolute inset-0 rounded-[14px] ring-1 ring-inset ring-white/25 pointer-events-none" />
