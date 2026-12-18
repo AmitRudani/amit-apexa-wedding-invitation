@@ -140,7 +140,7 @@ export const HeroInvitation = () => {
                 <div className="relative mb-1">
                   <div className="absolute inset-0 rounded-full bg-amber-300/30 blur-lg pointer-events-none" />
                   <img
-                    src="/assets/god_center.png"
+                    src="/assets/Ganpati.png"
                     alt={content.deities?.center || 'Lord Ganesh'}
                     className="relative w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 object-contain drop-shadow-[0_5px_18px_rgba(229,193,88,0.5)] mx-auto"
                     loading="eager"

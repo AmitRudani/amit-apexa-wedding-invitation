@@ -139,6 +139,8 @@ export const Navbar = ({
         <img
           src="/assets/Ganpati.png"
           alt="Lord Ganesha"
+          loading="eager"
+          fetchPriority="high"
           className="w-full h-full object-contain filter drop-shadow-[0_6px_22px_rgba(0,0,0,0.92)] select-none transition-transform duration-300 group-hover:scale-105 active:scale-95"
         />
       </a>
