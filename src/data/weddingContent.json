@@ -237,7 +237,7 @@
         {
           "id": "engagement",
           "onlySelectedGuest": true,
-          "title": "|| Engagement ||",
+          "title": "|| ENGAGEMENT ||",
           "shortName": "Engagement",
           "tithiDay": "Posh Vad Bij, Sunday",
           "date": "24/01/2027",
@@ -246,7 +246,7 @@
         },
         {
           "id": "sanjina-geet",
-          "title": "|| Sanjina Geet ||",
+          "title": "|| SANJINA GEET ||",
           "shortName": "Sanjina Geet",
           "tithiDay": "Posh Vad Bij, Sunday",
           "date": "24/01/2027",
@@ -255,7 +255,7 @@
         },
         {
           "id": "mandap-ropan",
-          "title": "|| Mandap Ropan ||",
+          "title": "|| MANDAP ROPAN ||",
           "shortName": "Mandap Ropan",
           "tithiDay": "Posh Vad Choth, Monday",
           "date": "25/01/2027",
@@ -264,7 +264,7 @@
         },
         {
           "id": "bhojan-samarambh",
-          "title": "|| Bhojan Samarambh ||",
+          "title": "|| BHOJAN SAMARAMBH ||",
           "shortName": "Bhojan Samarambh",
           "tithiDay": "Posh Vad Pancham, Tuesday",
           "date": "25/01/2027",
@@ -273,7 +273,7 @@
         },
         {
           "id": "dandiya-ras",
-          "title": "|| Dandiya Ras ||",
+          "title": "|| DANDIYA RAAS ||",
           "shortName": "Dandiya Ras",
           "tithiDay": "Posh Vad Choth, Monday",
           "date": "25/01/2027",
@@ -283,7 +283,7 @@
         {
           "id": "jan-prasthan",
           "brideExcluded": true,
-          "title": "|| Jan Prasthan ||",
+          "title": "|| JAN PRASTHAN ||",
           "shortName": "Jan Prasthan",
           "tithiDay": "Posh Vad Pancham, Tuesday",
           "date": "26/01/2027",
@@ -292,7 +292,7 @@
         },
         {
           "id": "hast-medap",
-          "title": "|| Hast Medap ||",
+          "title": "|| HAST MELAP ||",
           "shortName": "Hast Medap",
           "tithiDay": "Posh Vad Pancham, Tuesday",
           "date": "26/01/2027",
@@ -955,7 +955,7 @@
         "sectionTitle": "|| Mangalik Prasang ||",
         "ceremonies": [
           {
-            "id": "engagement",
+            "id": "ENGAGEMENT",
             "onlySelectedGuest": true,
             "title": "|| Engagement ||",
             "shortName": "Engagement",
@@ -966,7 +966,7 @@
           },
           {
             "id": "sanjina-geet",
-            "title": "|| Sanjina Geet ||",
+            "title": "|| SANJINA GEET ||",
             "shortName": "Sanjina Geet",
             "tithiDay": "Posh Vad Bij, Sunday",
             "date": "24/01/2027",
@@ -975,7 +975,7 @@
           },
           {
             "id": "mandap-ropan",
-            "title": "|| Mandap Ropan ||",
+            "title": "|| MANDAP ROPAN ||",
             "shortName": "Mandap Ropan",
             "tithiDay": "Posh Vad Choth, Monday",
             "date": "25/01/2027",
@@ -984,7 +984,7 @@
           },
           {
             "id": "bhojan-samarambh",
-            "title": "|| Bhojan Samarambh ||",
+            "title": "|| BHOJAN SAMARAMBH ||",
             "shortName": "Bhojan Samarambh",
             "tithiDay": "Posh Vad Pancham, Tuesday",
             "date": "26/01/2027",
@@ -993,7 +993,7 @@
           },
           {
             "id": "dandiya-ras",
-            "title": "|| Dandiya Ras ||",
+            "title": "|| DANDIYA RAAS ||",
             "shortName": "Dandiya Ras",
             "tithiDay": "Posh Vad Choth, Monday",
             "date": "25/01/2027",
@@ -1002,7 +1002,7 @@
           },
           {
             "id": "jaan-aagman",
-            "title": "|| Jan Aagman ||",
+            "title": "|| JAN AAGMAN ||",
             "shortName": "Jan Aagman",
             "tithiDay": "Posh Vad Pancham, Tuesday",
             "date": "26/01/2027",
@@ -1011,7 +1011,7 @@
           },
           {
             "id": "hast-medap",
-            "title": "|| Hast Medap ||",
+            "title": "|| HAST MELAP ||",
             "shortName": "Hast Medap",
             "tithiDay": "Posh Vad Pancham, Tuesday",
             "date": "26/01/2027",

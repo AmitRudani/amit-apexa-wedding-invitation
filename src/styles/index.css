@@ -243,34 +243,6 @@
   border-color: #E0C58F;
 }
 
-.navy-folio {
-  background-color: #0B1839;
-  background-image:
-    linear-gradient(180deg, rgba(60, 80, 112, 0.8) 0%, rgba(11, 24, 57, 0.98) 100%),
-    radial-gradient(circle at 50% 30%, rgba(224, 197, 143, 0.1) 0%, transparent 60%);
-}
-
-/* Foil Shimmer Animation */
-@keyframes foil-gleam {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
-}
-
-.shimmer-foil {
-  background: linear-gradient(
-    90deg,
-    rgba(224, 197, 143, 0.3) 0%,
-    rgba(245, 240, 233, 0.9) 50%,
-    rgba(224, 197, 143, 0.3) 100%
-  );
-  background-size: 200% 100%;
-  animation: foil-gleam 4s infinite linear;
-}
-
 /* 3D Transform Utilities for Envelope Opening */
 .perspective-1000 {
   perspective: 1200px;
@@ -282,27 +254,6 @@
 
 .backface-hidden {
   backface-visibility: hidden;
-}
-
-/* Traditional Scalloped Arch Mask */
-.mughal-arch-clip {
-  clip-path: polygon(
-    0% 100%,
-    0% 18%,
-    5% 14%,
-    12% 10%,
-    22% 6%,
-    35% 3%,
-    45% 1%,
-    50% 0%,
-    55% 1%,
-    65% 3%,
-    78% 6%,
-    88% 10%,
-    95% 14%,
-    100% 18%,
-    100% 100%
-  );
 }
 
 /* Custom Scrollbar */
@@ -414,6 +365,36 @@
 
 [class*="text-[#4D0E13]"] {
   color: #0B1839 !important;
+}
+
+/* GPU Compositor Animations for Hero Mandalas (Zero JS Thread Overhead) */
+@keyframes hero-rotate-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes hero-rotate-ccw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+@keyframes hero-chevron-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+.hero-spin-slow { animation: hero-rotate-cw 75s linear infinite; will-change: transform; }
+.hero-spin-slow-reverse { animation: hero-rotate-ccw 75s linear infinite; will-change: transform; }
+.hero-spin-med { animation: hero-rotate-cw 55s linear infinite; will-change: transform; }
+.hero-spin-med-reverse { animation: hero-rotate-ccw 55s linear infinite; will-change: transform; }
+.hero-spin-core { animation: hero-rotate-cw 50s linear infinite; will-change: transform; }
+.hero-spin-core-reverse { animation: hero-rotate-ccw 32s linear infinite; will-change: transform; }
+.hero-float-chevron { animation: hero-chevron-float 1.8s ease-in-out infinite; will-change: transform; }
+
+/* Mobile GPU Fill-Rate Optimization: lighter backdrop blur on small screens */
+@media (max-width: 768px) {
+  .acrylic-glass-card,
+  .neo-tactile-shell {
+    backdrop-filter: blur(10px) saturate(125%);
+    -webkit-backdrop-filter: blur(10px) saturate(125%);
+  }
 }
 
 /* Border Colors */

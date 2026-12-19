@@ -26,6 +26,24 @@ export default defineConfig({
   define: {
     __GALLERY_MANIFEST__: JSON.stringify(getLocalGalleryFiles()),
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined
+          if (id.includes('/three/')) return 'vendor-three'
+          if (id.includes('/framer-motion/') || id.includes('/motion-dom/') || id.includes('/motion-utils/')) {
+            return 'vendor-motion'
+          }
+          if (id.includes('/lucide-react/')) return 'vendor-icons'
+          if (id.includes('/react/') || id.includes('/react-dom/') || id.includes('/scheduler/')) {
+            return 'vendor-react'
+          }
+          return 'vendor-misc'
+        },
+      },
+    },
+  },
   server: {
     host: '0.0.0.0',
     port: 3001,

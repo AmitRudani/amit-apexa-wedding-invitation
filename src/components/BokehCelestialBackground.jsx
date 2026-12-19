@@ -66,8 +66,15 @@ function createSparkMoteTexture() {
  * - Scroll velocity kinematics & camera depth tracking
  * - Royal Sapphire & Navy Blue color palette
  */
-export const BokehCelestialBackground = () => {
+export const BokehCelestialBackground = ({ paused = false }) => {
   const canvasRef = useRef(null)
+  const pausedRef = useRef(paused)
+  const syncLoopRef = useRef(() => {})
+
+  useEffect(() => {
+    pausedRef.current = paused
+    syncLoopRef.current()
+  }, [paused])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -95,7 +102,7 @@ export const BokehCelestialBackground = () => {
       powerPreference: 'high-performance'
     })
     renderer.setSize(stableWidth, stableHeight, false)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.25 : 2))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.25 : 1.75))
 
     // Textures
     const bokehDiscTexture = createBokehDiscTexture()
@@ -104,7 +111,7 @@ export const BokehCelestialBackground = () => {
     // ---------------------------------------------------------
     // A. Floating Translucent Bokeh Discs (Responsive count)
     // ---------------------------------------------------------
-    const bokehCount = isMobile ? 220 : 650
+    const bokehCount = isMobile ? 140 : 320
     const bokehGeo = new THREE.BufferGeometry()
     const bokehPos = new Float32Array(bokehCount * 3)
     const bokehColors = new Float32Array(bokehCount * 3)
@@ -141,7 +148,7 @@ export const BokehCelestialBackground = () => {
     // ---------------------------------------------------------
     // B. Floating Sharp Sparks (Responsive count)
     // ---------------------------------------------------------
-    const sparkCount = isMobile ? 650 : 2200
+    const sparkCount = isMobile ? 420 : 950
     const sparkGeo = new THREE.BufferGeometry()
     const sparkPos = new Float32Array(sparkCount * 3)
     const sparkColors = new Float32Array(sparkCount * 3)
@@ -262,9 +269,20 @@ export const BokehCelestialBackground = () => {
     }
     window.addEventListener('scroll', onScroll, { passive: true })
 
-    // Resize Handler with Mobile Address Bar Ignore Filter
+    // Resize Handler with Mobile Address Bar Ignore Filter & Cached Scroll Height
     let lastW = window.innerWidth
     let lastH = window.innerHeight
+    let maxScroll = Math.max(1, document.documentElement.scrollHeight - stableHeight)
+
+    const measureMaxScroll = () => {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - stableHeight)
+    }
+
+    const bodyResizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measureMaxScroll) : null
+    if (bodyResizeObserver) {
+      bodyResizeObserver.observe(document.documentElement)
+    }
 
     const onResize = () => {
       const currentW = window.innerWidth
@@ -288,25 +306,29 @@ export const BokehCelestialBackground = () => {
         camera.aspect = stableWidth / stableHeight
         camera.updateProjectionMatrix()
         renderer.setSize(stableWidth, stableHeight, false)
+        measureMaxScroll()
       }
     }
     window.addEventListener('resize', onResize, { passive: true })
 
     // ---------------------------------------------------------
-    // Continuous Render Loop (Sleep-Safe with Delta Clamping)
+    // Visibility & Pause-Aware Render Loop (Zero Idle Drain)
     // ---------------------------------------------------------
     const clock = new THREE.Clock()
     let animId = null
 
-    // Flush clock delta when returning from background/tab sleep
-    const onVisibilityChange = () => {
-      if (!document.hidden) {
-        clock.getDelta()
+    const stopLoop = () => {
+      if (animId !== null) {
+        cancelAnimationFrame(animId)
+        animId = null
       }
     }
-    document.addEventListener('visibilitychange', onVisibilityChange)
 
     const renderEngine = () => {
+      if (document.hidden || pausedRef.current) {
+        animId = null
+        return
+      }
       animId = requestAnimationFrame(renderEngine)
 
       // Clamp delta to max 0.08s (12.5 FPS minimum step)
@@ -352,8 +374,7 @@ export const BokehCelestialBackground = () => {
       camera.position.x = targetParallaxX
       camera.position.y = targetParallaxY
 
-      // Scroll depth tracking using stableHeight to prevent depth jerks when address bar toggles
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - stableHeight)
+      // Scroll depth tracking using cached maxScroll (no per-frame DOM reflow)
       const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll))
 
       targetCameraZ = 30 - Math.sin(progress * Math.PI) * 7.5
@@ -365,12 +386,25 @@ export const BokehCelestialBackground = () => {
       renderer.render(scene, camera)
     }
 
-    renderEngine()
+    const syncLoop = () => {
+      if (document.hidden || pausedRef.current) {
+        stopLoop()
+      } else if (animId === null) {
+        clock.getDelta()
+        animId = requestAnimationFrame(renderEngine)
+      }
+    }
+
+    syncLoopRef.current = syncLoop
+    document.addEventListener('visibilitychange', syncLoop)
+    syncLoop()
 
     // Cleanup on unmount
     return () => {
-      if (animId) cancelAnimationFrame(animId)
-      document.removeEventListener('visibilitychange', onVisibilityChange)
+      syncLoopRef.current = () => {}
+      stopLoop()
+      if (bodyResizeObserver) bodyResizeObserver.disconnect()
+      document.removeEventListener('visibilitychange', syncLoop)
       window.removeEventListener('mousemove', onMouseMove)
       window.removeEventListener('touchmove', onTouchMove)
       window.removeEventListener('scroll', onScroll)

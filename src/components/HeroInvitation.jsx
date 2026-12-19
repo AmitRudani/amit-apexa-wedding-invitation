@@ -51,9 +51,9 @@ export const HeroInvitation = () => {
         {/* Diagonal Specular Gloss Sheen Overlay */}
         <div className="absolute inset-0 rounded-[32px] sm:rounded-[42px] bg-gradient-to-tr from-transparent via-white/[0.08] to-transparent pointer-events-none" />
 
-        {/* Soft Ambient Lucite Backlight Reflections */}
-        <div className="absolute -top-24 -left-24 w-80 h-80 bg-white/[0.06] rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -right-24 w-80 h-80 bg-amber-200/[0.05] rounded-full blur-3xl pointer-events-none" />
+        {/* Soft Ambient Lucite Backlight Reflections (desktop only to avoid mobile blur lag) */}
+        <div className="hidden sm:block absolute -top-24 -left-24 w-80 h-80 bg-white/[0.06] rounded-full blur-3xl pointer-events-none" />
+        <div className="hidden sm:block absolute -bottom-24 -right-24 w-80 h-80 bg-amber-200/[0.05] rounded-full blur-3xl pointer-events-none" />
 
         {/* ========================================================= */}
         {/* CORNER FLORAL BOUQUETS (Moved Farther Out Towards Corners) */}
@@ -66,6 +66,7 @@ export const HeroInvitation = () => {
             alt="Velvet Burgundy & Blush Rose Floral Arrangement"
             className="w-full h-auto object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.85)]"
             loading="eager"
+            decoding="async"
           />
         </div>
 
@@ -76,6 +77,7 @@ export const HeroInvitation = () => {
             alt="Burgundy Rose & Trailing Gold Foliage Bouquet"
             className="w-full h-auto object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.85)]"
             loading="eager"
+            decoding="async"
           />
         </div>
 

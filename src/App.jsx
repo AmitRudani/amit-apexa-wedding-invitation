@@ -1,19 +1,22 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, lazy, Suspense } from 'react'
 import { LanguageProvider } from './context/LanguageContext'
 import { EnvelopeOpening } from './components/EnvelopeOpening'
 import { Navbar } from './components/Navbar'
 import { HeroBanner } from './components/HeroBanner'
 import { HeroInvitation } from './components/HeroInvitation'
-import { ArchedCardSection } from './components/ArchedCardSection'
-import { CountdownTimer } from './components/CountdownTimer'
-import { RoyalHexagonsSection } from './components/RoyalHexagonsSection'
-import { FamilyTribute } from './components/FamilyTribute'
-import { WeddingNotes } from './components/WeddingNotes'
-import { VenueSection } from './components/VenueSection'
-import { GallerySection } from './components/GallerySection'
-import { BlessingsGift } from './components/BlessingsGift'
-import { Footer } from './components/Footer'
-import { BokehCelestialBackground } from './components/BokehCelestialBackground'
+
+const lazyNamed = (loader, name) => lazy(() => loader().then((m) => ({ default: m[name] })))
+
+const BokehCelestialBackground = lazyNamed(() => import('./components/BokehCelestialBackground'), 'BokehCelestialBackground')
+const ArchedCardSection = lazyNamed(() => import('./components/ArchedCardSection'), 'ArchedCardSection')
+const CountdownTimer = lazyNamed(() => import('./components/CountdownTimer'), 'CountdownTimer')
+const RoyalHexagonsSection = lazyNamed(() => import('./components/RoyalHexagonsSection'), 'RoyalHexagonsSection')
+const FamilyTribute = lazyNamed(() => import('./components/FamilyTribute'), 'FamilyTribute')
+const WeddingNotes = lazyNamed(() => import('./components/WeddingNotes'), 'WeddingNotes')
+const VenueSection = lazyNamed(() => import('./components/VenueSection'), 'VenueSection')
+const GallerySection = lazyNamed(() => import('./components/GallerySection'), 'GallerySection')
+const BlessingsGift = lazyNamed(() => import('./components/BlessingsGift'), 'BlessingsGift')
+const Footer = lazyNamed(() => import('./components/Footer'), 'Footer')
 
 export function AppContent() {
 
@@ -79,8 +82,10 @@ export function AppContent() {
         audioTrigger={audioTrigger}
       />
 
-      {/* Three.js Bokeh Celestial Background (Active after the Hero Section) */}
-      <BokehCelestialBackground />
+      {/* Three.js Bokeh Celestial Background (Paused while entrance doors cover screen) */}
+      <Suspense fallback={null}>
+        <BokehCelestialBackground paused={!isOpened} />
+      </Suspense>
 
       {/* Main Website Content */}
       <main className="relative z-10 space-y-4">
@@ -90,33 +95,38 @@ export function AppContent() {
         {/* Hero Section: Exact 1:1 Invitation Card */}
         <HeroInvitation />
 
-        {/* Interactive Arched Cards Convergence (background_1.0_white + background_1.1_blue + background_1.2_blue) */}
-        <ArchedCardSection />
+        {/* Lazy-loaded Below-the-Fold Sections */}
+        <Suspense fallback={null}>
+          {/* Interactive Royal Scroll Convergence */}
+          <ArchedCardSection />
 
-        {/* Live Countdown Timer */}
-        <CountdownTimer />
+          {/* Live Countdown Timer */}
+          <CountdownTimer />
 
-        {/* Wedding Celebrations Experience: Royal 3D Hexagons */}
-        <RoyalHexagonsSection />
+          {/* Wedding Celebrations Experience: Royal 3D Hexagons */}
+          <RoyalHexagonsSection />
 
-        {/* Family & Well-Wishers Tribute Section (સ્નેહાધીન & પરિવાર) */}
-        <FamilyTribute />
+          {/* Family & Well-Wishers Tribute Section (સ્નેહાધીન & પરિવાર) */}
+          <FamilyTribute />
 
-        {/* Tahuko, Namra Nivedan & Wedding Venues (ટહુકો, નમ્ર નિવેદન & સ્થળ) */}
-        <WeddingNotes />
+          {/* Tahuko, Namra Nivedan & Wedding Venues (ટહુકો, નમ્ર નિવેદન & સ્થળ) */}
+          <WeddingNotes />
 
-        {/* Venue & Royal Accommodations */}
-        <VenueSection />
+          {/* Venue & Royal Accommodations */}
+          <VenueSection />
 
-        {/* Editorial Photo Gallery with Lightbox */}
-        <GallerySection />
+          {/* Editorial Photo Gallery with Lightbox */}
+          <GallerySection />
 
-        {/* Traditional Blessings & Gift Note */}
-        <BlessingsGift />
+          {/* Traditional Blessings & Gift Note */}
+          <BlessingsGift />
+        </Suspense>
       </main>
 
       {/* Royal Footer */}
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </div>
   )
 }
