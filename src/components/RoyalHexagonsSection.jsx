@@ -94,16 +94,7 @@ const MOBILE_SLOTS_BY_COUNT = {
 }
 
 const OUTER_HEX_PATH =
-  'M 266.00 114.41 Q 275.00 130.00 266.00 145.59 L 221.50 222.66 Q 212.50 238.25 194.50 238.25 L 105.50 238.25 Q 87.50 238.25 78.50 222.66 L 34.00 145.59 Q 25.00 130.00 34.00 114.41 L 78.50 37.34 Q 87.50 21.75 105.50 21.75 L 194.50 21.75 Q 212.50 21.75 221.50 37.34 Z'
-
-const INNER_HEX_PATH =
-  'M 252.50 117.01 Q 260.00 130.00 252.50 142.99 L 212.50 212.27 Q 205.00 225.26 190.00 225.26 L 110.00 225.26 Q 95.00 225.26 87.50 212.27 L 47.50 142.99 Q 40.00 130.00 47.50 117.01 L 87.50 47.73 Q 95.00 34.74 110.00 34.74 L 190.00 34.74 Q 205.00 34.74 212.50 47.73 Z'
-
-const SAPPHIRE_INNER_PATH =
-  'M 240.00 119.61 Q 246.00 130.00 240.00 140.39 L 204.00 202.75 Q 198.00 213.14 186.00 213.14 L 114.00 213.14 Q 102.00 213.14 96.00 202.75 L 60.00 140.39 Q 54.00 130.00 60.00 119.61 L 96.00 57.25 Q 102.00 46.86 114.00 46.86 L 186.00 46.86 Q 198.00 46.86 204.00 57.25 Z'
-
-const HEX_GLARE_ARC_PATH =
-  'M 96.00 50.00 L 188.00 50.00 Q 198.00 50.00 204.00 59.00 L 222.00 88.00 Q 154.00 94.00 66.00 140.00 L 58.00 124.00 Q 52.00 113.00 58.00 103.00 L 84.00 59.00 Q 88.00 50.00 96.00 50.00 Z'
+  'M 261.00 105.75 Q 275.00 130.00 261.00 154.25 L 226.50 214.00 Q 212.50 238.25 184.50 238.25 L 115.50 238.25 Q 87.50 238.25 73.50 214.00 L 39.00 154.25 Q 25.00 130.00 39.00 105.75 L 73.50 46.00 Q 87.50 21.75 115.50 21.75 L 184.50 21.75 Q 212.50 21.75 226.50 46.00 Z'
 
 function getSlotIndex(hexIndex, centerIndex, total) {
   return (hexIndex - centerIndex + total) % total
@@ -128,58 +119,40 @@ function getSlotsForCount(count, isMobile = false) {
 }
 
 /**
- * Renders the unified 3D Neo-Tactile Frosted Sapphire & Gold Hexagon pedestal.
+ * Renders the convex matte-porcelain 3D hexagon with monotonic pillowed edge roll-off.
  */
 const HexagonSvgShell = () => (
   <svg viewBox="0 0 300 265" aria-hidden="true">
-    {/* 1. Ground Ambient Contact Shadow */}
-    <path d={OUTER_HEX_PATH} transform="translate(3, 15)" fill="rgba(1, 5, 16, 0.52)" />
+    {/* 1. Soft Studio Floating Ground Shadow */}
+    <ellipse cx="150" cy="252" rx="90" ry="8.5" fill="url(#porcelainFloorShadow)" />
 
-    {/* 2. Deep 3D Extruded Underside Slab */}
-    <path
-      d={OUTER_HEX_PATH}
-      transform="translate(0, 10)"
-      fill="url(#neoHexSidewall)"
-      stroke="rgba(224, 197, 143, 0.34)"
-      strokeWidth="1.2"
-    />
+    {/* 2. Monotonic Convex Matte Ceramic Slab (No outer white ring or sunken groove) */}
+    <g clipPath="url(#porcelainHexClip)">
+      {/* Base Smooth Matte Porcelain Surface */}
+      <path d={OUTER_HEX_PATH} fill="url(#porcelainBodyGrad)" />
 
-    {/* 3. Sculpted Mid-Bevel Step */}
-    <path
-      d={OUTER_HEX_PATH}
-      transform="translate(0, 4.5)"
-      fill="url(#neoHexMidBevel)"
-      stroke="rgba(90, 118, 162, 0.45)"
-      strokeWidth="1"
-    />
+      {/* Soft Upper-Left Ambient Key-Light Falloff */}
+      <path d={OUTER_HEX_PATH} fill="url(#porcelainCushionGlow)" />
 
-    {/* 4. Primary Frosted Sapphire Glass Body */}
-    <path
-      d={OUTER_HEX_PATH}
-      fill="url(#neoHexGlassFace)"
-      stroke="url(#neoHexTopSpecularRim)"
-      strokeWidth="1.8"
-    />
+      {/* Wide Monotonic Convex Bevel Shading Around Perimeter (~14px smooth roll-off) */}
+      <path
+        d={OUTER_HEX_PATH}
+        fill="none"
+        stroke="rgba(108, 105, 100, 0.36)"
+        strokeWidth="28"
+        filter="url(#hexPillowBlurWide)"
+      />
 
-    {/* Bottom-Right Neo-Tactile Luminous Quicksand Gold Rim */}
-    <path d={OUTER_HEX_PATH} fill="none" stroke="url(#neoHexBottomGoldRim)" strokeWidth="1.8" />
-
-    {/* 5. Machined Chamfer Channel */}
-    <path d={INNER_HEX_PATH} fill="none" stroke="rgba(2, 8, 24, 0.72)" strokeWidth="2.4" />
-    <path d={INNER_HEX_PATH} fill="none" stroke="rgba(245, 240, 233, 0.18)" strokeWidth="0.9" />
-
-    {/* 6. Raised Inner 3D Crystal Plinth */}
-    <path d={SAPPHIRE_INNER_PATH} transform="translate(0, 3.5)" fill="rgba(2, 7, 20, 0.75)" />
-    <path
-      d={SAPPHIRE_INNER_PATH}
-      transform="translate(0, -1.5)"
-      fill="url(#neoHexInnerPlinth)"
-      stroke="url(#neoHexPlinthRim)"
-      strokeWidth="1.35"
-    />
-
-    {/* Upper-Left Directional Glass Reflection */}
-    <path d={HEX_GLARE_ARC_PATH} transform="translate(0, -1.5)" fill="url(#neoHexGlareGrad)" />
+      {/* Crisp Lower-Right Weighted Edge Roll-Off (~5px continuous bevel curvature) */}
+      <path
+        d={OUTER_HEX_PATH}
+        transform="translate(-1.2, -1.8)"
+        fill="none"
+        stroke="rgba(78, 75, 70, 0.34)"
+        strokeWidth="10"
+        filter="url(#hexPillowBlurTight)"
+      />
+    </g>
   </svg>
 )
 
@@ -745,67 +718,42 @@ export const RoyalHexagonsSection = () => {
 
         {/* 3D Stage with Uniform Neo-Tactile Frosted Event Hexagons */}
         <div className="hex-stage" ref={stageRef} id="hexStage">
-          {/* Global SVG Shared 3D Neo-Tactile Gradients */}
+          {/* Global SVG Shared Matte-Porcelain Pillow-Fillet Gradients & Filters */}
           <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
             <defs>
-              {/* Deep Extruded Sidewall Pedestal */}
-              <linearGradient id="neoHexSidewall" x1="15%" y1="0%" x2="85%" y2="100%">
-                <stop offset="0%" stopColor="#16294f" />
-                <stop offset="45%" stopColor="#08132d" />
-                <stop offset="100%" stopColor="#030817" />
+              <clipPath id="porcelainHexClip">
+                <path d={OUTER_HEX_PATH} />
+              </clipPath>
+
+              <filter id="hexPillowBlurWide" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="7.5" />
+              </filter>
+
+              <filter id="hexPillowBlurTight" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="2.8" />
+              </filter>
+
+              {/* Soft Studio Ground Contact Shadow */}
+              <radialGradient id="porcelainFloorShadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#010510" stopOpacity="0.58" />
+                <stop offset="55%" stopColor="#010510" stopOpacity="0.24" />
+                <stop offset="100%" stopColor="#010510" stopOpacity="0" />
+              </radialGradient>
+
+              {/* Pillowy Matte Ceramic / Neutral Light Stone Body */}
+              <linearGradient id="porcelainBodyGrad" x1="14%" y1="8%" x2="88%" y2="92%">
+                <stop offset="0%" stopColor="#faf9f8" />
+                <stop offset="38%" stopColor="#f0efed" />
+                <stop offset="76%" stopColor="#e6e4e0" />
+                <stop offset="100%" stopColor="#dad7d2" />
               </linearGradient>
 
-              {/* Chamfered Mid-Bevel Sapphire Step */}
-              <linearGradient id="neoHexMidBevel" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#3c5070" />
-                <stop offset="55%" stopColor="#172c56" />
-                <stop offset="100%" stopColor="#091530" />
-              </linearGradient>
-
-              {/* Translucent Neo-Tactile Frosted Glass Slab */}
-              <linearGradient id="neoHexGlassFace" x1="8%" y1="4%" x2="94%" y2="96%">
-                <stop offset="0%" stopColor="#5a76a1" stopOpacity="0.68" />
-                <stop offset="32%" stopColor="#274478" stopOpacity="0.82" />
-                <stop offset="72%" stopColor="#122752" stopOpacity="0.90" />
-                <stop offset="100%" stopColor="#081530" stopOpacity="0.95" />
-              </linearGradient>
-
-              {/* Top-Left Specular Frost Rim */}
-              <linearGradient id="neoHexTopSpecularRim" x1="0%" y1="0%" x2="85%" y2="85%">
-                <stop offset="0%" stopColor="#f5f0e9" stopOpacity="0.88" />
-                <stop offset="38%" stopColor="#a7bddb" stopOpacity="0.48" />
-                <stop offset="75%" stopColor="#3c5070" stopOpacity="0.16" />
-                <stop offset="100%" stopColor="#3c5070" stopOpacity="0.06" />
-              </linearGradient>
-
-              {/* Signature Bottom-Right Luminous Quicksand Gold Rim */}
-              <linearGradient id="neoHexBottomGoldRim" x1="20%" y1="20%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#e0c58f" stopOpacity="0" />
-                <stop offset="52%" stopColor="#e0c58f" stopOpacity="0.12" />
-                <stop offset="82%" stopColor="#e0c58f" stopOpacity="0.72" />
-                <stop offset="100%" stopColor="#fff3d1" stopOpacity="0.98" />
-              </linearGradient>
-
-              {/* Raised Inner Sapphire Crystal Plinth */}
-              <linearGradient id="neoHexInnerPlinth" x1="10%" y1="5%" x2="90%" y2="95%">
-                <stop offset="0%" stopColor="#435f8c" stopOpacity="0.52" />
-                <stop offset="48%" stopColor="#1b3464" stopOpacity="0.78" />
-                <stop offset="100%" stopColor="#0b1a3d" stopOpacity="0.92" />
-              </linearGradient>
-
-              {/* Inner Plinth Facet Bevel */}
-              <linearGradient id="neoHexPlinthRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#f5f0e9" stopOpacity="0.58" />
-                <stop offset="50%" stopColor="#e0c58f" stopOpacity="0.32" />
-                <stop offset="100%" stopColor="#e0c58f" stopOpacity="0.78" />
-              </linearGradient>
-
-              {/* Soft Glass Reflection Arc */}
-              <linearGradient id="neoHexGlareGrad" x1="0%" y1="0%" x2="65%" y2="95%">
-                <stop offset="0%" stopColor="#f5f0e9" stopOpacity="0.24" />
-                <stop offset="55%" stopColor="#f5f0e9" stopOpacity="0.06" />
-                <stop offset="100%" stopColor="#f5f0e9" stopOpacity="0" />
-              </linearGradient>
+              {/* Soft Cushion Key-Light Bloom */}
+              <radialGradient id="porcelainCushionGlow" cx="35%" cy="28%" r="70%">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.6" />
+                <stop offset="55%" stopColor="#f5f4f2" stopOpacity="0.16" />
+                <stop offset="100%" stopColor="#d5d2cd" stopOpacity="0" />
+              </radialGradient>
             </defs>
           </svg>
 

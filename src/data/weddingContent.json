@@ -131,7 +131,7 @@
             "village": "Zhalansar"
           },
           {
-            "name": "Shri Sureshbhai(Lakhubhai) Mohanbhai Sidapara",
+            "name": "Shri Rameshbhai Mohanbhai Sidapara",
             "village": "Zhalansar"
           }
         ]
@@ -318,14 +318,14 @@
       "shubhLagnaSthal": {
         "badge": "Sacred Mandap",
         "tag": ":: શુભ લગ્ન સ્થળ ::",
-        "title": "Shri Girishbhai Kalyanbhai Kapadiya",
+        "title": "Jetharam Patodiyavadi",
         "subtitle": "Auspicious Family Residence & Mandap Pavilion",
         "addressLine1": "Railway station road",
         "addressLine2": "Vadal",
         "taluka": "Ta. Junagadh",
         "fullAddress": "Jetharam Patodiyavadi, Railway station road, Vadal",
         "mapLink": "https://maps.app.goo.gl/5U9pfWopgNnqGXuA7",
-        "embedUrl": "https://maps.app.goo.gl/5U9pfWopgNnqGXuA7"
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1184.5461649014971!2d70.49149969698713!3d21.609155843635804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3958033977bc35fd%3A0xe9f926ba0267a09e!2sVadal%2C%20Gujarat%20362310!5e1!3m2!1sen!2sin!4v1797691370965!5m2!1sen!2sin"
       }
     },
     "gallery": {
@@ -422,7 +422,7 @@
       "date": "૨૬",
       "monthYear": "જાન્યુઆરી ૨૦૨૬",
       "muhurat": "મુહૂર્ત",
-      "time": "સાંજે ૦૬:૧૬ વાગ્યે",
+      "time": "સવારે ૧૧:૦૦ કલાકે",
       "timeSuffix": "થી આગળ",
       "venue": "જેઠારામ દોમળીયાવાડી",
       "location": "રેલ્વે સ્ટેશન રોડ - વડાલ"
@@ -502,7 +502,7 @@
         "subtitle": "આપના આગમનની પ્રતીક્ષામાં ઉત્સુક સ્નેહીજનો",
         "badge": "શુભેચ્છકો",
         "members": [
-          "ચિરાગ ભનુભાઈ રૂડાણી"
+          "શ્રી ચિરાગ ભનુભાઈ રૂડાણી"
         ]
       },
       "mosaal": {
@@ -515,7 +515,7 @@
             "village": "ઝાલણસર"
           },
           {
-            "name": "શ્રી લખુભાઈ મોહનભાઈ સીદપરા",
+            "name": "શ્રી રમેશભાઈ મોહનભાઈ સીદપરા",
             "village": "ઝાલણસર"
           }
         ]
@@ -634,7 +634,7 @@
           "id": "bhojan-samarambh",
           "title": "|| ભોજન સમારંભ ||",
           "shortName": "ભોજન સમારંભ",
-          "tithiDay": "પોષ વદ પાંચમ મંગળવારે",
+          "tithiDay": "પોષ વદ ચોથ સોમવારે",
           "date": "તા. ૨૫/૦૧/૨૦૨૭",
           "time": "બપોરે ૧૧:૩૦ કલાકે",
           "venue": "ઢોલરિયા સમાજ, મજેવડી"
@@ -664,7 +664,7 @@
           "shortName": "હસ્તમેળાપ",
           "tithiDay": "પોષ વદ પાંચમ મંગળવારે",
           "date": "તા. ૨૬/૦૧/૨૦૨૭",
-          "time": "સવારે  ૧૧:૦૦ કલાકે",
+          "time": "સવારે ૧૧:૦૦ કલાકે",
           "venue": "વડાલ"
         }
       ]
@@ -686,14 +686,14 @@
       "shubhLagnaSthal": {
         "badge": "પાવન મંડપ & ફેરા",
         "tag": ":: શુભ લગ્ન સ્થળ ::",
-        "title": "શ્રી ગીરીશભાઈ કલ્યાણજીભાઈ કાપડીયા",
+        "title": "જેઠારામ દોમળીય વાડી",
         "subtitle": "શુભ નિવાસસ્થાન અને પવિત્ર લગ્ન મંડપ",
         "addressLine1": "રેલ્વે સ્ટેશન રોડ",
         "addressLine2": "વડાલ",
         "taluka": "તા. જૂનાગઢ",
         "fullAddress": "જેઠારામ દોમળીય વાડી, રેલ્વે સ્ટેશન રોડ - વડાલ",
         "mapLink": "https://maps.app.goo.gl/5U9pfWopgNnqGXuA7",
-        "embedUrl": "https://maps.app.goo.gl/5U9pfWopgNnqGXuA7",
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1184.5461649014971!2d70.49149969698713!3d21.609155843635804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3958033977bc35fd%3A0xe9f926ba0267a09e!2sVadal%2C%20Gujarat%20362310!5e1!3m2!1sen!2sin!4v1797691370965!5m2!1sen!2sin",
         "features": [
           "પવિત્ર હસ્તમેળાપ અને મંગલ સપ્તપદી ફેરા",
           "ભવ્ય જાન આગમન અને પરંપરાગત સામૈયું",
@@ -1026,10 +1026,10 @@
     },
     "gu": {
       "deities": {
-        "left": "|| હિંગળાજ માતાજી ||",
+        "left": "|| શ્રી હિંગળાજ માતાજી ||",
         "center": "|| શ્રી ગણેશાય નમઃ ||",
         "centerSub": "",
-        "right": "|| ખોડિયાર માતાજી ||"
+        "right": "|| શ્રી ખોડિયાર માતાજી ||"
       },
       "couple": {
         "monogram": "અ અ"

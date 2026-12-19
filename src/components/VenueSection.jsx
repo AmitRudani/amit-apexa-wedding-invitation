@@ -55,13 +55,13 @@ export const VenueSection = () => {
     taluka: 'તા. મેંદરડા',
     fullAddress: 'જેઠારામ પટોળીયાવાળી રેલવે સ્ટેશન રોળ, વડાલ',
     mapLink: 'https://maps.app.goo.gl/5U9pfWopgNnqGXuA7',
-    embedUrl: 'https://maps.google.com/maps?q=Vadal,Junagadh,Gujarat&t=k&z=15&output=embed'
+    embedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1184.5461649014971!2d70.49149969698713!3d21.609155843635804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3958033977bc35fd%3A0xe9f926ba0267a09e!2sVadal%2C%20Gujarat%20362310!5e1!3m2!1sen!2sin!4v1797691370965!5m2!1sen!2sin'
   }
 
   const lagnaEmbedSrc =
     lagna.embedUrl && (lagna.embedUrl.includes('/maps/embed') || lagna.embedUrl.includes('output=embed'))
       ? lagna.embedUrl
-      : 'https://maps.google.com/maps?q=Vadal,Junagadh,Gujarat&t=k&z=15&output=embed'
+      : 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1184.5461649014971!2d70.49149969698713!3d21.609155843635804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3958033977bc35fd%3A0xe9f926ba0267a09e!2sVadal%2C%20Gujarat%20362310!5e1!3m2!1sen!2sin!4v1797691370965!5m2!1sen!2sin'
 
   const handleCopyAddress = (venueKey, text) => {
     try {
