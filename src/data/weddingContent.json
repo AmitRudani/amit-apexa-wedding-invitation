@@ -5,7 +5,6 @@
   },
   "en": {
     "heroBanner": {
-      "celebration": "THE WEDDING CELEBRATION OF",
       "scrollPrompt": "Scroll to Invitation"
     },
     "invitation": {
@@ -28,7 +27,7 @@
       "monogram": "A A"
     },
     "parents": {
-      "brideFather": "MR. GIRISHBHAI KALYANBHAI KAPADIYA",
+      "brideFather": "MR. GIRISHBHAI Kalyanjibhai KAPADIYA",
       "brideMother": "MRS. NAYNABEN GIRISHBHAI KAPADIYA",
       "groomFather": "MR. HARSUKHBHAI BAVANJIBHAI RUDANI",
       "groomMother": "MRS. RASHILABEN HARSUKHBHAI RUDANI"
@@ -40,29 +39,20 @@
       "muhurat": "MUHURAT",
       "time": "11:00 AM",
       "timeSuffix": "ONWARDS",
-      "venue": "DHOLARIYA SAMAJ",
-      "location": "MAJEVADI"
+      "venue": "Shree Leuva patel samaj, Jetharam Patodiyavadi Railway station road, Vadal",
+      "location": "VADAL"
     },
     "opening": {
       "shlokaLine1": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।",
       "shlokaLine2": "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥"
     },
     "archedCard": {
-      "shloka": "॥ ॐ श्री गणेशाय नमः ॥",
-      "eyebrow": "A ROYAL INVITATION",
-      "title": "Amit & Apexa",
-      "subtitle": "Together with their families",
       "letterSalutation": "Dear Loved Ones",
       "letterIntro": "With immense joy and by the boundless grace of Maa Momai, Maa Khodiyar, and our revered ancestor Shri Parbat Bapa, Smt. Rashilaben & Shri Harsukhbhai Bavanjibhai Rudani's beloved son",
       "leftPartner": "Amit",
       "centerRelation": "Weds",
       "rightPartner": "Apexa",
-      "letterOutro": "beloved daughter of Smt. Naynaben & Shri Girishbhai Kalyanbhai Kapadiya of Vadal, on the auspicious day of Samvat 2083, Posh Vad 5, Tuesday, 26-01-2027. We cordially invite you and your entire family to grace this joyous occasion and shower your blessings upon the newlyweds.",
-      "description": "Joyfully invite you to celebrate the joyous union of love, laughter, and happily ever after as they begin their sacred journey.",
-      "date": "Tuesday, Jan 26, 2027",
-      "time": "11:00 AM Onwards",
-      "venue": "Dholariya Samaj, Majevadi",
-      "footer": "CELEBRATION OF LOVE & TRADITION"
+      "letterOutro": "beloved daughter of Smt. Naynaben & Shri Girishbhai Kalyanjibhai Kapadiya of Vadal, on the auspicious day of Samvat 2083, Posh Vad 5, Tuesday, 26-01-2027. We cordially invite you and your entire family to grace this joyous occasion and shower your blessings upon the newlyweds."
     },
     "countdown": {
       "title": "Counting Down to Forever",
@@ -85,7 +75,6 @@
       },
       "snehadhin": {
         "title": "Snehadhin",
-        "subtitle": "Revered Elders & Respected Family Couples",
         "badge": "Elder Blessings",
         "pairs": [
           {
@@ -115,7 +104,6 @@
       },
       "darshanabhilashi": {
         "title": "Darshanabhilashi",
-        "subtitle": "Eagerly Awaiting Your Gracious Presence & Blessings",
         "badge": "Well-Wishers",
         "members": [
           "Chiragbhai Bhanubhai Rudani"
@@ -123,7 +111,6 @@
       },
       "mosaal": {
         "title": "Mosaal Paksh",
-        "subtitle": "Maternal Family Relations",
         "badge": "Maternal Side",
         "members": [
           {
@@ -138,7 +125,6 @@
       },
       "bhanej": {
         "title": "Bhanej Paksh",
-        "subtitle": "Beloved Nephews & Extended Family",
         "badge": "Extended Family",
         "members": [
           {
@@ -177,7 +163,6 @@
       },
       "jamai": {
         "title": "Monghera Mehman",
-        "subtitle": "Respected Sons-in-Law & Beloved Sisters' Families",
         "badge": "Sons-in-Law",
         "members": [
           {
@@ -191,7 +176,6 @@
       "sectionTitle": "Tahuko & Namra Nivedan",
       "sectionSubtitle": "Sweet poetic verses from our younger brothers and a heartfelt appeal from our loving sisters",
       "tahuko": {
-        "subtitle": "Joyous Invitation from the Younger Brothers & Little Ones",
         "poemLines": [
           "ફૂલોની સુગંધે મેહેક્યું છે આંગણું આજ,",
           "શરણાઈના સૂરોએ સજાવ્યો મંગળ સાજ,",
@@ -215,7 +199,6 @@
         ]
       },
       "namraNivedan": {
-        "subtitle": "Warm & Loving Invitation from the Sisters",
         "poemLines": [
           "પ્રેમ થી લખી આ પત્રિકા સ્નેહથી સ્વીકારજો,",
           "મંગલ પ્રસંગ છે અમ ગૃહે પ્રેમથી પધારજો..."
@@ -242,7 +225,7 @@
           "tithiDay": "Posh Vad Bij, Sunday",
           "date": "24/01/2027",
           "time": "10:00 AM Onwards",
-          "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
+          "venue": "Shree Leuva patel samaj, Jetharam Patodiyavadi Railway station road, Vadal"
         },
         {
           "id": "sanjina-geet",
@@ -297,81 +280,56 @@
           "tithiDay": "Posh Vad Pancham, Tuesday",
           "date": "26/01/2027",
           "time": "11:00 AM (Muhurat)",
-          "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
+          "venue": "Shree Leuva patel samaj, Jetharam Patodiyavadi Railway station road, Vadal"
         }
       ]
     },
     "venue": {
-      "sectionBadge": "— ✦ SACRED WEDDING DESTINATIONS ✦ —",
       "sectionTitle": "Auspicious Wedding Venues",
       "sectionSubtitle": "The sacred venues where our families unite for festive feasts and divine wedding vows",
       "bhojanSthal": {
-        "badge": "Grand Feast",
         "tag": ":: ભોજન સ્થળ ::",
         "title": "Dholariya Samaj Majevadi",
-        "subtitle": "Grand Wedding Feast & Traditional Banquet Hall",
         "address": "Kumbharvado, Majevadi",
-        "landmark": "Near Senetory, Majevadi",
         "mapLink": "https://www.google.com/maps/search/?api=1&query=Dholariya+Samaj+Majevadi",
         "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2249.161724847111!2d70.40749549118532!3d21.60402726569938!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3957f900041602ef%3A0xc824d6d0a671d1c5!2sDholariya%20Samaj%2C%20Majevadi!5e1!3m2!1sen!2sin!4v1796923324603!5m2!1sen!2sin"
       },
       "shubhLagnaSthal": {
-        "badge": "Sacred Mandap",
         "tag": ":: શુભ લગ્ન સ્થળ ::",
-        "title": "Jetharam Patodiyavadi",
-        "subtitle": "Auspicious Family Residence & Mandap Pavilion",
+        "title": "Shree Leuva patel samaj, Jetharam Patodiyavadi",
         "addressLine1": "Railway station road",
         "addressLine2": "Vadal",
         "taluka": "Ta. Junagadh",
-        "fullAddress": "Jetharam Patodiyavadi, Railway station road, Vadal",
+        "fullAddress": "Shree Leuva patel samaj, Jetharam Patodiyavadi, Railway station road, Vadal",
         "mapLink": "https://maps.app.goo.gl/5U9pfWopgNnqGXuA7",
         "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1184.5461649014971!2d70.49149969698713!3d21.609155843635804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3958033977bc35fd%3A0xe9f926ba0267a09e!2sVadal%2C%20Gujarat%20362310!5e1!3m2!1sen!2sin!4v1797691370965!5m2!1sen!2sin"
       }
     },
     "gallery": {
       "sectionTitle": "Cherished Moments",
-      "sectionSubtitle": "A visual glimpse into our pre-wedding celebrations and shared adventures",
-      "categories": {
-        "all": "All Photos",
-        "prewedding": "Pre-Wedding",
-        "portraits": "Portraits",
-        "moments": "Candid"
-      },
       "items": [
         {
           "title": "Royal Palace Portrait",
-          "caption": "Serenade under Jaipur's golden sandstone arches",
-          "category": "portraits",
           "alt": "Couple in traditional royal attire"
         },
         {
           "title": "Twilight by the Lake",
-          "caption": "Golden hour reflections in Udaipur",
-          "category": "prewedding",
           "alt": "Couple by the lake at sunset"
         },
         {
           "title": "Intricate Henna Details",
-          "caption": "Fine bridal mehendi with hidden initials",
-          "category": "moments",
           "alt": "Bridal henna art"
         },
         {
           "title": "The Golden Glow",
-          "caption": "Laughter captured during the sunset stroll",
-          "category": "prewedding",
           "alt": "Romantic evening shot"
         },
         {
           "title": "Heritage Colonnades",
-          "caption": "Walking together through timeless Mughal pillars",
-          "category": "portraits",
           "alt": "Couple walking down palace hallway"
         },
         {
           "title": "Whispered Promises",
-          "caption": "Unscripted moments of pure happiness",
-          "category": "moments",
           "alt": "Candid couple laughing"
         }
       ]
@@ -389,7 +347,6 @@
   },
   "gu": {
     "heroBanner": {
-      "celebration": "શુભ લગ્ન મહોત્સવ",
       "scrollPrompt": "આમંત્રણ પત્રિકા જુઓ"
     },
     "invitation": {
@@ -424,7 +381,7 @@
       "muhurat": "મુહૂર્ત",
       "time": "સવારે ૧૧:૦૦ કલાકે",
       "timeSuffix": "થી આગળ",
-      "venue": "જેઠારામ દોમળીયાવાડી",
+      "venue": "શ્રી લેઉવા પટેલ સમાજ, જેઠારામજી પટોડિયાવાડી",
       "location": "રેલ્વે સ્ટેશન રોડ - વડાલ"
     },
     "opening": {
@@ -432,21 +389,12 @@
       "shlokaLine2": "નિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ॥"
     },
     "archedCard": {
-      "shloka": "॥ ૐ શ્રી ગણેશાય નમઃ ॥",
-      "eyebrow": "શાહી મંગલ આમંત્રણ",
-      "title": "અમિત અને અપેક્ષા",
-      "subtitle": "સમસ્ત પરિવારજનો સાથે",
       "letterSalutation": "સ્નેહીશ્રી",
       "letterIntro": "સહર્ષ ખુશાલી સાથ જણાવવાનું કે મોમાઈ માતાજી તથા ખોડિયાર માતાજી તેમજ અમારા પિતુશ્રી પરબાતબાપા ની અસીમ કૃપાથી અ.સૌ. રસીલાબેન તથા શ્રી હરસુખભાઇ બાવનજીભાઇ રૂડાણી ના સુપુત્ર",
       "leftPartner": "ચી. અમિત",
       "centerRelation": "ના શુભ લગ્ન",
       "rightPartner": "ચી. અપેક્ષા",
-      "letterOutro": "વડાલ નિવાસી અ.સૌ. નયનાબેન તથા શ્રી ગિરીશભાઈ કલ્યાણજીભાઈ કાપડિયા ની સુપુત્રી સાથે સવંત ૨૦૮૩ ના પોષ વદ - ૫ ને મંગળવાર, તા.૨૬-૦૧-૨૦૨૭ ના શુભ દિવસે તોરણ નિર્ધારેલ છે તો આ શુભ પ્રશંગે નવદંપતી ને આશીર્વાદ આપવા આપ સહકુટૂંબને પધારવા અમારું ભાવભારીયું આમંત્રણ છે",
-      "description": "સ્નેહ, સંસ્કાર અને સમર્પણની પવિત્ર ગાંઠે બંધાઈને દિવ્ય જીવનયાત્રાના શુભારંભ પ્રસંગે આપનું હાર્દિક સ્વાગત કરે છે.",
-      "date": "મંગળવાર, ૨૬ જાન્યુઆરી, ૨૦૨૭",
-      "time": "સવારે ૧૧:૦૦ વાગ્યે",
-      "venue": "ધોળરીયા સમાજ, મજેવડી",
-      "footer": "સ્નેહ અને મંગલ આશીર્વાદ"
+      "letterOutro": "વડાલ નિવાસી અ.સૌ. નયનાબેન તથા શ્રી ગિરીશભાઈ કલ્યાણજીભાઈ કાપડિયા ની સુપુત્રી સાથે સવંત ૨૦૮૩ ના પોષ વદ - ૫ ને મંગળવાર, તા.૨૬-૦૧-૨૦૨૭ ના શુભ દિવસે તોરણ નિર્ધારેલ છે તો આ શુભ પ્રશંગે નવદંપતી ને આશીર્વાદ આપવા આપ સહકુટૂંબને પધારવા અમારું ભાવભારીયું આમંત્રણ છે"
     },
     "countdown": {
       "title": "મંગલ ઘડીની પ્રતીક્ષા",
@@ -469,7 +417,6 @@
       },
       "snehadhin": {
         "title": "સ્નેહાધીન",
-        "subtitle": "કુટુંબના આદરણીય વડીલો અને દંપતીઓ",
         "badge": "વડીલોના આશીર્વાદ",
         "pairs": [
           {
@@ -499,7 +446,6 @@
       },
       "darshanabhilashi": {
         "title": "દર્શનાભિલાષી",
-        "subtitle": "આપના આગમનની પ્રતીક્ષામાં ઉત્સુક સ્નેહીજનો",
         "badge": "શુભેચ્છકો",
         "members": [
           "શ્રી ચિરાગ ભનુભાઈ રૂડાણી"
@@ -507,7 +453,6 @@
       },
       "mosaal": {
         "title": "મોસાળ પક્ષ",
-        "subtitle": "માતૃપક્ષના આદરણીય સ્વજનો",
         "badge": "મોસાળ",
         "members": [
           {
@@ -522,7 +467,6 @@
       },
       "bhanej": {
         "title": "ભાણેજ પક્ષ",
-        "subtitle": "લાડકવાયા ભાણેજ અને પરિવારજનો",
         "badge": "ભાણેજ પરિવાર",
         "members": [
           {
@@ -557,7 +501,6 @@
       },
       "jamai": {
         "title": "મોંઘેરા મહેમાન",
-        "subtitle": "આદરણીય જમાઈરાજ અને પરિવારજનો",
         "badge": "જમાઈ પરિવાર",
         "members": [
           {
@@ -571,7 +514,6 @@
       "sectionTitle": "ટહુકો અને નમ્ર નિવેદન",
       "sectionSubtitle": "નાના વ્હાલા ભાઈઓનો મધુર સાદ અને લાડકી બહેનોનું હૃદયપૂર્વકનું સ્નેહ નિમંત્રણ",
       "tahuko": {
-        "subtitle": "નાના ભૂલકાઓ અને સ્નેહી ભાઈઓનો વહાલભર્યો સાદ",
         "poemLines": [
           "ફૂલોની સુગંધે મેહેક્યું છે આંગણું આજ,",
           "શરણાઈના સૂરોએ સજાવ્યો મંગળ સાજ,",
@@ -587,7 +529,6 @@
         ]
       },
       "namraNivedan": {
-        "subtitle": "લાડકી બહેનો અને દીકરીઓનું હૃદયપૂર્વકનું નિમંત્રણ",
         "poemLines": [
           "પ્રેમ થી લખી આ પત્રિકા સ્નેહથી સ્વીકારજો,",
           "મંગલ પ્રસંગ છે અમ ગૃહે પ્રેમથી પધારજો..."
@@ -619,7 +560,7 @@
           "tithiDay": "પોષ વદ બીજ રવિવારે",
           "date": "તા. ૨૪/૦૧/૨૦૨૭",
           "time": "રાત્રે ૮:૦૦ કલાકે",
-          "venue": "રૂદાણી નિવાસ, મજેવડી"
+          "venue": ""
         },
         {
           "id": "mandap-ropan",
@@ -670,81 +611,51 @@
       ]
     },
     "venue": {
-      "sectionBadge": "— ✦ પાવન મંગલ સ્થળો ✦ —",
       "sectionTitle": "ભોજન સ્થળ અને શુભ લગ્ન સ્થળ",
       "sectionSubtitle": "મંગલ ભોજન સમારંભ અને પવિત્ર સપ્તપદીના પાવન સ્થળો",
       "bhojanSthal": {
-        "badge": "શાહી ભોજન સમારંભ",
         "tag": ":: ભોજન સ્થળ ::",
         "title": "ઢોલરિયા સમાજ, મજેવડી",
-        "subtitle": "શાહી ભોજન સમારંભ અને આતિથ્ય સત્કાર",
         "address": "સેનેટરી પાસે, કુંભારવાડો, મજેવડી",
-        "landmark": "ઢોલરિયા સમાજ, મજેવડી",
         "mapLink": "https://www.google.com/maps/search/?api=1&query=Dholariya+Samaj+Majevadi",
         "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2249.161724847111!2d70.40749549118532!3d21.60402726569938!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3957f900041602ef%3A0xc824d6d0a671d1c5!2sDholariya%20Samaj%2C%20Majevadi!5e1!3m2!1sen!2sin!4v1796923324603!5m2!1sen!2sin"
       },
       "shubhLagnaSthal": {
-        "badge": "પાવન મંડપ & ફેરા",
         "tag": ":: શુભ લગ્ન સ્થળ ::",
-        "title": "જેઠારામ દોમળીય વાડી",
-        "subtitle": "શુભ નિવાસસ્થાન અને પવિત્ર લગ્ન મંડપ",
+        "title": "શ્રી લેઉવા પટેલ સમાજ, જેઠારામજી પટોડિયાવાડી",
         "addressLine1": "રેલ્વે સ્ટેશન રોડ",
         "addressLine2": "વડાલ",
         "taluka": "તા. જૂનાગઢ",
-        "fullAddress": "જેઠારામ દોમળીય વાડી, રેલ્વે સ્ટેશન રોડ - વડાલ",
+        "fullAddress": "શ્રી લેઉવા પટેલ સમાજ, જેઠારામજી પટોડિયાવાડી, રેલ્વે સ્ટેશન રોડ - વડાલ",
         "mapLink": "https://maps.app.goo.gl/5U9pfWopgNnqGXuA7",
-        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1184.5461649014971!2d70.49149969698713!3d21.609155843635804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3958033977bc35fd%3A0xe9f926ba0267a09e!2sVadal%2C%20Gujarat%20362310!5e1!3m2!1sen!2sin!4v1797691370965!5m2!1sen!2sin",
-        "features": [
-          "પવિત્ર હસ્તમેળાપ અને મંગલ સપ્તપદી ફેરા",
-          "ભવ્ય જાન આગમન અને પરંપરાગત સામૈયું",
-          "વડીલોના મંગલ આશીર્વાદ અને કન્યા વિદાય"
-        ]
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1184.5461649014971!2d70.49149969698713!3d21.609155843635804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3958033977bc35fd%3A0xe9f926ba0267a09e!2sVadal%2C%20Gujarat%20362310!5e1!3m2!1sen!2sin!4v1797691370965!5m2!1sen!2sin"
       }
     },
     "gallery": {
       "sectionTitle": "મધુર સ્મૃતિઓ",
-      "sectionSubtitle": "પ્રી-વેડિંગ અને સ્નેહની સુંદર ક્ષણોની એક ઝલક",
-      "categories": {
-        "all": "બધી તસવીરો",
-        "prewedding": "પ્રી-વેડિંગ",
-        "portraits": "શાહી પોટ્રેટ",
-        "moments": "સ્નેહભરી ક્ષણો"
-      },
       "items": [
         {
           "title": "શાહી મહેલનું પોટ્રેટ",
-          "caption": "જયપુરના સોનેરી પથ્થરોના ઝરૂખા વચ્ચે",
-          "category": "portraits",
           "alt": "પરંપરાગત શાહી પોશાકમાં યુગલ"
         },
         {
           "title": "સરોવર તટે સાંજ",
-          "caption": "ઉદયપુરના સરોવરમાં સૂર્યાસ્તનો સુંદર પ્રતિછાયા",
-          "category": "prewedding",
           "alt": "સાંજના સમયે તળાવ કિનારે"
         },
         {
           "title": "નાજુક મહેંદીની ભાત",
-          "caption": "હાથમાં છુપાયેલા વ્હાલભર્યા અક્ષરો",
-          "category": "moments",
           "alt": "દુલ્હનની મહેંદી કલા"
         },
         {
           "title": "સોનેરી સાંજનો પ્રકાશ",
-          "caption": "સૂર્યાસ્તની રોશનીમાં ખુશીઓની સુગંધ",
-          "category": "prewedding",
           "alt": "રોમેન્ટિક સાંજની ક્ષણ"
         },
         {
           "title": "ઐતિહાસિક સ્તંભો",
-          "caption": "ઐતિહાસિક મુઘલ સ્તંભો વચ્ચે એકસાથે કદમ",
-          "category": "portraits",
           "alt": "મહેલના સ્તંભો વચ્ચે"
         },
         {
           "title": "પ્રેમભર્યા સંવાદો",
-          "caption": "સાચા હૃદયના નિર્દોષ હાસ્યની ક્ષણો",
-          "category": "moments",
           "alt": "હસતી ક્ષણો"
         }
       ]
@@ -772,31 +683,27 @@
         "monogram": "A A"
       },
       "archedCard": {
-        "title": "Apexa & Amit",
-        "subtitle": "Together with the Kapadiya & Rudani families",
         "letterSalutation": "Dear Loved Ones",
-        "letterIntro": "With immense joy and by the boundless grace of Maa Momai, Maa Khodiyar, and our revered elders, Smt. Naynaben & Shri Girishbhai Kalyanbhai Kapadiya of daughter",
+        "letterIntro": "With immense joy and by the boundless grace of Maa Momai, Maa Khodiyar, and our revered elders, Smt. Naynaben & Shri Girishbhai Kalyanjibhai Kapadiya of daughter",
         "leftPartner": "Apexa",
         "centerRelation": "Weds",
         "rightPartner": "Amit",
-        "letterOutro": "beloved son of Smt. Rashilaben & Shri Harsukhbhai Bavanjibhai Rudani of Majevadi, on the auspicious day of Samvat 2083, Posh Vad 5, Tuesday, 26-01-2027. We cordially invite you and your entire family to grace this joyous occasion and shower your blessings upon the newlyweds.",
-        "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
+        "letterOutro": "beloved son of Smt. Rashilaben & Shri Harsukhbhai Bavanjibhai Rudani of Majevadi, on the auspicious day of Samvat 2083, Posh Vad 5, Tuesday, 26-01-2027. We cordially invite you and your entire family to grace this joyous occasion and shower your blessings upon the newlyweds."
       },
       "familyTribute": {
         "sectionTitle": "Family & Well-Wishers",
         "sectionSubtitle": "Cherishing the sacred blessings of the Kapadiya family elders and the warmth of beloved kin",
         "snehadhin": {
           "title": "Snehadhin",
-          "subtitle": "Revered Family Elders — Kapadiya Family",
           "badge": "Elder Blessings",
           "pairs": [],
           "members": [
             {
-              "name": "Late Kalyanbhai Kapadiya",
+              "name": "Late kanjibhai laljibhai kapadiya",
               "isLate": true
             },
             {
-              "name": "Late kanjibhai laljibhai kapadiya",
+              "name": "Late Kalyanjibhai laljibhai Kapadiya",
               "isLate": true
             },
             {
@@ -804,7 +711,7 @@
               "isLate": true
             },
             {
-              "name": "Late kalyanbhai laljibhai kapadiya",
+              "name": "Late Kalyanjibhai laljibhai kapadiya",
               "isLate": true
             },
             {
@@ -849,13 +756,12 @@
               "name": "Shri kirtan narendrbhai kapadiya"
             },
             {
-              "name": "Shri Girishbhai Kalyanbhai Kapadiya"
+              "name": "Shri Girishbhai Kalyanjibhai Kapadiya"
             }
           ]
         },
         "darshanabhilashi": {
           "title": "Darshanabhilashi",
-          "subtitle": "Eagerly Awaiting Your Gracious Presence",
           "badge": "Well-Wishers",
           "members": [
             "Shri nirav ashokbhai kapadiya",
@@ -868,7 +774,6 @@
         },
         "mosaal": {
           "title": "Mosaal Paksh",
-          "subtitle": "Maternal Family Relations",
           "badge": "Maternal Side",
           "members": [
             {
@@ -887,13 +792,11 @@
         },
         "bhanej": {
           "title": "Bhanej Paksh",
-          "subtitle": "Nephews & Extended Family",
           "badge": "Extended Family",
           "members": []
         },
         "jamai": {
           "title": "Monghera Mehman",
-          "subtitle": "Respected Sons-in-Law & Beloved Sisters' Families",
           "badge": "Sons-in-Law",
           "members": [
             {
@@ -911,7 +814,6 @@
         "sectionTitle": "Tahuko & Namra Nivedan",
         "sectionSubtitle": "Sweet poetic verses from younger brothers and a heartfelt invitation from loving sisters",
         "tahuko": {
-          "subtitle": "Joyous Invitation from the Younger Brothers",
           "poemLines": [
             "ફૂલોની સુગંધે મેહેક્યું છે આંગણું આજ,",
             "શરણાઈના સૂરોએ સજાવ્યો મંગળ સાજ,",
@@ -935,7 +837,6 @@
           ]
         },
         "namraNivedan": {
-          "subtitle": "Warm & Loving Invitation from Loving Sisters",
           "poemLines": [
             "પ્રેમ થી લખી આ પત્રિકા સ્નેહથી સ્વીકારજો,",
             "મંગલ પ્રસંગ છે અમ ગૃહે પ્રેમથી પધારજો..."
@@ -945,9 +846,9 @@
             "An auspicious dawn graces our home, come bless us in this sacred space...”"
           ],
           "members": [
-            "Sister 1",
-            "Sister 2",
-            "Sister 3"
+            "Mihan",
+            "Kriyansh",
+            "Devam"
           ]
         }
       },
@@ -962,7 +863,7 @@
             "tithiDay": "Posh Vad Bij, Sunday",
             "date": "24/01/2027",
             "time": "09:00 AM Onwards",
-            "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
+            "venue": "Shree Leuva patel samaj, Jetharam Patodiyavadi Railway station road, Vadal"
           },
           {
             "id": "sanjina-geet",
@@ -970,8 +871,8 @@
             "shortName": "Sanjina Geet",
             "tithiDay": "Posh Vad Bij, Sunday",
             "date": "24/01/2027",
-            "time": "04:00 PM Onwards",
-            "venue": "Kapadiya Residence"
+            "time": "08:00 PM Onwards",
+            "venue": ""
           },
           {
             "id": "mandap-ropan",
@@ -980,7 +881,7 @@
             "tithiDay": "Posh Vad Choth, Monday",
             "date": "25/01/2027",
             "time": "07:00 AM",
-            "venue": "Kapadiya Residence, Vadal"
+            "venue": ""
           },
           {
             "id": "bhojan-samarambh",
@@ -989,7 +890,7 @@
             "tithiDay": "Posh Vad Pancham, Tuesday",
             "date": "26/01/2027",
             "time": "11:00 AM to 01:00 PM",
-            "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
+            "venue": "Shree Leuva patel samaj, Jetharam Patodiyavadi Railway station road, Vadal"
           },
           {
             "id": "dandiya-ras",
@@ -998,7 +899,7 @@
             "tithiDay": "Posh Vad Choth, Monday",
             "date": "25/01/2027",
             "time": "08:00 PM Onwards",
-            "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
+            "venue": "Shree Leuva patel samaj, Jetharam Patodiyavadi Railway station road, Vadal"
           },
           {
             "id": "jaan-aagman",
@@ -1007,7 +908,7 @@
             "tithiDay": "Posh Vad Pancham, Tuesday",
             "date": "26/01/2027",
             "time": "07:30 AM Onwards",
-            "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
+            "venue": "Shree Leuva patel samaj, Jetharam Patodiyavadi Railway station road, Vadal"
           },
           {
             "id": "hast-medap",
@@ -1016,7 +917,7 @@
             "tithiDay": "Posh Vad Pancham, Tuesday",
             "date": "26/01/2027",
             "time": "11:00 AM (Muhurat)",
-            "venue": "Jetharam Patodiyavadi Railway station road, Vadal"
+            "venue": "Shree Leuva patel samaj, Jetharam Patodiyavadi Railway station road, Vadal"
           }
         ]
       },
@@ -1035,25 +936,25 @@
         "monogram": "અ અ"
       },
       "archedCard": {
-        "title": "અપેક્ષા અને અમિત",
-        "subtitle": "કાપડીયા અને રૂડાણી પરિવારજનો સાથે",
         "letterSalutation": "સ્નેહીશ્રી",
         "letterIntro": "સહર્ષ ખુશાલી સાથ જણાવવાનું કે હિંગળાજ માતાજી તથા ખોડિયાર માતાજી ની અસીમ કૃપાથી અ.સૌ. નયનાબેન તથા શ્રી ગિરીશભાઈ કલ્યાણજીભાઈ કાપડિયા ની સુપુત્રી",
         "leftPartner": "ચી. અપેક્ષા",
         "centerRelation": "ના શુભ લગ્ન",
         "rightPartner": "ચી. અમિત",
-        "letterOutro": "મજેવડી નિવાસી અ.સૌ. રસીલાબેન તથા શ્રી હરસુખભાઇ બાવનજીભાઇ રૂડાણી ના સુપુત્ર સાથે સવંત ૨૦૮૩ ના પોષ વદ - ૫ ને મંગળવાર, તા.૨૬-૦૧-૨૦૨૭ ના શુભ દિવસે તોરણ નિર્ધારેલ છે તો આ શુભ પ્રશંગે નવદંપતી ને આશીર્વાદ આપવા આપ સહકુટૂંબને પધારવા અમારું ભાવભારીયું આમંત્રણ છે",
-        "venue": "જેઠારામ પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
+        "letterOutro": "મજેવડી નિવાસી અ.સૌ. રસીલાબેન તથા શ્રી હરસુખભાઇ બાવનજીભાઇ રૂડાણી ના સુપુત્ર સાથે સવંત ૨૦૮૩ ના પોષ વદ - ૫ ને મંગળવાર, તા.૨૬-૦૧-૨૦૨૭ ના શુભ દિવસે તોરણ નિર્ધારેલ છે તો આ શુભ પ્રશંગે નવદંપતી ને આશીર્વાદ આપવા આપ સહકુટૂંબને પધારવા અમારું ભાવભારીયું આમંત્રણ છે"
       },
       "familyTribute": {
         "sectionTitle": "પરિવાર અને સ્નેહાધીન",
         "sectionSubtitle": "કાપડીયા પરિવારના વડીલોના પાવન આશીર્વાદ અને સ્વજનોનો સ્નેહાળ સંગાથ",
         "snehadhin": {
           "title": "સ્નેહાધીન",
-          "subtitle": "કાપડીયા પરિવારના આદરણીય વડીલો",
           "badge": "વડીલોના આશીર્વાદ",
           "pairs": [],
           "members": [
+            {
+              "name": "સ્વ. કાનજીભાઈ લાલજીભાઈ કાપડિયા",
+              "isLate": true
+            },
             {
               "name": "સ્વ. જાદવભાઈ લાલજીભાઈ કાપડીયા",
               "isLate": true
@@ -1107,7 +1008,6 @@
         },
         "darshanabhilashi": {
           "title": "દર્શનાભિલાષી",
-          "subtitle": "આપના આગમનની પ્રતીક્ષામાં ઉત્સુક સ્નેહીજનો",
           "badge": "શુભેચ્છકો",
           "members": [
             "શ્રી નીરવ અશોકભાઈ કાપડિયા",
@@ -1120,7 +1020,6 @@
         },
         "mosaal": {
           "title": "મોસાળ પક્ષ",
-          "subtitle": "માતૃપક્ષના આદરણીય સ્વજનો",
           "badge": "મોસાળ",
           "members": [
             {
@@ -1139,13 +1038,11 @@
         },
         "bhanej": {
           "title": "ભાણેજ પક્ષ",
-          "subtitle": "લાડકવાયા ભાણેજ અને પરિવારજનો",
           "badge": "ભાણેજ પરિવાર",
           "members": []
         },
         "jamai": {
           "title": "મોંઘેરા મહેમાન",
-          "subtitle": "આદરણીય જમાઈરાજ અને પરિવારજનો",
           "badge": "જમાઈ પરિવાર",
           "members": [
             {
@@ -1163,7 +1060,6 @@
         "sectionTitle": "ટહુકો અને નમ્ર નિવેદન",
         "sectionSubtitle": "વ્હાલા ભાઈઓનો મધુર સાદ અને લાડકી બહેનોનું હૃદયપૂર્વકનું સ્નેહ નિમંત્રણ",
         "tahuko": {
-          "subtitle": "નાના ભૂલકાઓ અને સ્નેહી ભાઈઓનો વહાલભર્યો સાદ",
           "poemLines": [
             "ફૂલોની સુગંધે મેહેક્યું છે આંગણું આજ,",
             "શરણાઈના સૂરોએ સજાવ્યો મંગળ સાજ,",
@@ -1173,21 +1069,20 @@
             "અમારા જીવનના આ અવસરને યાદગાર બનાવજો."
           ],
           "members": [
-            "મિહાન", 
-            "ક્રિયાંશ", 
+            "મિહાન",
+            "ક્રિયાંશ",
             "દેવમ"
           ]
         },
         "namraNivedan": {
-          "subtitle": "લાડકી બહેનો અને દીકરીઓનું હૃદયપૂર્વકનું નિમંત્રણ",
           "poemLines": [
             "પ્રેમ થી લખી આ પત્રિકા સ્નેહથી સ્વીકારજો,",
             "મંગલ પ્રસંગ છે અમ ગૃહે પ્રેમથી પધારજો..."
           ],
           "members": [
-            "બહેન ૧",
-            "બહેન ૨",
-            "બહેન ૩"
+            "મિહાન",
+            "ક્રિયાંશ",
+            "દેવમ"
           ]
         }
       },
@@ -1202,7 +1097,7 @@
             "tithiDay": "પોષ વદ બીજ, રવિવાર",
             "date": "૨૪/૦૧/૨૦૨૭",
             "time": "સવારે ૦૯:૦૦ વાગ્યાથી",
-            "venue": "જેઠારામ પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
+            "venue": "શ્રી લેઉવા પટેલ સમાજ, જેઠારામજી પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
           },
           {
             "id": "sanjina-geet",
@@ -1210,8 +1105,8 @@
             "shortName": "સાંજીના ગીત",
             "tithiDay": "પોષ વદ બીજ, રવિવાર",
             "date": "૨૪/૦૧/૨૦૨૭",
-            "time": "સાંજે ૦૪:૦૦ વાગ્યાથી",
-            "venue": "કાપડિયા નિવાસ, વડાલ"
+            "time": "રાત્રે ૮:૦૦ કલાકે",
+            "venue": ""
           },
           {
             "id": "mandap-ropan",
@@ -1220,7 +1115,7 @@
             "tithiDay": "પોષ વદ ચોથ, સોમવાર",
             "date": "૨૫/૦૧/૨૦૨૭",
             "time": "સવારે ૦૭:૦૦ વાગ્યે",
-            "venue": "જેઠારામ દોમળીય વાડી, રેલ્વે સ્ટેશન રોડ - વડાલ"
+            "venue": ""
           },
           {
             "id": "bhojan-samarambh",
@@ -1229,7 +1124,7 @@
             "tithiDay": "પોષ વદ પાંચમ, મંગળવાર",
             "date": "૨૬/૦૧/૨૦૨૭",
             "time": "સવારે ૧૧:૦૦ વાગ્યે",
-            "venue": "જેઠારામ પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
+            "venue": "શ્રી લેઉવા પટેલ સમાજ, જેઠારામજી પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
           },
           {
             "id": "dandiya-ras",
@@ -1238,7 +1133,7 @@
             "tithiDay": "પોષ વદ ચોથ, સોમવાર",
             "date": "૨૫/૦૧/૨૦૨૭",
             "time": "રાત્રે ૦૮:૦૦ વાગ્યે",
-            "venue": "જેઠારામ પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
+            "venue": "શ્રી લેઉવા પટેલ સમાજ, જેઠારામજી પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
           },
           {
             "id": "jaan-aagman",
@@ -1247,7 +1142,7 @@
             "tithiDay": "પોષ વદ પાંચમ, મંગળવાર",
             "date": "૨૬/૦૧/૨૦૨૭",
             "time": "સવારે ૦૭:૩૦ વાગ્યે",
-            "venue": "જેઠારામ પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
+            "venue": "શ્રી લેઉવા પટેલ સમાજ, જેઠારામજી પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
           },
           {
             "id": "hast-medap",
@@ -1256,7 +1151,7 @@
             "tithiDay": "પોષ વદ પાંચમ, મંગળવાર",
             "date": "૨૬/૦૧/૨૦૨૭",
             "time": "સવારે ૧૧:૦૦ વાગ્યે (શુભ મુહૂર્ત)",
-            "venue": "જેઠારામ પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
+            "venue": "શ્રી લેઉવા પટેલ સમાજ, જેઠારામજી પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
           }
         ]
       },
