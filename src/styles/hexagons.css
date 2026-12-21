@@ -119,42 +119,17 @@
   transform: scale(0.97);
 }
 
-/* Top Section Eyebrow Header */
+/* Top Section Header (Unified with Gallery / Venues / WeddingNotes) */
 .hex-section-header {
   position: absolute;
-  top: 56px;
+  top: 28px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 30;
   text-align: center;
   pointer-events: none;
   width: 92%;
-  max-width: 620px;
-}
-
-.hex-section-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 30px;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, rgba(60, 80, 112, 0.36) 0%, rgba(11, 24, 57, 0.78) 100%);
-  border: 1px solid rgba(245, 240, 233, 0.2);
-  border-bottom-color: rgba(224, 197, 143, 0.45);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow:
-    inset 0 1px 0 rgba(245, 240, 233, 0.22),
-    0 12px 28px rgba(2, 6, 18, 0.68);
-}
-
-.hex-section-title {
-  font-family: 'Cinzel', 'Noto Serif Gujarati', serif;
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: 2.2px;
-  color: #f7e3af;
-  line-height: 1.2;
+  max-width: 680px;
 }
 
 /* Mangalik Prasang Card Content Inside Each Porcelain Hexagon */
@@ -390,11 +365,6 @@
   .hex-top-title { display: none; }
   .hex-top-bar { font-size: 10px; padding: 6px 12px; gap: 6px; top: 12px; }
   .hex-ctrl-btn { padding: 4px 8px; font-size: 9px; gap: 4px; }
-  .hex-section-pill {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: linear-gradient(135deg, rgba(35, 55, 92, 0.92) 0%, rgba(11, 24, 57, 0.96) 100%);
-  }
   .hex-cosmos-bg::before {
     animation: none;
   }
@@ -420,16 +390,7 @@
   }
 
   .hex-section-header {
-    top: 62px;
-  }
-
-  .hex-section-pill {
-    padding: 7px 22px;
-  }
-
-  .hex-section-title {
-    font-size: 20px;
-    letter-spacing: 1.4px;
+    top: 26px;
   }
 
   .hex-ceremony-content {

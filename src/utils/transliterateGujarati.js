@@ -135,7 +135,6 @@ const WORD_OVERRIDES = {
   arjun: 'અર્જુન',
   harsh: 'હર્ષ',
   majevadi: 'મજેવડી',
-  araniyala: 'અરણિયાળા',
   mendarda: 'મેંદરડા',
   surat: 'સુરત',
   ahmedabad: 'અમદાવાદ',

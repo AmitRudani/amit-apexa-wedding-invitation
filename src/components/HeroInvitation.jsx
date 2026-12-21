@@ -38,29 +38,36 @@ export const HeroInvitation = () => {
       id="invitation"
       className="relative min-h-[100svh] sm:min-h-screen pt-24 sm:pt-32 pb-24 px-3 sm:px-6 flex items-center justify-center overflow-x-clip overflow-y-visible"
     >
-      {/* 3D Glossy Acrylic Plaque Container (Enlarged for Extra Breathing Room) */}
+      {/* 3D Glossy Frosted Glass Plaque Container */}
       <motion.div
         initial={{ opacity: 0, y: 35, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         className="relative w-full max-w-[620px] md:max-w-[660px] lg:max-w-[680px] rounded-[32px] sm:rounded-[42px] acrylic-glass-card p-6 sm:p-12 md:p-14 text-center select-none"
       >
-        {/* Lucite Plate Bevelled Edge Thickness Ring */}
-        <div className="absolute inset-[3px] rounded-[29px] sm:rounded-[39px] border border-white/25 pointer-events-none acrylic-edge-bevel" />
+        {/* Clipped Inner Liquid-Glass Refraction & Sheen Layers */}
+        <div className="absolute inset-0 rounded-[32px] sm:rounded-[42px] overflow-hidden pointer-events-none">
+          {/* Upper-right luminous frost sheen matching studio glass lighting */}
+          <div className="absolute -top-20 -right-16 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(155,198,236,0.16)_0%,rgba(86,136,184,0.06)_46%,transparent_72%)]" />
+          {/* Lower-left subtle sapphire depth gradient */}
+          <div className="absolute -bottom-24 -left-20 w-80 h-80 rounded-full bg-[radial-gradient(circle,rgba(8,22,52,0.26)_0%,transparent_70%)]" />
+          {/* Diagonal Specular Gloss Sheen */}
+          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.06] to-white/[0.03]" />
+        </div>
 
-        {/* Diagonal Specular Gloss Sheen Overlay */}
-        <div className="absolute inset-0 rounded-[32px] sm:rounded-[42px] bg-gradient-to-tr from-transparent via-white/[0.08] to-transparent pointer-events-none" />
+        {/* Flush Internal Glass Edge Refraction Glow */}
+        <div className="absolute inset-0 rounded-[32px] sm:rounded-[42px] pointer-events-none acrylic-glass-refraction" />
 
         {/* Soft Ambient Lucite Backlight Reflections (desktop only to avoid mobile blur lag) */}
-        <div className="hidden sm:block absolute -top-24 -left-24 w-80 h-80 bg-white/[0.06] rounded-full blur-3xl pointer-events-none" />
-        <div className="hidden sm:block absolute -bottom-24 -right-24 w-80 h-80 bg-amber-200/[0.05] rounded-full blur-3xl pointer-events-none" />
+        <div className="hidden sm:block absolute -top-24 -left-24 w-80 h-80 bg-white/[0.05] rounded-full blur-3xl pointer-events-none" />
+        <div className="hidden sm:block absolute -bottom-24 -right-24 w-80 h-80 bg-amber-200/[0.04] rounded-full blur-3xl pointer-events-none" />
 
         {/* ========================================================= */}
-        {/* CORNER FLORAL BOUQUETS (Moved Farther Out Towards Corners) */}
+        {/* CORNER FLORAL BOUQUETS (Enlarged on Mobile & Anchored Out)*/}
         {/* ========================================================= */}
 
         {/* Top-Left Corner Bouquet: Deep Velvet Burgundy Rose + Blush Rose + Gold Leaves */}
-        <div className="absolute -top-16 -left-9 sm:-top-24 sm:-left-24 md:-top-28 md:-left-28 lg:-top-32 lg:-left-32 w-28 xs:w-32 sm:w-64 md:w-76 pointer-events-none z-20 sm:z-30 select-none">
+        <div className="absolute -top-22 -left-12 xs:-top-24 xs:-left-14 sm:-top-24 sm:-left-24 md:-top-28 md:-left-28 lg:-top-32 lg:-left-32 w-40 xs:w-44 sm:w-64 md:w-76 pointer-events-none z-20 sm:z-30 select-none">
           <img
             src="/assets/acrylic_floral_tl.png"
             alt="Velvet Burgundy & Blush Rose Floral Arrangement"
@@ -71,7 +78,7 @@ export const HeroInvitation = () => {
         </div>
 
         {/* Bottom-Right Corner Bouquet: Burgundy & Blush Roses + Cascading Gold Foliage */}
-        <div className="absolute -bottom-16 -right-9 sm:-bottom-28 sm:-right-24 md:-bottom-32 md:-right-28 lg:-bottom-36 lg:-right-32 w-32 xs:w-36 sm:w-72 md:w-84 pointer-events-none z-20 sm:z-30 select-none">
+        <div className="absolute -bottom-22 -right-12 xs:-bottom-24 xs:-right-14 sm:-bottom-28 sm:-right-24 md:-bottom-32 md:-right-28 lg:-bottom-36 lg:-right-32 w-44 xs:w-48 sm:w-72 md:w-84 pointer-events-none z-20 sm:z-30 select-none">
           <img
             src="/assets/acrylic_floral_br.png"
             alt="Burgundy Rose & Trailing Gold Foliage Bouquet"
@@ -82,14 +89,9 @@ export const HeroInvitation = () => {
         </div>
 
         {/* ========================================================= */}
-        {/* INNER GOLD HAIRLINE INLAY BORDER                          */}
-        {/* ========================================================= */}
-        <div className="absolute inset-5 sm:inset-7 md:inset-8 rounded-[24px] sm:rounded-[32px] border border-[#E5C158]/45 pointer-events-none" />
-
-        {/* ========================================================= */}
         {/* CARD STATIONERY CONTENT                                    */}
         {/* ========================================================= */}
-        <div className="relative z-30 pt-7 pb-8 sm:pt-6 sm:pb-2 px-3 sm:px-6 md:px-8">
+        <div className="relative z-30 pt-10 pb-10 sm:pt-6 sm:pb-2 px-3 sm:px-6 md:px-8">
           
           {/* ========================================================= */}
           {/* SACRED TRIAD OF THREE DEITIES WITH NAMES                  */}
@@ -176,90 +178,60 @@ export const HeroInvitation = () => {
             </div>
           )}
 
-          {/* Decorative Divider */}
-          <div className="flex items-center justify-center gap-2 my-2 opacity-75">
-            <span className="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-[#E5C158]" />
-            <span className="text-[#E5C158] text-[10px]">❖</span>
-            <span className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-[#E5C158]" />
-          </div>
-
-          {/* With the Blessings of our Parents */}
-          <p className="text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.24em] text-[#F3EBDD]/80 font-sans-refined font-medium">
-            {content.invitation.blessing}
-          </p>
-
-          {/* Parents' Names (Mobile: clean vertical stack; Desktop: Two Columns with Vertical Hairline) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4 my-2.5 max-w-md mx-auto text-center relative py-1">
-            {/* First Side's Parents (Bride on Bride-side URL, Groom on Groom-side URL) */}
-            <div className="px-1 sm:px-2 flex flex-col justify-center space-y-0.5">
-              <p className="text-[10px] xs:text-[10.5px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined leading-snug">
-                {firstPartner.father}
-              </p>
-              <p className="text-[10px] xs:text-[10.5px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined leading-snug">
-                {firstPartner.mother}
-              </p>
-            </div>
-
-            {/* Mobile Horizontal Hairline Divider */}
-            <div className="sm:hidden mx-auto w-24 h-px bg-gradient-to-r from-transparent via-[#E5C158]/60 to-transparent" />
-
-            {/* Desktop Vertical Center Hairline Divider */}
-            <div className="hidden sm:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-px h-8 bg-gradient-to-b from-transparent via-[#E5C158]/70 to-transparent" />
-
-            {/* Second Side's Parents */}
-            <div className="px-1 sm:px-2 flex flex-col justify-center space-y-0.5">
-              <p className="text-[10px] xs:text-[10.5px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined leading-snug">
-                {secondPartner.father}
-              </p>
-              <p className="text-[10px] xs:text-[10.5px] sm:text-[11px] font-semibold tracking-wider text-[#FDF8EE] uppercase font-sans-refined leading-snug">
-                {secondPartner.mother}
-              </p>
-            </div>
-          </div>
-
-          {/* Event Occasion Title */}
-          <div className="my-3 sm:my-4">
-            <div className="flex items-center justify-center gap-3">
-              <span className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-[#E5C158]/50" />
-              <p className="text-[10.5px] sm:text-[11.5px] tracking-[0.32em] text-[#E2C992] uppercase font-sans-refined font-medium">
-                <KapText text={isGujarati ? 'લગ્ન આમંત્રણ' : 'THE WEDDING CELEBRATION'} />
-              </p>
-              <span className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-[#E5C158]/50" />
-            </div>
-          </div>
-
           {/* ========================================================= */}
           {/* COUPLE NAMES IN ROMANTIC CURSIVE SCRIPT CALLIGRAPHY      */}
           {/* ========================================================= */}
-          <div className="my-2">
-            {/* FIRST PARTNER NAME */}
-            <div className="text-center">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-script gold-calligraphy-gradient drop-shadow-[0_2px_16px_rgba(229,193,88,0.35)] font-normal leading-tight">
-                <KapText text={firstPartner.name} />
-              </h1>
-              <p className="text-[10px] sm:text-[11px] font-serif-luxury italic text-[#E2C992]/80 mt-0.5">
-                {firstPartner.relationLabel} {firstPartner.father} &amp; {firstPartner.mother}
-              </p>
-            </div>
+          <div className="mt-4 sm:mt-6 mb-3 space-y-3 sm:space-y-4">
+            {[firstPartner, secondPartner].map((partner, idx) => (
+              <React.Fragment key={idx}>
+                {idx === 1 && (
+                  <div className="flex items-center justify-center gap-3 py-1">
+                    <span className="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-[#E5C158]/60" />
+                    <span className="font-script text-2xl sm:text-3xl text-[#E5C158] italic font-normal">
+                      {content.invitation.and || '&'}
+                    </span>
+                    <span className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-[#E5C158]/60" />
+                  </div>
+                )}
 
-            {/* Elegant Ampersand (&) */}
-            <div className="flex items-center justify-center gap-3 my-1">
-              <span className="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-[#E5C158]/60" />
-              <span className="font-script text-2xl sm:text-3xl text-[#E5C158] italic font-normal">
-                {content.invitation.and || '&'}
-              </span>
-              <span className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-[#E5C158]/60" />
-            </div>
+                <div className="text-center">
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-script gold-calligraphy-gradient drop-shadow-[0_2px_16px_rgba(229,193,88,0.35)] font-normal leading-tight">
+                    <KapText text={partner.name} />
+                  </h1>
 
-            {/* SECOND PARTNER NAME */}
-            <div className="text-center">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-script gold-calligraphy-gradient drop-shadow-[0_2px_16px_rgba(229,193,88,0.35)] font-normal leading-tight">
-                <KapText text={secondPartner.name} />
-              </h1>
-              <p className="text-[10px] sm:text-[11px] font-serif-luxury italic text-[#E2C992]/80 mt-0.5">
-                {secondPartner.relationLabel} {secondPartner.father} &amp; {secondPartner.mother}
-              </p>
-            </div>
+                  {/* Enhanced Parent Names Hierarchy */}
+                  <div className="mt-1.5 sm:mt-2 flex flex-col items-center space-y-0.5">
+                    <div className="inline-flex items-center gap-2 mb-0.5">
+                      <span className="h-px w-5 sm:w-8 bg-gradient-to-r from-transparent to-[#E5C158]/55" />
+                      <span
+                        className={`text-[10px] sm:text-[11px] font-medium tracking-[0.22em] text-[#E5C158] ${
+                          isGujarati ? 'font-gujarati tracking-wider' : 'uppercase font-sans-refined'
+                        }`}
+                      >
+                        {partner.relationLabel}
+                      </span>
+                      <span className="h-px w-5 sm:w-8 bg-gradient-to-l from-transparent to-[#E5C158]/55" />
+                    </div>
+
+                    <p
+                      className={`text-[12.5px] xs:text-[13.5px] sm:text-[15px] md:text-base text-[#FFFDF8] font-semibold tracking-wide leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] ${
+                        isGujarati ? 'font-gujarati' : 'font-serif-luxury'
+                      }`}
+                    >
+                      {formatCalligraphyName(partner.father)}
+                    </p>
+                    <p
+                      className={`text-[12.5px] xs:text-[13.5px] sm:text-[15px] md:text-base text-[#FFFDF8] font-semibold tracking-wide leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] ${
+                        isGujarati ? 'font-gujarati' : 'font-serif-luxury'
+                      }`}
+                    >
+                      <span className="text-[#E5C158] font-normal italic mr-1.5">&amp;</span>
+                      {formatCalligraphyName(partner.mother)}
+                    </p>
+                  </div>
+                </div>
+              </React.Fragment>
+            ))}
           </div>
 
           {/* Host Invitation Message */}

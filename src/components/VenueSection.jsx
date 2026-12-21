@@ -302,9 +302,7 @@ export const VenueSection = () => {
                 </h4>
 
                 <div className="text-xs sm:text-base font-gujarati text-[#F5F0E9] font-medium neo-tactile-dock px-3 sm:px-4 py-2 rounded-xl mt-0.5 space-y-0.5 leading-relaxed">
-                  <p>{lagna.addressLine1 || 'ખરાવાડ પ્લોટ,'}</p>
-                  <p>{lagna.addressLine2 || 'શ્યામ એગ્રો પાછળ, અરણિયાળા'}</p>
-                  <p className="text-[#E0C58F] font-bold">{lagna.taluka || 'તા. મેંદરડા'}</p>
+                  <p>{lagna.address}</p>
                 </div>
               </div>
 
@@ -337,7 +335,7 @@ export const VenueSection = () => {
               </button>
 
               <button
-                onClick={() => handleCopyAddress('lagna', `${lagna.title || 'શ્રી સુરેશભાઈ છગનભાઈ રાખોલીયા'}, ${lagna.fullAddress || 'ખરાવાડ પ્લોટ, શ્યામ એગ્રો પાછળ, અરણિયાળા (તા. મેંદરડા)'}`)}
+                onClick={() => handleCopyAddress('lagna', `${lagna.title}, ${lagna.fullAddress}`)}
                 className="shrink-0 p-2.5 sm:p-3 rounded-xl neo-tactile-pill text-[#F5F0E9] hover:text-[#E0C58F] transition-all flex items-center justify-center cursor-pointer"
                 title={isGujarati ? 'સરનામું કોપી કરો' : 'Copy Address'}
                 aria-label="Copy Address"
@@ -351,9 +349,9 @@ export const VenueSection = () => {
 
               <button
                 onClick={() => handleShareWhatsApp(
-                  lagna.title || 'શ્રી સુરેશભાઈ છગનભાઈ રાખોલીયા (શુભ લગ્ન સ્થળ)',
-                  lagna.fullAddress || 'ખરાવાડ પ્લોટ, શ્યામ એગ્રો પાછળ, અરણિયાળા (તા. મેંદરડા)',
-                  lagna.mapLink || 'https://www.google.com/maps/search/?api=1&query=Shyam+Agro+Araniyala+Mendarda'
+                  lagna.title,
+                  lagna.fullAddress,
+                  lagna.mapLink
                 )}
                 className="shrink-0 p-2.5 sm:p-3 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/50 text-[#4ade80] transition-all flex items-center justify-center cursor-pointer shadow-md"
                 title={isGujarati ? 'વોટ્સએપ પર શેર કરો' : 'Share on WhatsApp'}

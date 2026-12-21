@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect, useCallback, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '../context/LanguageContext'
 import { KapText } from './KapText'
+import { LotusFlourish, OrnateDivider } from './BotanicalOrnaments'
 import '../styles/hexagons.css'
 
 // Hand-tuned balanced orbital slots for 5, 6, 7 hexagons; dynamic elliptical ring for any other count
@@ -676,12 +677,22 @@ export const RoyalHexagonsSection = () => {
     >
       {/* Sticky Full-Viewport Stage */}
       <div className="sticky top-0 left-0 w-full h-[100svh] overflow-hidden select-none flex items-center justify-center">
-        {/* Top Floating Mangalik Prasang Header */}
+        {/* Top Floating Section Header (Matching Gallery / Venues / Family Tribute Styling) */}
         <div className="hex-section-header" ref={headerRef}>
-          <div className="hex-section-pill">
-            <span className="hex-section-title">
-              <KapText text={hexData.sectionTitle || (isGujarati ? '|| માંગલિક પ્રસંગ ||' : '|| Mangalik Prasang ||')} />
-            </span>
+          <div className="flex justify-center mb-1.5 sm:mb-2">
+            <LotusFlourish className="w-8 h-5 sm:w-10 sm:h-6 text-[#D9CBC2]" />
+          </div>
+
+          <h2
+            className={`text-2xl sm:text-4xl md:text-5xl font-royal tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F5F0E9] to-[#E0C58F] mb-1.5 sm:mb-2 ${
+              isGujarati ? 'font-gujarati font-bold leading-normal' : ''
+            }`}
+          >
+            <KapText text={hexData.sectionTitle || (isGujarati ? '|| માંગલિક પ્રસંગ ||' : '|| Mangalik Prasang ||')} />
+          </h2>
+
+          <div className="flex justify-center mt-1">
+            <OrnateDivider className="max-w-[220px] sm:max-w-xs scale-90 sm:scale-100" />
           </div>
         </div>
 

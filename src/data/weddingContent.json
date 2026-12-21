@@ -9,7 +9,6 @@
     },
     "invitation": {
       "ganeshMantra": "|| SHREE GANESHAY NAMAH ||",
-      "blessing": "WITH THE BLESSINGS OF OUR PARENTS",
       "invitationText": "WE CORDIALLY INVITE YOU TO CELEBRATE THE WEDDING OF",
       "and": "and",
       "daughterOf": "Daughter of",
@@ -351,7 +350,6 @@
     },
     "invitation": {
       "ganeshMantra": "|| શ્રી ગણેશાય નમઃ ||",
-      "blessing": "માતા-પિતાના આશીર્વાદ સાથે",
       "invitationText": "અમને અત્યંત આનંદ થાય છે કે આપને અમારા લગ્ન પ્રસંગે હાર્દિક આમંત્રણ પાઠવીએ છીએ",
       "and": "અને",
       "daughterOf": "સુપુત્રી",
@@ -623,9 +621,7 @@
       "shubhLagnaSthal": {
         "tag": ":: શુભ લગ્ન સ્થળ ::",
         "title": "શ્રી લેઉવા પટેલ સમાજ, જેઠારામજી પટોડિયાવાડી",
-        "addressLine1": "રેલ્વે સ્ટેશન રોડ",
-        "addressLine2": "વડાલ",
-        "taluka": "તા. જૂનાગઢ",
+        "address": "રેલ્વે સ્ટેશન રોડ - વડાલ, તા. જૂનાગઢ",
         "fullAddress": "શ્રી લેઉવા પટેલ સમાજ, જેઠારામજી પટોડિયાવાડી, રેલ્વે સ્ટેશન રોડ - વડાલ",
         "mapLink": "https://maps.app.goo.gl/5U9pfWopgNnqGXuA7",
         "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1184.5461649014971!2d70.49149969698713!3d21.609155843635804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3958033977bc35fd%3A0xe9f926ba0267a09e!2sVadal%2C%20Gujarat%20362310!5e1!3m2!1sen!2sin!4v1797691370965!5m2!1sen!2sin"

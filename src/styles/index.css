@@ -200,33 +200,56 @@
   box-shadow: 0 10px 30px -10px rgba(11, 24, 57, 0.7), 0 0 1px 1px rgba(224, 197, 143, 0.35);
 }
 
-/* 3D Acrylic Lucite Glass Plate Styles */
+/* 3D Liquid-Glass Frosted Plate Styles */
 .acrylic-glass-card {
   background: linear-gradient(
-    135deg,
-    rgba(60, 80, 112, 0.38) 0%,
-    rgba(11, 24, 57, 0.52) 45%,
-    rgba(60, 80, 112, 0.28) 75%,
-    rgba(11, 24, 57, 0.44) 100%
+    145deg,
+    rgba(78, 120, 162, 0.2) 0%,
+    rgba(30, 58, 96, 0.24) 38%,
+    rgba(14, 34, 68, 0.32) 74%,
+    rgba(9, 22, 48, 0.36) 100%
   );
-  backdrop-filter: blur(28px) saturate(140%);
-  -webkit-backdrop-filter: blur(28px) saturate(140%);
-  border: 1px solid rgba(224, 197, 143, 0.45);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 0;
   box-shadow:
-    inset 0 1.5px 2px rgba(245, 240, 233, 0.5),
-    inset 1px 0 2px rgba(224, 197, 143, 0.3),
-    inset -1px 0 2px rgba(224, 197, 143, 0.2),
-    inset 0 -2px 4px rgba(11, 24, 57, 0.6),
-    0 25px 80px -10px rgba(0, 0, 0, 0.9),
-    0 0 50px rgba(60, 80, 112, 0.2);
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 0 18px rgba(176, 214, 248, 0.14),
+    inset 0 -10px 24px rgba(5, 14, 34, 0.28),
+    0 24px 68px -12px rgba(0, 0, 0, 0.78),
+    0 0 42px rgba(52, 102, 148, 0.18);
 }
 
-.acrylic-edge-bevel {
+/* Prismatic Variable-Specular Glass Edge Rim (No flat double-line wireframe) */
+.acrylic-glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    132deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(196, 228, 255, 0.48) 18%,
+    rgba(116, 162, 206, 0.16) 44%,
+    rgba(134, 182, 224, 0.14) 64%,
+    rgba(210, 234, 255, 0.44) 86%,
+    rgba(255, 255, 255, 0.62) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.acrylic-glass-refraction {
   box-shadow:
-    inset 0 1px 1px rgba(245, 240, 233, 0.8),
-    inset 0 -1px 1px rgba(60, 80, 112, 0.5),
-    inset 1px 0 1px rgba(224, 197, 143, 0.5),
-    inset -1px 0 1px rgba(224, 197, 143, 0.4);
+    inset 0 2px 6px rgba(255, 255, 255, 0.22),
+    inset 2px 0 8px rgba(190, 222, 250, 0.12),
+    inset -2px 0 8px rgba(190, 222, 250, 0.14),
+    inset 0 -3px 10px rgba(72, 114, 158, 0.18);
 }
 
 .gold-calligraphy-gradient {
