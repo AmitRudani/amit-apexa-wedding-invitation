@@ -14,6 +14,7 @@ const RoyalHexagonsSection = lazyNamed(() => import('./components/RoyalHexagonsS
 const FamilyTribute = lazyNamed(() => import('./components/FamilyTribute'), 'FamilyTribute')
 const WeddingNotes = lazyNamed(() => import('./components/WeddingNotes'), 'WeddingNotes')
 const VenueSection = lazyNamed(() => import('./components/VenueSection'), 'VenueSection')
+const MeetCoupleSection = lazyNamed(() => import('./components/MeetCoupleSection'), 'MeetCoupleSection')
 const GallerySection = lazyNamed(() => import('./components/GallerySection'), 'GallerySection')
 const BlessingsGift = lazyNamed(() => import('./components/BlessingsGift'), 'BlessingsGift')
 const Footer = lazyNamed(() => import('./components/Footer'), 'Footer')
@@ -114,6 +115,9 @@ export function AppContent() {
 
           {/* Venue & Royal Accommodations */}
           <VenueSection />
+
+          {/* Interactive Scrapbook Reel: Meet The Bride, Groom & Couple */}
+          <MeetCoupleSection />
 
           {/* Editorial Photo Gallery with Lightbox */}
           <GallerySection />

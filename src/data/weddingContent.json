@@ -26,7 +26,7 @@
       "monogram": "A A"
     },
     "parents": {
-      "brideFather": "MR. GIRISHBHAI Kalyanjibhai KAPADIYA",
+      "brideFather": "MR. GIRISHBHAI KALYANJIBHAI KAPADIYA",
       "brideMother": "MRS. NAYNABEN GIRISHBHAI KAPADIYA",
       "groomFather": "MR. HARSUKHBHAI BAVANJIBHAI RUDANI",
       "groomMother": "MRS. RASHILABEN HARSUKHBHAI RUDANI"
@@ -42,8 +42,8 @@
       "location": "VADAL"
     },
     "opening": {
-      "shlokaLine1": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।",
-      "shlokaLine2": "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥"
+      "shlokaLine1": "॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ॥",
+      "shlokaLine2": "॥ निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥"
     },
     "archedCard": {
       "letterSalutation": "Dear Loved Ones",
@@ -304,6 +304,33 @@
         "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1184.5461649014971!2d70.49149969698713!3d21.609155843635804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3958033977bc35fd%3A0xe9f926ba0267a09e!2sVadal%2C%20Gujarat%20362310!5e1!3m2!1sen!2sin!4v1797691370965!5m2!1sen!2sin"
       }
     },
+    "meetCouple": {
+      "brideSlide": {
+        "heading": "Meet The Bride",
+        "name": "Apexa",
+        "traits": [
+          "Ghar Ki Chhoti Beti",
+          "Little Bit Clumsy",
+          "Highly Pampered",
+          "Everyone's Favourite",
+          "Especially Groom's ♥"
+        ]
+      },
+      "groomSlide": {
+        "heading": "Meet The Groom",
+        "name": "Amit",
+        "traits": [
+          "Ghar Ka Eklota Beta",
+          "A Bit Messy",
+          "Calm and Composed",
+          "Loves To Spoil The Bride!"
+        ]
+      },
+      "coupleSlide": {
+        "heading": "Meet The Couple ♥",
+        "weddingDate": "26 January 2027"
+      }
+    },
     "gallery": {
       "sectionTitle": "Cherished Moments",
       "items": [
@@ -340,8 +367,7 @@
     },
     "footer": {
       "tagline": "With love, we invite you to celebrate with us.",
-      "families": "Rudani & Kapadiya Families",
-      "credit": "Handcrafted with royal elegance for an unforgettable Indian wedding celebration."
+      "families": "Rudani & Kapadiya Families"
     }
   },
   "gu": {
@@ -375,7 +401,7 @@
     "eventDetails": {
       "day": "મંગળવાર",
       "date": "૨૬",
-      "monthYear": "જાન્યુઆરી ૨૦૨૬",
+      "monthYear": "જાન્યુઆરી ૨૦૨૭",
       "muhurat": "મુહૂર્ત",
       "time": "સવારે ૧૧:૦૦ કલાકે",
       "timeSuffix": "થી આગળ",
@@ -663,8 +689,7 @@
     },
     "footer": {
       "tagline": "અમે હૃદયપૂર્વક આપને અમારા આ મંગલ મહોત્સવમાં આમંત્રિત કરીએ છીએ.",
-      "families": "રૂડાણી અને કાપડીયા પરિવાર",
-      "credit": "શાહી ભારતીય પરંપરા અને આધુનિક ગરિમા સાથે સમર્પિત."
+      "families": "રૂડાણી અને કાપડીયા પરિવાર"
     }
   },
   "brideSide": {
@@ -917,6 +942,10 @@
           }
         ]
       },
+      "venue": {
+        "sectionTitle": "Auspicious Wedding Venue",
+        "sectionSubtitle": "The sacred venue where our families unite for divine wedding vows"
+      },
       "footer": {
         "families": "Kapadiya & Rudani Families"
       }
@@ -1150,6 +1179,10 @@
             "venue": "શ્રી લેઉવા પટેલ સમાજ, જેઠારામજી પટોડિયાવાડી, રેલવે સ્ટેશન રોડ, વડાલ"
           }
         ]
+      },
+      "venue": {
+        "sectionTitle": "શુભ લગ્ન સ્થળ",
+        "sectionSubtitle": "પવિત્ર સપ્તપદી અને હસ્તમેળાપનું પાવન સ્થળ"
       },
       "footer": {
         "families": "કાપડીયા અને રૂડાણી પરિવાર"

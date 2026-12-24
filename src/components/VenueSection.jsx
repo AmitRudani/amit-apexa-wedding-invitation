@@ -29,7 +29,7 @@ import { KapText } from './KapText'
  * - Embedded live responsive Google Map cards
  */
 export const VenueSection = () => {
-  const { content, isGujarati } = useLanguage()
+  const { content, isGujarati, isBrideSide } = useLanguage()
   const [copiedVenue, setCopiedVenue] = useState(null)
   const [activeTab, setActiveTab] = useState('all') // 'all', 'bhojan', 'lagna'
 
@@ -151,32 +151,41 @@ export const VenueSection = () => {
             <OrnateDivider className="max-w-xs scale-90 sm:scale-100" />
           </div>
 
-          {/* Mobile Neo-Tactile Filter Bar */}
-          <div className="inline-flex sm:hidden items-center justify-center gap-1.5 mt-4 p-1.5 rounded-full neo-tactile-dock flex-wrap">
-            {[
-              { id: 'all', label: isGujarati ? 'બંને સ્થળ' : 'All Venues' },
-              { id: 'bhojan', label: ':: ભોજન સ્થળ ::' },
-              { id: 'lagna', label: ':: શુભ લગ્ન સ્થળ ::' }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`px-3 py-1 rounded-full text-[11px] font-serif-luxury transition-all cursor-pointer ${
-                  activeTab === tab.id
-                    ? 'neo-tactile-pill-active font-bold'
-                    : 'text-[#F5F0E9]/85 hover:text-[#FFFFFF]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+          {/* Mobile Neo-Tactile Filter Bar (only when both venues are shown) */}
+          {!isBrideSide && (
+            <div className="inline-flex sm:hidden items-center justify-center gap-1.5 mt-4 p-1.5 rounded-full neo-tactile-dock flex-wrap">
+              {[
+                { id: 'all', label: isGujarati ? 'બંને સ્થળ' : 'All Venues' },
+                { id: 'bhojan', label: ':: ભોજન સ્થળ ::' },
+                { id: 'lagna', label: ':: શુભ લગ્ન સ્થળ ::' }
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`px-3 py-1 rounded-full text-[11px] font-serif-luxury transition-all cursor-pointer ${
+                    activeTab === tab.id
+                      ? 'neo-tactile-pill-active font-bold'
+                      : 'text-[#F5F0E9]/85 hover:text-[#FFFFFF]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* ================= 2. NEO-TACTILE TWIN VENUE CARDS ================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 lg:gap-10 items-stretch">
+        {/* ================= 2. NEO-TACTILE VENUE CARDS ================= */}
+        <div
+          className={
+            isBrideSide
+              ? 'grid grid-cols-1 max-w-2xl mx-auto'
+              : 'grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 lg:gap-10 items-stretch'
+          }
+        >
 
-          {/* ================= PAVILION 1: 🍽️ :: ભોજન સ્થળ :: ================= */}
+          {/* ================= PAVILION 1: 🍽️ :: ભોજન સ્થળ :: (Groom Side Only) ================= */}
+          {!isBrideSide && (
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -268,6 +277,7 @@ export const VenueSection = () => {
               </button>
             </div>
           </motion.div>
+          )}
 
 
           {/* ================= PAVILION 2: 🪔 :: શુભ લગ્ન સ્થળ :: ================= */}
@@ -276,7 +286,7 @@ export const VenueSection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.8 }}
-            className={`${activeTab === 'bhojan' ? 'hidden sm:flex' : 'flex'} relative rounded-[24px] sm:rounded-[32px] neo-tactile-shell p-4 sm:p-7 flex-col justify-between overflow-hidden group`}
+            className={`${!isBrideSide && activeTab === 'bhojan' ? 'hidden sm:flex' : 'flex'} relative rounded-[24px] sm:rounded-[32px] neo-tactile-shell p-4 sm:p-7 flex-col justify-between overflow-hidden group`}
           >
             {/* Top Specular Frosted Sheen */}
             <div className="absolute -top-24 -left-24 w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(245,240,233,0.12)_0%,transparent_70%)] pointer-events-none" />

@@ -110,11 +110,6 @@ export const Footer = () => {
             <span>Back to Top</span>
           </button>
         </div>
-
-        {/* Credit Note */}
-        <div className="pt-6 border-t border-[#D8C4AC]/15 text-[11px] font-sans-refined text-[#D8C4AC]/60">
-          <p>{footerContent.credit}</p>
-        </div>
       </div>
     </footer>
   )
